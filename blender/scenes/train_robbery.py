@@ -186,7 +186,7 @@ def spot(loc, aim, energy, size_deg, col, blend=0.15, radius=0.05):
 
 spot((NOSE + 0.3, 0, TOP + 1.6), (NOSE + 60, 0, TOP - 3), 25000, 28, (1, 0.93, 0.78))
 spot((10.9, 2.2, TOP + 2.6), (16, 9, 0.5), 5000, 50, (1, 0.72, 0.42), 0.3, 0.2)
-spot((30, 22, 2.5), (15, 6, 3), 9000, 22, (0.75, 0.82, 1.0), 0.05, 0.02)
+spot((34, 16, 3.0), (15, 6, 3), 12000, 45, (0.75, 0.82, 1.0), 0.7, 0.02)
 spot((8, -6, 12), (15, 6, 2), 7000, 35, (0.6, 0.7, 1.0), 0.2, 0.05)
 spot((22, 30, 1.2), (22, 12, 1.0), 3000, 25, (1, 0.85, 0.6), 0.2, 0.05)
 bpy.ops.object.light_add(type="POINT", location=(-60, -1.9, TOP + 6.6)); r = bpy.context.object.data; r.energy = 400; r.color = (1, 0.06, 0.03)
@@ -198,12 +198,12 @@ fm = bpy.data.materials.new("fog"); fm.use_nodes = True; fn = fm.node_tree.nodes
 pv = fn.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.018; pv.inputs["Anisotropy"].default_value = 0.55
 fm.node_tree.links.new(pv.outputs[0], fn["Material Output"].inputs["Volume"]); fog.data.materials.append(fm)
 
-bpy.ops.object.camera_add(location=(27.5, 22.0, 1.3)); cam = bpy.context.object; sc.camera = cam
-cam.rotation_euler = (Vector((13.5, 4.5, 3.6)) - cam.location).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 28
-cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 16; cam.data.dof.aperture_fstop = 4.0
+bpy.ops.object.camera_add(location=(31.0, 11.0, 2.0)); cam = bpy.context.object; sc.camera = cam
+cam.rotation_euler = (Vector((15.0, 5.5, 3.4)) - cam.location).to_track_quat("-Z", "Y").to_euler(); cam.data.lens = 26
+cam.data.dof.use_dof = True; cam.data.dof.focus_distance = 16.5; cam.data.dof.aperture_fstop = 4.0
 
 sc.render.engine = "BLENDER_EEVEE"; sc.render.resolution_x = 1920; sc.render.resolution_y = 1080
-for k, v in (("taa_render_samples", 64), ("use_shadows", True), ("volumetric_tile_size", "2"), ("volumetric_samples", 96), ("use_volumetric_shadows", True), ("use_raytracing", True)):
+for k, v in (("taa_render_samples", 32), ("use_shadows", True), ("volumetric_tile_size", "2"), ("volumetric_samples", 64), ("use_volumetric_shadows", True), ("use_raytracing", True)):
     try: setattr(sc.eevee, k, v)
     except Exception: pass
 sc.view_settings.view_transform = "AgX"
