@@ -1,0 +1,29 @@
+import React from "react";
+import { Composition } from "remotion";
+import { GtrVideo } from "./videos/great-train-robbery/Video";
+import { DURATION as GTR_D } from "./videos/great-train-robbery/Common";
+import { CastSheet } from "./videos/great-train-robbery/Cast";
+import { PLATES as GTR_PLATES } from "./videos/great-train-robbery/Plates";
+import { MapGB, MapDetail } from "./videos/great-train-robbery/Maps";
+import { SelfTest } from "./selftest/SelfTest";
+// ---- runnable reference example (approved calibration) ----
+import { RamSample2, DURATION2 } from "./videos/example-ram/Ram2";
+import { PlateCity, PlateWall, PlateChair, PlateDesk, PlateFg } from "./videos/example-ram/RoomPlates";
+import { MapPlate } from "./videos/example-ram/MapPlate";
+import { ExThumb1, ExThumb2, ExThumb3 } from "./videos/example-ram/Thumbs";
+// VIDEO-REGISTRY: Claude adds per video: the video <Composition>, its plate compositions (1 frame, 2400x1400) and Thumb1..3 (1 frame, 1920x1080).
+export const Root: React.FC = () => <>
+  <Composition id="SelfTest" component={SelfTest} width={1920} height={1080} fps={30} durationInFrames={120} />
+  <Composition id="ExampleRam" component={RamSample2} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(DURATION2 * 30)} />
+  {([["ExPlateCity", PlateCity], ["ExPlateWall", PlateWall], ["ExPlateChair", PlateChair], ["ExPlateDesk", PlateDesk], ["ExPlateFg", PlateFg]] as const).map(([id, C]) =>
+    <Composition key={id} id={id} component={C} width={2400} height={1400} fps={30} durationInFrames={1} />)}
+  <Composition id="ExMapPlate" component={MapPlate} width={3840} height={2160} fps={30} durationInFrames={1} />
+  <Composition id="ExThumb1" component={ExThumb1} width={1920} height={1080} fps={30} durationInFrames={1} />
+  <Composition id="ExThumb2" component={ExThumb2} width={1920} height={1080} fps={30} durationInFrames={1} />
+  <Composition id="ExThumb3" component={ExThumb3} width={1920} height={1080} fps={30} durationInFrames={1} />
+  {GTR_PLATES.map(([id, C]) => <Composition key={id} id={id} component={C} width={2400} height={1400} fps={30} durationInFrames={1} />)}
+  <Composition id="GtrMapGB" component={MapGB} width={3840} height={2160} fps={30} durationInFrames={1} />
+  <Composition id="GtrMapDetail" component={MapDetail} width={3840} height={2160} fps={30} durationInFrames={1} />
+  <Composition id="GreatTrainRobbery" component={GtrVideo} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(GTR_D * 30)} />
+  <Composition id="GtrCast" component={CastSheet} width={1920} height={1080} fps={30} durationInFrames={1} />
+</>;
