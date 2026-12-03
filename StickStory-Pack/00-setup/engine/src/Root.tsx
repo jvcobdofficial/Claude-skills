@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { GtrVideo } from "./videos/great-train-robbery/Video";
 import { DURATION as GTR_D } from "./videos/great-train-robbery/Common";
+import { Sheet2D } from "./videos/great-train-robbery/Sheet2D";
 import { CastSheet } from "./videos/great-train-robbery/Cast";
 import { PLATES as GTR_PLATES } from "./videos/great-train-robbery/Plates";
 import { MapGB, MapDetail } from "./videos/great-train-robbery/Maps";
@@ -25,5 +26,6 @@ export const Root: React.FC = () => <>
   <Composition id="GtrMapGB" component={MapGB} width={3840} height={2160} fps={30} durationInFrames={1} />
   <Composition id="GtrMapDetail" component={MapDetail} width={3840} height={2160} fps={30} durationInFrames={1} />
   <Composition id="GreatTrainRobbery" component={GtrVideo} width={1920} height={1080} fps={30} durationInFrames={Math.ceil(GTR_D * 30)} />
+  <Composition id="Sheet2D" component={Sheet2D} width={1920} height={1480} fps={30} durationInFrames={1} />
   <Composition id="GtrCast" component={CastSheet} width={1920} height={1080} fps={30} durationInFrames={1} />
 </>;
