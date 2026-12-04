@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HELION world v2</title>
+<style>
+@font-face{font-family:Fell;src:url(../fonts/im-fell-english-latin-400-normal.woff2)}
+@font-face{font-family:Fell;font-style:italic;src:url(../fonts/im-fell-english-latin-400-italic.woff2)}
+@font-face{font-family:FellSC;src:url(../fonts/im-fell-english-sc-latin-400-normal.woff2)}
+@font-face{font-family:Cinzel;src:url(../fonts/cinzel-latin-400-normal.woff2)}
+@font-face{font-family:Cinzel;font-weight:700;src:url(../fonts/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;background:#2a2722}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../world_lib.js"></script><script src="core.js"></script><script src="city.js"></script>
+<script src="map.js"></script><script src="street.js"></script><script src="house.js"></script><script src="interior.js"></script>
+<script>
+const Q=new URLSearchParams(location.search), VIEW=Q.get('view')||'city', TODQ=Q.get('tod')||'morning';
+(async()=>{ await document.fonts.load('20px Fell'); await document.fonts.load('20px FellSC'); await document.fonts.load('20px Cinzel'); await document.fonts.load('italic 20px Fell');
+ let b='<defs>'+DEFS2()+'</defs>';
+ if(VIEW==='city') b+=city(TODQ);
+ else if(VIEW==='sheet') b+=citySheet();
+ else if(typeof window[VIEW]==='function') b+=window[VIEW](TODQ);
+ document.getElementById('s').innerHTML=b; await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); window.READY=true; })();
+function citySheet(){ let o=`<rect width="1920" height="1080" fill="#2c2822"/><rect width="1920" height="1080" filter="url(#blot)" opacity="0.6"/>`;
+  o+=TX(70,92,"LANTERNFALL",64,"Cinzel","#e6d7b2","start",'letter-spacing="10"')+TX(74,130,"CITY-001 · CAM-A · RIVER EMBANKMENT, LOOKING NORTH · SIX ATMOSPHERES",19,"FellSC","#b3a37f","start",'letter-spacing="3"');
+  const tods=["morning","golden","night","fog","rain","snow"], names=["I · Morning","II · Golden Hour","III · Night","IV · Fog","V · Rain","VI · Snow"];
+  tods.forEach((t,i)=>{ const x=70+(i%3)*600, y=170+Math.floor(i/3)*440, w=560, h=315;
+    o+=`<rect x="${x+8}" y="${y+10}" width="${w}" height="${h}" fill="#000" opacity="0.35" filter="url(#b6)"/><image href="out/city_${t}.png" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#1a130c" stroke-width="5"/><rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" fill="none" stroke="#8a7656" stroke-width="1.2"/>`;
+    o+=TX(x+4,y+h+38,names[i],26,"Fell","#d8c9a4","start")+TX(x+w-4,y+h+38,`CITY-001/CAM-A/${t}`,15,"FellSC","#8f8064","end",'letter-spacing="2"'); });
+  const pal=[["Ink",W.ink],["Umber",W.umber],["Tobacco",W.tobacco],["Brick",W.brick],["Olive",W.olive],["Slate",W.slate],["Stone",W.stone],["River",W.water],["Paper",W.paper],["Aged gold",W.gold],["Lamp glow",W.lampGlow]];
+  pal.forEach(([n,c],i)=>{ const x=1210+i*58; o+=`<rect x="${x}" y="60" width="48" height="48" fill="${c}" stroke="#1a130c" stroke-width="2"/>`+TX(x+24,126,n,12,"Fell","#b3a37f"); });
+  return o+`<rect width="1920" height="1080" filter="url(#paper2)" opacity="0.4" style="mix-blend-mode:multiply"/>`; }
+</script></body></html>
