@@ -3,7 +3,7 @@
 Open a Claude Code session with this repository selected and everything below loads automatically.
 
 - **[SKILLS_GUIDE.md](SKILLS_GUIDE.md): সব skill-এর বাংলা গাইড ও তালিকা**
-- `.claude/skills/` - 375 skills: ECC (328), StickStory video pack (story-*), eyes, earshot, real-sound, voicestudio, voicestudio-maintainer, lemo-opuscar, pixelfx, video-shotcraft, manim, librosa-audio, blender-mcp, react-three-rapier
+- `.claude/skills/` - 388 skills: ECC (328), StickStory video pack (story-*), eyes, earshot, real-sound, voicestudio, voicestudio-maintainer, lemo-opuscar, pixelfx, video-shotcraft, manim, librosa-audio, blender-mcp, react-three-rapier
 - `.claude/agents/` - 72 ECC agents
 - `.claude/commands/` - 99 ECC slash commands
 - `ecc-rules/` - ECC rule files (not auto-loaded; copy into `~/.claude/rules/ecc` if wanted)

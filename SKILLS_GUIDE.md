@@ -429,3 +429,22 @@
 **মনে রেখো:** শুধু নিজের সফটওয়্যার, অথবা যেটার লিখিত অনুমতি আছে, সেটাই reverse করবে।
 
 > দ্রষ্টব্য: এই pack-এর সাথে আসা offensive hacking skill (exploit, C2, shellcode) গুলো install করা হয়নি, কারণ ওগুলো তুমি চাওনি আর আলাদা অনুমতি লাগে।
+
+## 🎙️ ElevenLabs (নতুন, ১৩টা skill)
+> সব skill-এর জন্য `ELEVENLABS_API_KEY` লাগবে (ElevenLabs অ্যাকাউন্ট থেকে)। প্রথমে `/elevenlabs-setup-api-key` চালাও।
+
+| Skill | কাজ |
+|---|---|
+| `elevenlabs-text-to-speech` | লেখা থেকে বাস্তব মানুষের মতো কণ্ঠ (ভয়েসওভার) |
+| `elevenlabs-speech-to-text` | অডিও/ভিডিও থেকে লেখা (ট্রান্সক্রিপশন, শব্দ-সময়সহ) |
+| `elevenlabs-sound-effects` | বর্ণনা দিয়ে sound effect তৈরি |
+| `elevenlabs-music` | বর্ণনা দিয়ে ব্যাকগ্রাউন্ড মিউজিক তৈরি |
+| `elevenlabs-dubbing` | ভিডিও অন্য ভাষায় ডাব করা |
+| `elevenlabs-voice-changer` | এক কণ্ঠকে অন্য কণ্ঠে বদলানো |
+| `elevenlabs-voice-isolator` | অডিও থেকে শব্দ-দূষণ সরিয়ে শুধু কণ্ঠ রাখা |
+| `elevenlabs-agents` | কথা বলা AI voice agent বানানো |
+| `elevenlabs-speech-engine` | নিজের অ্যাপে ElevenLabs কণ্ঠ ইঞ্জিন যুক্ত করা |
+| `elevenlabs-realtime` | রিয়েলটাইম স্ট্রিমিং কণ্ঠ ও ট্রান্সক্রিপশন |
+| `elevenlabs-setup-api-key` | API key সেটআপ |
+| `elevenlabs-onboarding` | ElevenLabs শুরু করার গাইড |
+| `elevenlabs-migration` | পুরনো SDK/API থেকে নতুন সংস্করণে কোড আপডেট |
