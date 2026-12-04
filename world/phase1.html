@@ -1,0 +1,55 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HELION world - Phase 1</title>
+<style>html,body{margin:0;background:#2a2722}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="../characters/helion/helion_lib.js"></script><script src="world_lib.js"></script>
+<script>
+const VIEW=new URLSearchParams(location.search).get('view')||'map', S=document.getElementById('s');
+let b=DEFS().replace('</defs>',WDEFS()+'</defs>');
+const serif='Georgia, serif', T=(x,y,t,sz=22,col=W.ink,anchor="middle",extra="")=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${serif}" font-size="${sz}" fill="${col}" ${extra}>${t}</text>`;
+const pin=(x,y,id,name,dx=0,dy=-26,big=false)=>`<circle cx="${x}" cy="${y}" r="${big?11:7}" fill="${W.gold}" stroke="${W.ink}" stroke-width="2.4"/>`+T(x+dx,y+dy,name,big?30:21,W.ink,"middle",'font-weight="bold"')+T(x+dx,y+dy+20,id,15,"#6b4a2a","middle",'letter-spacing="2"');
+if(VIEW==='map'){
+  b+=`<rect width="1920" height="1080" fill="${W.paper}"/><rect width="1920" height="1080" filter="url(#mot)" opacity="0.5"/>`;
+  b+=`<rect x="24" y="24" width="1872" height="1032" fill="none" stroke="${W.ink}" stroke-width="5"/><rect x="38" y="38" width="1844" height="1004" fill="none" stroke="${W.ink}" stroke-width="1.5"/>`;
+  // sea (west) + coastline
+  b+=`<g filter="url(#ink)">`+WP(`M38,38 L420,38 Q380,160 450,260 Q520,360 430,470 Q360,560 470,660 Q560,760 450,880 Q400,960 470,1042 L38,1042Z`,"#a9b6aa",3);
+  for(let i=0;i<18;i++){ const y=80+i*55; b+=WL(`M${80+(i%3)*60},${y} q20,-8 40,0 q20,8 40,0`,1.6,"#6b7f75",0.7); }
+  // Greyspine mountains (NE)
+  for(let i=0;i<14;i++){ const x=1240+i*44+(i%2)*20, y=150+(i%3)*40; b+=WP(`M${x-40},${y+50} L${x},${y-30} L${x+40},${y+50}Z`,"#9a9180",2.4)+WL(`M${x},${y-30} L${x-10},${y+10} M${x},${y-30} l14,30`,1.4,"#5a5246",0.8); }
+  // Mirrormere lake (N)
+  b+=WP(`M860,130 Q980,90 1080,150 Q1120,230 1010,260 Q890,270 850,200Z`,"#8ea3a0",3);
+  // river Vell: mountains -> lake -> city -> sea
+  b+=`<path d="M1300,230 Q1150,240 1080,200 M1000,260 Q960,380 900,460 Q820,560 700,600 Q600,630 470,660" stroke="#6f8a88" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M1300,230 Q1150,240 1080,200 M1000,260 Q960,380 900,460 Q820,560 700,600 Q600,630 470,660" stroke="#a9c0bd" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  // Whisperwood forest (E) + Lantern Copse
+  for(let i=0;i<70;i++){ const x=1250+wr()*420, y=430+wr()*300; b+=`<circle cx="${x}" cy="${y}" r="${12+wr()*8}" fill="#6b6a45" stroke="${W.ink}" stroke-width="1.6"/>`; }
+  // fields + roads
+  for(let i=0;i<40;i++){ const x=620+wr()*560, y=720+wr()*260; b+=`<rect x="${x}" y="${y}" width="${40+wr()*70}" height="${24+wr()*40}" fill="${["#cbb98a","#bfae7c","#d4c497"][i%3]}" stroke="#8a7a58" stroke-width="1.2" opacity="0.8" transform="rotate(${(wr()-0.5)*30} ${x} ${y})"/>`; }
+  // railway (Lanternfall Central -> Hollow Ferry -> Thornby -> Greyspine Halt)
+  const rail="M700,580 Q860,640 1010,700 Q1150,760 1300,800 Q1500,820 1640,760 Q1760,640 1700,360";
+  b+=`<path d="${rail}" stroke="${W.ink}" stroke-width="9" fill="none"/><path d="${rail}" stroke="${W.paper}" stroke-width="4" stroke-dasharray="14 12" fill="none"/>`;
+  b+=`<path d="M700,600 Q620,820 560,980" stroke="#8a6a3a" stroke-width="5" stroke-dasharray="2 8" fill="none"/>`;
+  // Lanternfall city footprint
+  for(let i=0;i<90;i++){ const a=wr()*6.28, d=Math.sqrt(wr())*110; b+=`<rect x="${700+Math.cos(a)*d*1.3}" y="${560+Math.sin(a)*d*0.8}" width="${8+wr()*8}" height="${8+wr()*8}" fill="${W.brick}" stroke="${W.ink}" stroke-width="1"/>`; }
+  b+=`</g>`;
+  b+=pin(700,560,"CITY-001","LANTERNFALL",0,-150,true);
+  b+=T(700,450,"capital · river city · gas lamps",17,"#6b4a2a","middle",'font-style="italic"');
+  b+=pin(560,980,"COAST-001 · HARBOR-001","Saltmere Harbour",110,-10)+pin(1010,700,"TOWN-001","Hollow Ferry",0,40)+pin(1300,800,"VILLAGE-001","Thornby",0,44)
+    +pin(1700,360,"STATION-004","Greyspine Halt",0,-30)+pin(965,190,"LAKE-001","Mirrormere",0,100)+pin(1460,560,"FOREST-001","Whisperwood",0,-20)
+    +pin(1500,160,"MOUNT-001","Greyspine Range",0,-40)+pin(880,880,"FIELD-001","Amber Fields",0,-26);
+  b+=T(230,560,"SALTMERE SOUND",30,"#55665c","middle",'letter-spacing="8" font-style="italic"')+T(900,520,"river Vell",20,"#4f6866","middle",'font-style="italic" transform="rotate(-28 900 520)"');
+  // compass + title cartouche
+  b+=`<g transform="translate(1760,940)">`+WP("M0,-60 L12,0 L0,60 L-12,0Z",W.gold,2.4)+WP("M-60,0 L0,-10 L60,0 L0,10Z",W.paperD,2.4)+T(0,-70,"N",22)+`</g>`;
+  b+=WP("M80,60 L640,60 L660,90 L640,120 L80,120 L60,90Z",W.paperD,3)+T(360,102,"THE ASHGROVE VALE",36,W.ink,"middle",'letter-spacing="8"');
+  b+=T(1600,1010,"HELION world map · Phase 1 · v1",16,"#6b4a2a","middle",'letter-spacing="3"');
+} else { // visual direction board
+  b+=`<rect width="1920" height="1080" fill="url(#bg)"/><rect width="1920" height="1080" filter="url(#paint)"/>`;
+  b+=T(70,90,"HELION · VISUAL DIRECTION",56,"#e3d6b4","start",'letter-spacing="8"')+T(74,126,"ONE PLACE, SIX ATMOSPHERES · CITY-001 LANTERNFALL · CAM-A RIVER EMBANKMENT",18,"#a99a78","start",'letter-spacing="4"');
+  const tods=["morning","golden","night","fog","rain","snow"], names=["MORNING","GOLDEN HOUR","NIGHT","FOG","RAIN","SNOW"];
+  tods.forEach((t,i)=>{ const x=70+(i%3)*600, y=160+Math.floor(i/3)*390, w=560, h=330;
+    b+=`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 1120 660" overflow="hidden"><g filter="url(#ink)">${skyline(1120,660,t)}</g></svg><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="${W.ink}" stroke-width="5"/>`;
+    b+=T(x+12,y+h+30,names[i],20,"#cbbd98","start",'letter-spacing="4"'); });
+  // palette strip
+  const pal=[["Ink",W.ink],["Umber",W.umber],["Tobacco",W.tobacco],["Brick",W.brick],["Olive",W.olive],["Slate",W.slate],["Stone",W.stone],["River",W.water],["Paper",W.paper],["Aged gold",W.gold],["Lamp glow",W.lampGlow]];
+  pal.forEach(([n,c],i)=>{ const x=1880-40-(pal.length-i)*58; b+=`<rect x="${x}" y="60" width="50" height="50" fill="${c}" stroke="${W.ink}" stroke-width="2"/>`+T(x+25,128,n,11,"#cbbd98"); });
+}
+S.innerHTML=b+`<rect width="1920" height="1080" filter="url(#grain)" style="mix-blend-mode:multiply"/>`;
+</script></body></html>

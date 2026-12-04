@@ -1,0 +1,4 @@
+{"version":1,"assets":[
+{"id":"CITY-001","name":"Lanternfall","category":"A-exterior","description":"Capital river city, brick townhouses, clock tower, embankment gas lamps","palette":["brick","umber","slate","lampGlow"],"reference":"phase1/world_board.png","related":["HOUSE-001","LIBRARY-001","STATION-001"],"reuse":"skyline(W,H,tod) in world_lib.js; CAM-A = river embankment","continuity":"Clock tower always right of centre from CAM-A; river Vell in foreground"},
+{"id":"REGION-001","name":"The Ashgrove Vale","category":"A-exterior","description":"World map","palette":["paper","river","olive","stone"],"reference":"phase1/world_map.png","related":["CITY-001","COAST-001","FOREST-001","MOUNT-001","LAKE-001","TOWN-001","VILLAGE-001"],"reuse":"phase1.html?view=map","continuity":"Sea west, mountains north-east, Vell flows mountains to lake to city to sea"}
+]}
