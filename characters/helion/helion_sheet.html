@@ -4,8 +4,8 @@
 <script>
 // HELION four-view turnaround, hand-built SVG matched to HELION_Original_Reference.webp.
 // Palette sampled from the reference: hair #a58157, coat ~#4a3a1c..#2c1f0c, sweater tan, skin #d5b08a, bg charcoal-olive #454541.
-const C={ink:"#1a120b",hair:"#b8935e",hairL:"#d8b77e",hairD:"#7a5a30",skin:"#d9b48c",skinD:"#b48a63",coat:"#5a4524",coatL:"#76603a",coatD:"#33260f",
- sweat:"#8a6a48",sweatD:"#5e4530",neck:"#9a7a55",trou:"#25211d",trouL:"#6e6457",shoe:"#17120e",belt:"#1e1610",gog:"#4a3826",lens:"#0a0806",tie:"#0d0b0a"};
+const C={ink:"#2a1c10",hair:"#cfa76a",hairL:"#ecd09a",hairD:"#8f6a3a",skin:"#ecc9a3",skinD:"#c99b72",coat:"#6f5631",coatL:"#8f7548",coatD:"#43321a",
+ sweat:"#a7835c",sweatD:"#755838",neck:"#b08f66",trou:"#3a332c",trouL:"#8c8070",shoe:"#2a2019",belt:"#2c2017",gog:"#5c4630",lens:"#120d09",tie:"#15110e"};
 const S=document.getElementById('s'); const NS="http://www.w3.org/2000/svg";
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const P=(d,fill,sw=3.2,extra="")=>`<path d="${d}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
@@ -61,12 +61,18 @@ function fringe(cx,top,w,mode){ let o=""; const n=6;
     o+=clump(bx,top,dir,46+rnd()*22,34,(u<0?1:-1)*(0.25+rnd()*0.25)+(mode==="tq"?-0.2:0),i%2?C.hair:C.hairL,2.2); }
   return o; }
 // ---- face ----
-function goggles(cx,cy,sep,r,squeezeFar=1){ let o="";
+function goggles(cx,cy,sep,r,squeezeFar=1,look=0){ let o="";
   o+=L(`M${cx-sep-r},${cy} L${cx-sep-r-40},${cy+4}`,7,C.gog,1)+L(`M${cx+sep+r},${cy} L${cx+sep+r+40},${cy+4}`,7,C.gog,1);
-  o+=E(cx-sep,cy,r*squeezeFar,r,C.gog,3.4)+E(cx+sep,cy,r,r,C.gog,3.4);
-  o+=E(cx-sep,cy,(r-7)*squeezeFar,r-7,C.lens,2)+E(cx+sep,cy,r-7,r-7,C.lens,2);
-  o+=`<rect x="${cx-sep+ (r-6)*squeezeFar}" y="${cy-5}" width="${2*sep-(r-6)*(1+squeezeFar)}" height="10" fill="${C.gog}" stroke="${C.ink}" stroke-width="2.4"/>`;
-  o+=L(`M${cx-sep-r*0.45*squeezeFar},${cy-r*0.45} q8,-6 16,-4`,2.2,"#6a5a48",0.6)+L(`M${cx+sep-r*0.45},${cy-r*0.45} q8,-6 16,-4`,2.2,"#6a5a48",0.6);
+  for(const [x,sq] of [[cx-sep,squeezeFar],[cx+sep,1]]){
+    o+=E(x,cy,r*sq,r,C.gog,3.4);
+    o+=E(x,cy,(r-7)*sq,r-7,"#efe2cc",1.5);                       // eye white behind the glass
+    o+=E(x+look*6*sq,cy+3,11*sq,13,"#3b2a1c",0)+E(x+look*6*sq,cy+4,5.5*sq,7,"#0c0805",0); // iris + pupil
+    o+=`<path d="M${x-(r-9)*sq},${cy-6} Q${x},${cy-(r-2)} ${x+(r-9)*sq},${cy-6}" stroke="${C.ink}" stroke-width="3" fill="none"/>`; // upper lid line (calm, slightly heavy)
+    o+=E(x,cy,(r-7)*sq,r-7,C.lens,2,'fill-opacity="0.86"');       // dark tinted lens over the eye
+    o+=`<path d="M${x-(r-12)*sq},${cy-r*0.35} Q${x-(r-20)*sq},${cy-r*0.62} ${x-r*0.05*sq},${cy-r*0.66}" stroke="#fff6e4" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.55"/>`;
+    o+=E(x+r*0.42*sq,cy+r*0.38,4*sq,4,"#fff6e4",0,'opacity="0.45"');
+  }
+  o+=`<rect x="${cx-sep+(r-6)*squeezeFar}" y="${cy-5}" width="${2*sep-(r-6)*(1+squeezeFar)}" height="10" fill="${C.gog}" stroke="${C.ink}" stroke-width="2.4"/>`;
   return o; }
 function faceFront(cx,cy,shift=0,tq=false){ let o="";
   const R=112;
@@ -74,14 +80,23 @@ function faceFront(cx,cy,shift=0,tq=false){ let o="";
   o+=L(`M${cx-R*0.98-6},${cy+6} q6,8 2,18`,1.5)+L(`M${cx+R*0.98+6},${cy+6} q-6,8 -2,18`,1.5);
   o+=P(`M${cx-R},${cy-30} Q${cx-R*1.02},${cy+60} ${cx-R*0.55},${cy+98} Q${cx},${cy+122} ${cx+R*0.55},${cy+98} Q${cx+R*1.02},${cy+60} ${cx+R},${cy-30} Q${cx},${cy-95} ${cx-R},${cy-30}Z`,C.skin,3.4);
   o+=`<path d="M${cx-R*0.95},${cy+10} Q${cx-R*0.9},${cy+70} ${cx-R*0.5},${cy+96} Q${cx-R*0.7},${cy+50} ${cx-R*0.9},${cy}Z" fill="${C.skinD}" opacity="0.45"/>`;
-  o+=goggles(cx+shift,cy+4,46,40,tq?0.82:1);
-  o+=L(`M${cx+shift-2},${cy+50} q4,6 8,2`,2.2)+L(`M${cx+shift-14},${cy+78} q14,-3 28,0`,2.4); // nose + flat mouth
+  for(const s2 of [-1,1]) o+=`<ellipse cx="${cx+shift+s2*58}" cy="${cy+60}" rx="16" ry="9" fill="#d98a6a" opacity="0.22" filter="url(#soft)"/>`;
+  for(const s2 of [-1,1]) o+=P(`M${cx+shift+s2*22},${cy-40} Q${cx+shift+s2*46},${cy-50} ${cx+shift+s2*70},${cy-44} Q${cx+shift+s2*46},${cy-44} ${cx+shift+s2*22},${cy-36}Z`,C.hairD,1.6); // brows, inner ends slightly raised = quiet melancholy
+  o+=goggles(cx+shift,cy+4,46,40,tq?0.82:1,tq?-1:0);
+  o+=`<path d="M${cx+shift-3},${cy+46} q-4,10 2,13 q6,1 9,-2" stroke="${C.ink}" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="${cx+shift+5}" cy="${cy+58}" rx="7" ry="3" fill="${C.skinD}" opacity="0.5"/>`;
+  o+=`<path d="M${cx+shift-15},${cy+79} Q${cx+shift},${cy+76} ${cx+shift+15},${cy+80}" stroke="${C.ink}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${cx+shift-8},${cy+85} Q${cx+shift},${cy+89} ${cx+shift+8},${cy+85}" stroke="${C.skinD}" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.8"/>`;
   return o; }
 // ---- body pieces ----
 function trousers(cx,top,bot,w){ let o="";
-  for(const s of [-1,1]){ const x=cx+s*(w*0.55); o+=P(`M${x-w*0.5},${top} L${x-w*0.46},${bot} L${x+w*0.46},${bot} L${x+w*0.5},${top}Z`,C.trou,3);
-    for(const k of [-0.25,0.2]) o+=L(`M${x+k*w},${top+6} L${x+k*w*0.95},${bot-4}`,1.4,C.trouL,0.8); }
-  for(const s of [-1,1]) o+=P(`M${cx+s*w*0.55-w*0.6},${bot-8} Q${cx+s*w*0.55-w*0.62},${bot+16} ${cx+s*w*0.55},${bot+16} Q${cx+s*w*0.55+w*0.66},${bot+16} ${cx+s*w*0.55+w*0.6},${bot-6}Z`,C.shoe,3);
+  for(const s of [-1,1]){ const x=cx+s*(w*0.55), kx=x+s*1, ky=top+(bot-top)*0.55;
+    o+=P(`M${x-w*0.52},${top} Q${x-w*0.5},${ky} ${x-w*0.42},${bot-6} Q${x},${bot+2} ${x+w*0.42},${bot-6} Q${x+w*0.5},${ky} ${x+w*0.52},${top}Z`,C.trou,3,'filter="url(#paintfx)"');
+    for(const k of [-0.24,0.2]) o+=L(`M${x+k*w},${top+6} Q${x+k*w*0.92},${ky} ${x+k*w*0.85},${bot-8}`,1.4,C.trouL,0.85);
+    o+=L(`M${kx-w*0.22},${ky} q${w*0.2},6 ${w*0.4},0`,1.4,"#15110d",0.6)+L(`M${x-w*0.3},${bot-16} q${w*0.3},8 ${w*0.6},0`,1.4,"#15110d",0.6); // knee + break creases
+  }
+  for(const s of [-1,1]){ const x=cx+s*w*0.55, t=s*8;
+    o+=P(`M${x-w*0.5+t*0.2},${bot-6} Q${x-w*0.58+t},${bot+20} ${x+t*0.3},${bot+20} L${x+w*0.62+t*0.6},${bot+20} Q${x+w*0.66+t*0.6},${bot+4} ${x+w*0.48},${bot-6}Z`,C.shoe,3);
+    o+=`<rect x="${x-w*0.6+t*0.5}" y="${bot+15}" width="${w*1.25}" height="7" rx="3" fill="#120d09"/>`+L(`M${x-w*0.2+t*0.4},${bot+4} l${w*0.3},0 M${x-w*0.15+t*0.4},${bot+9} l${w*0.3},0`,1.3,"#6a5a48",0.8)
+      +`<path d="M${x-w*0.42+t*0.5},${bot+4} q${w*0.1},-6 ${w*0.24},-4" stroke="#7a6a58" stroke-width="2" fill="none" opacity="0.6"/>`; }
   return o; }
 function sweater(cx,top,bot,w){ let o=P(`M${cx-w},${top} L${cx-w*0.95},${bot} L${cx+w*0.95},${bot} L${cx+w},${top}Z`,C.sweat,3);
   for(let i=-3;i<=3;i++) o+=L(`M${cx+i*w*0.27},${top+4} L${cx+i*w*0.26},${bot-2}`,1.3,C.sweatD,0.8);
@@ -115,9 +130,10 @@ function coatFront(cx,sh,hem,openW,tq){ let o=""; const F=s=>tq?(s<0?0.8:1.06):1
     o+=P(`M${x0+s*42},${sh+176} Q${x0+s*48},${sh+204} ${x0+s*46},${sh+240} L${x0-s*6},${sh+246} Q${x0-s*8},${sh+208} ${x0-s*6},${sh+180}Z`,C.coatL,3); // big folded cuff
     o+=L(`M${x0+s*44},${sh+200} Q${x0+s*20},${sh+206} ${x0-s*6},${sh+202}`,1.3,C.coatD,0.75)+L(`M${x0+s*40},${sh+184} L${x0+s*36},${sh+242}`,1.1,C.coatD,0.5);
     // hand: palm + thumb + finger separations
-    o+=P(`M${x0+s*8},${sh+244} Q${x0+s*22},${sh+262} ${x0+s*18},${sh+294} Q${x0+s*8},${sh+306} ${x0-s*8},${sh+300} Q${x0-s*16},${sh+276} ${x0-s*10},${sh+246}Z`,C.skin,2.8);
-    o+=P(`M${x0-s*10},${sh+252} q${-s*10},10 ${-s*8},26 q${s*6},4 ${s*10},-4Z`,C.skin,2.4);
-    for(let f=0;f<3;f++) o+=L(`M${x0+s*(-2+f*7)},${sh+278} q${s*1},10 ${s*0},20`,1.2,C.skinD,0.9);
+    o+=P(`M${x0+s*10},${sh+244} Q${x0+s*20},${sh+258} ${x0+s*18},${sh+280} L${x0+s*17},${sh+300} Q${x0+s*13},${sh+306} ${x0+s*10},${sh+300} L${x0+s*8},${sh+306} Q${x0+s*4},${sh+311} ${x0+s*1},${sh+304} L${x0-s*2},${sh+308} Q${x0-s*6},${sh+311} ${x0-s*8},${sh+302} L${x0-s*10},${sh+300} Q${x0-s*14},${sh+300} ${x0-s*13},${sh+290} Q${x0-s*14},${sh+268} ${x0-s*10},${sh+246}Z`,C.skin,2.6);
+    o+=P(`M${x0-s*10},${sh+254} Q${x0-s*22},${sh+266} ${x0-s*19},${sh+282} Q${x0-s*13},${sh+286} ${x0-s*10},${sh+276}Z`,C.skin,2.3); // thumb
+    for(const f of [-4,3,10]) o+=L(`M${x0+s*f},${sh+290} l${s*0.5},${12}`,1.2,C.skinD,0.9);
+    o+=`<path d="M${x0-s*10},${sh+262} q${s*14},4 ${s*26},0" stroke="${C.skinD}" stroke-width="1.4" fill="none" opacity="0.6"/>`;
   }
   return o; }
 function coatBack(cx,sh,hem){ const shw=104,hw=132; let o="";
@@ -175,15 +191,16 @@ function view(cx,g,mode){ let o=""; const sh=g-545, hem=g-215, hc=g-702;
 let body=`<defs>
  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
  <filter id="drop" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dx="8" dy="12"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="bigsoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
  <filter id="paintfx" x="-5%" y="-5%" width="110%" height="110%">
    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="21" result="big"/>
-   <feColorMatrix in="big" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.17  0 0 0 0 0.08  0 0 0 0.9 -0.42" result="blot"/>
+   <feColorMatrix in="big" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.17  0 0 0 0 0.08  0 0 0 0.65 -0.38" result="blot"/>
    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.8 -1.4 -0.25 0 1.6" result="darkmask"/>
    <feComposite in="blot" in2="darkmask" operator="in" result="blotM"/>
    <feComposite in="blotM" in2="SourceAlpha" operator="in" result="blotIn"/>
    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="3" seed="13" result="brush"/>
-   <feColorMatrix in="brush" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.75 -0.42" result="brushc"/>
+   <feColorMatrix in="brush" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.55 -0.38" result="brushc"/>
    <feComposite in="brushc" in2="darkmask" operator="in" result="brushM"/>
    <feComposite in="brushM" in2="SourceAlpha" operator="in" result="brushIn"/>
    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="fine"/>
@@ -192,23 +209,28 @@ let body=`<defs>
    <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="softsrc"/>
    <feBlend in="softsrc" in2="blotIn" mode="multiply" result="b0"/>
    <feBlend in="b0" in2="brushIn" mode="multiply" result="b1"/>
-   <feBlend in="b1" in2="fgIn" mode="multiply" result="b2"/>
+   <feBlend in="b1" in2="fgIn" mode="multiply" result="b1b"/>
+   <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="hgt"/>
+   <feDiffuseLighting in="hgt" surfaceScale="6" diffuseConstant="1.15" lighting-color="#fff1d6" result="lit"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
+   <feComposite in="lit" in2="SourceAlpha" operator="in" result="litIn"/>
+   <feBlend in="b1b" in2="litIn" mode="multiply" result="b1c"/>
+   <feComponentTransfer in="b1c" result="b2"><feFuncR type="linear" slope="1.28"/><feFuncG type="linear" slope="1.26"/><feFuncB type="linear" slope="1.22"/></feComponentTransfer>
    <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="sh"/><feOffset in="sh" dx="6" dy="10" result="sho"/>
    <feComposite in="sho" in2="SourceAlpha" operator="out" result="drop"/><feColorMatrix in="drop" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0" result="dropc"/>
-   <feMerge><feMergeNode in="dropc"/><feMergeNode in="b2"/></feMerge>
+   <feComposite in="b2" in2="SourceAlpha" operator="in" result="b2c"/><feMerge><feMergeNode in="dropc"/><feMergeNode in="b2c"/></feMerge>
  </filter>
  <filter id="mot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="4" seed="9"/>
    <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 2.4 -1.05"/></filter>
  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/>
-   <feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer></filter>
+   <feComponentTransfer><feFuncA type="table" tableValues="0 0.11"/></feComponentTransfer></filter>
  <filter id="paint" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.5 0"/></filter>
- <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0%" stop-color="#4e4d47"/><stop offset="70%" stop-color="#3a3935"/><stop offset="100%" stop-color="#22221f"/></radialGradient>
+ <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0%" stop-color="#77705f"/><stop offset="65%" stop-color="#5a5547"/><stop offset="100%" stop-color="#34312a"/></radialGradient>
 </defs>
 <rect width="1920" height="1080" fill="url(#bg)"/><rect width="1920" height="1080" filter="url(#paint)"/>
 <text x="70" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="80" letter-spacing="10" fill="#e3d6b4" filter="url(#ink)">HELION</text>
 <text x="74" y="140" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#a99a78">CHARACTER TURNAROUND · MODEL SHEET</text>`;
 const xs=[300,740,1180,1620], modes=["front","tq","side","back"], names=["FRONT","THREE-QUARTER","SIDE","BACK"];
-modes.forEach((m,i)=>{ body+=`<ellipse cx="${xs[i]}" cy="1000" rx="150" ry="16" fill="#000" opacity="0.28"/><g transform="translate(${xs[i]},1000) scale(0.86) translate(${-xs[i]},-1000)">`+view(xs[i],1000,m)+`</g>`;
+modes.forEach((m,i)=>{ body+=`<ellipse cx="${xs[i]-40}" cy="560" rx="230" ry="420" fill="#fff0cf" opacity="0.05" filter="url(#bigsoft)"/><ellipse cx="${xs[i]}" cy="1000" rx="150" ry="16" fill="#000" opacity="0.28"/><g transform="translate(${xs[i]},1000) scale(0.86) translate(${-xs[i]},-1000)">`+view(xs[i],1000,m)+`</g>`;
   body+=`<text x="${xs[i]}" y="1056" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="6" fill="#cbbd98">${names[i]}</text>`; });
 body+=`<line x1="40" y1="1000" x2="1880" y2="1000" stroke="#1a1714" stroke-width="2" opacity="0.6"/>`;
 body+=`<rect width="1920" height="1080" filter="url(#grain)" style="mix-blend-mode:multiply"/>`;
