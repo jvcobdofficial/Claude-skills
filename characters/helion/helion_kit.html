@@ -17,7 +17,7 @@ let b=DEFS(); const sheet=q.get('sheet'), one=q.get('one');
 if(sheet==="expressions"){ b+=BG+title("","EXPRESSION SHEET · 8 EXPRESSIONS"); const names=Object.keys(EX);
   names.forEach((n,i)=>{ const cx=250+(i%4)*470, cy=i<4?470:930; b+=bust(cx,cy-60,n,0.78)+lab(cx,cy+52,n); }); }
 else if(sheet==="poses"){ b+=BG+title("","MOVEMENT & ACTION POSES · 6 POSES"); const names=Object.keys(POSES);
-  const XS=[150,430,720,980,1460,1770]; names.forEach((n,i)=>{ const cx=XS[i]; b+=`<g transform="translate(${cx},1000) scale(0.62) translate(${-cx},-1000)">`+poseFigure(cx,1000,POSES[n])+`</g>`+`<ellipse cx="${cx}" cy="1004" rx="110" ry="12" fill="#000" opacity="0.28"/>`+lab(cx,1056,n); }); }
+  const XS=[150,430,690,1010,1460,1770]; names.forEach((n,i)=>{ const cx=XS[i]; b+=`<g transform="translate(${cx},1000) scale(0.62) translate(${-cx},-1000)">`+poseFigure(cx,1000,POSES[n])+`</g>`+`<ellipse cx="${cx}" cy="1004" rx="110" ry="12" fill="#000" opacity="0.28"/>`+lab(cx,1056,n); }); }
 else if(one){ const [kind,n]=one.split(':');
   if(kind==="expr") b+=bust(960,700,n,1.5); else b+=`<g transform="translate(960,1060) scale(0.95) translate(-960,-1000)">`+poseFigure(960,1000,POSES[n])+`</g>`; }
 S.innerHTML=b+(sheet?`<rect width="1920" height="1080" filter="url(#grain)" style="mix-blend-mode:multiply"/>`:"");

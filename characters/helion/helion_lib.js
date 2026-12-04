@@ -272,47 +272,57 @@ function DEFS(){ return `<defs>
 // ================= posable figure (front view) for movement poses =================
 function handLocal(s){ // hand hanging from the wrist at (0,0), pointing down; s = side mirror
   let o=P(`M${-s*13},0 L${s*14},0 Q${s*20},18 ${s*16},38 L${-s*12},38 Q${-s*16},18 ${-s*13},0Z`,"url(#skinG)",2.6);
-  [[-9,26],[-2,30],[5,29],[12,24]].forEach(([fx,fl])=>{ o+=`<rect x="${s*fx-3.6}" y="32" width="7.2" height="${fl}" rx="3.6" fill="url(#skinG)" stroke="${C.ink}" stroke-width="2.2" transform="rotate(${s*fx*0.6} ${s*fx} 32)"/>`; });
+  [[-8,20,10],[-2,23,4],[4,22,-2],[10,18,-8]].forEach(([fx,fl,rot])=>{ o+=`<rect x="${s*fx-3.8}" y="32" width="7.6" height="${fl}" rx="3.8" fill="url(#skinG)" stroke="${C.ink}" stroke-width="2.2" transform="rotate(${s*rot} ${s*fx} 32)"/>`; }); // relaxed, slightly curled fingers
   o+=P(`M${-s*12},8 Q${-s*26},18 ${-s*22},38 Q${-s*15},44 ${-s*11},32Z`,"url(#skinG)",2.3);
   return o; }
-function arm(sx,sy,a1,a2,s){ // shoulder (sx,sy); a1 = upper arm angle from straight down (deg, + = away from body), a2 = elbow bend (deg, + = forearm swings up/in)
-  const r=Math.PI/180, L1=118, L2=104;
-  const ex=sx+s*Math.sin(a1*r)*L1, ey=sy+Math.cos(a1*r)*L1;
-  const b=a1-a2, wx=ex+s*Math.sin(b*r)*L2, wy=ey+Math.cos(b*r)*L2; // a2>0 folds the forearm toward the body / upward
-  const seg=(x1,y1,x2,y2,w1,w2,fill)=>{ const d=Math.hypot(x2-x1,y2-y1), nx=-(y2-y1)/d, ny=(x2-x1)/d;
-    return P(`M${x1+nx*w1},${y1+ny*w1} L${x2+nx*w2},${y2+ny*w2} Q${x2+(x2-x1)/d*w2*0.6},${y2+(y2-y1)/d*w2*0.6} ${x2-nx*w2},${y2-ny*w2} L${x1-nx*w1},${y1-ny*w1} Q${x1-(x2-x1)/d*w1*0.8},${y1-(y2-y1)/d*w1*0.8} ${x1+nx*w1},${y1+ny*w1}Z`,fill,3,'filter="url(#paintfx)"'); };
-  let o=seg(sx,sy,ex,ey,24,21,C.coat)+E(ex,ey,21,21,C.coat,0)+seg(ex,ey,wx,wy,21,19,C.coat);
-  o+=L(`M${ex-6},${ey-4} q8,6 14,2`,1.5,C.coatD,0.8); // elbow crease
-  const cx2=ex+(wx-ex)*0.68, cy2=ey+(wy-ey)*0.68; o+=seg(cx2,cy2,wx,wy,25,25,C.coatL)+L(`M${cx2+(wx-cx2)*0.5-14},${cy2+(wy-cy2)*0.5} l28,0`,1.2,C.coatD,0.6); // folded cuff
+// continuous limb outline through 3 joints (no seams at elbow/knee): widths w0,w1,w2
+function limbPath(p0,p1,p2,w0,w1,w2){ const n=(a,b)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1; return [-dy/d,dx/d]; };
+  const nA=n(p0,p1), nB=n(p1,p2), nm=[(nA[0]+nB[0])/2,(nA[1]+nB[1])/2], k=Math.hypot(nm[0],nm[1])||1, nJ=[nm[0]/k,nm[1]/k];
+  const off=(p,nn,w,sg)=>[p[0]+nn[0]*w*sg,p[1]+nn[1]*w*sg];
+  const a0=off(p0,nA,w0,1), a1=off(p1,nJ,w1,1), a2=off(p2,nB,w2,1), b2=off(p2,nB,w2,-1), b1=off(p1,nJ,w1,-1), b0=off(p0,nA,w0,-1);
+  const d2=[p2[0]-p1[0],p2[1]-p1[1]], l2=Math.hypot(...d2)||1, tip=[p2[0]+d2[0]/l2*w2*0.7,p2[1]+d2[1]/l2*w2*0.7];
+  const d0=[p0[0]-p1[0],p0[1]-p1[1]], l0=Math.hypot(...d0)||1, top=[p0[0]+d0[0]/l0*w0*0.9,p0[1]+d0[1]/l0*w0*0.9];
+  return `M${a0} Q${off(p1,nA,w1*1.05,1)} ${a1} Q${off(p1,nB,w1*1.05,1)} ${a2} Q${tip} ${b2} Q${off(p1,nB,w1*1.05,-1)} ${b1} Q${off(p1,nA,w1*1.05,-1)} ${b0} Q${top} ${a0}Z`; }
+function arm(sx,sy,a1,a2,s,f=1){ // shoulder (sx,sy); a1 = upper arm out from body (deg); a2 = forearm fold toward body/up
+  const r=Math.PI/180, L1=118*f, L2=104;
+  const ex=sx+s*Math.sin(a1*r)*L1, ey=sy+Math.cos(a1*r)*L1, b=a1-a2, wx=ex+s*Math.sin(b*r)*L2, wy=ey+Math.cos(b*r)*L2;
+  let o=P(limbPath([sx,sy],[ex,ey],[wx,wy],25,22,20),C.coat,3.2,'filter="url(#paintfx)"');
+  const fd=Math.hypot(wx-ex,wy-ey), ux=(wx-ex)/fd, uy=(wy-ey)/fd, c0=[wx-ux*40,wy-uy*40];
+  o+=P(limbPath(c0,[wx-ux*20,wy-uy*20],[wx,wy],26,26,26),C.coatL,3); // folded cuff
+  o+=L(`M${wx-ux*22-uy*20},${wy-uy*22+ux*20} L${wx-ux*22+uy*20},${wy-uy*22-ux*20}`,1.2,C.coatD,0.6);
+  o+=L(`M${ex-uy*10*s},${ey+ux*10*s} q${ux*8},${uy*8} ${ux*16+uy*4},${uy*16-ux*4}`,1.4,C.coatD,0.7); // elbow crease
   const ang=Math.atan2(wy-ey,wx-ex)*180/Math.PI-90;
   o+=`<g transform="translate(${wx},${wy}) rotate(${ang})">${handLocal(s)}</g>`;
   return o; }
-function leg(hx,hy,a1,lift,s,shoeTilt=0){ // hip (hx,hy); a1 = splay angle (deg, + outward); lift 0..1 = knee raised toward camera (foreshortened)
+function leg(hx,hy,a1,lift,s,shoeTilt=0){ // hip (hx,hy); a1 = splay (deg, + outward); lift 0..1 = knee raised toward camera
   const r=Math.PI/180, L1=160*(1-lift*0.2), L2=150*(1-lift*0.6);
   const kx=hx+s*Math.sin(a1*r)*L1, ky=hy+Math.cos(a1*r)*L1, ax=kx-s*lift*8, ay=ky+L2;
-  const seg=(x1,y1,x2,y2,w1,w2)=>{ const d=Math.hypot(x2-x1,y2-y1), nx=-(y2-y1)/d, ny=(x2-x1)/d;
-    return P(`M${x1+nx*w1},${y1+ny*w1} L${x2+nx*w2},${y2+ny*w2} L${x2-nx*w2},${y2-ny*w2} L${x1-nx*w1},${y1-ny*w1}Z`,C.trou,3,'filter="url(#paintfx)"')+L(`M${x1+nx*w1*0.3},${y1+ny*w1*0.3} L${x2+nx*w2*0.3},${y2+ny*w2*0.3}`,1.4,C.trouL,0.85); };
-  let o=seg(hx,hy,kx,ky,24,22+lift*4)+E(kx,ky,22+lift*4,22+lift*4,C.trou,0)+seg(kx,ky,ax,ay,22+lift*4,19);
-  if(lift>0.2) o+=L(`M${kx-16},${ky+4} q16,8 32,0`,1.6,"#15110d",0.7); // knee fold
+  let o=P(limbPath([hx,hy],[kx,ky],[ax,ay],25,22+lift*4,19),C.trou,3,'filter="url(#paintfx)"');
+  o+=L(`M${hx+s*6},${hy+10} L${kx+s*5},${ky} L${ax+s*4},${ay-10}`,1.4,C.trouL,0.8);
+  if(lift>0.2) o+=L(`M${kx-16},${ky+4} q16,8 32,0`,1.6,"#15110d",0.7);
   o+=`<g transform="translate(${ax},${ay}) rotate(${shoeTilt}) scale(1,${1-lift*0.35})">`+P(`M-22,-6 Q-30,20 0,20 L28,20 Q32,4 22,-6Z`,C.shoe,3)+`<rect x="-26" y="15" width="56" height="7" rx="3" fill="#120d09"/></g>`;
   return o; }
 // pose = {lean, arms:{L:[a1,a2],R:[a1,a2]}, legs:{L:[a1,a2,tilt],R:[...]}, ex, bob, hem}
-function poseFigure(cx,g,pose){ let o=""; const sh=g-545, hem=g-215, hc=g-702, ex=EX[pose.ex||"neutral"], bob=pose.bob||0;
-  let body="";
-  body+=leg(cx-26,g-330,pose.legs.R[0],pose.legs.R[1],-1,pose.legs.R[2]||0)+leg(cx+26,g-330,pose.legs.L[0],pose.legs.L[1],1,pose.legs.L[2]||0);
-  body+=sweater(cx,sh,g-340,50)+`<g transform="translate(${cx},${sh}) rotate(${pose.hem||0}) translate(${-cx},${-sh})">`+coatFront(cx,sh,hem,48,false,false)+`</g>`;
-  body+=turtleneck(cx,g-592,sh+4,36)+`<ellipse cx="${cx}" cy="${g-584}" rx="44" ry="16" fill="#2a1a0c" opacity="0.45" filter="url(#soft)"/>`+ribbon(cx,sh+4);
-  body+=arm(cx-104,sh+18,pose.arms.R[0],pose.arms.R[1],-1)+arm(cx+104,sh+18,pose.arms.L[0],pose.arms.L[1],1);
-  const tilt=pose.head||0;
-  body+=`<g transform="translate(${cx},${g-590}) rotate(${tilt}) scale(1.2) translate(${-cx},${-(g-590)+26})">`+hair(cx,hc-34,112,"front")+faceFront(cx,hc,0,false,ex)+fringe(cx,hc-84,60,"front")+brows(cx,hc,ex)+`</g>`;
-  o=`<g transform="translate(0,${bob}) rotate(${pose.lean||0} ${cx} ${g})">${body}</g>`;
+function poseFigure(cx,g,pose){ const sh=g-545, hem=g-215, hc=g-702, ex=EX[pose.ex||"neutral"], bob=pose.bob||0, hip=pose.hip||0, tilt=pose.tilt||0;
+  const A=pose.arms, Lg=pose.legs;
+  // legs carry the weight: the standing leg stays under the shifted hip
+  let legs=leg(cx-26+hip,g-330,Lg.R[0],Lg.R[1],-1,Lg.R[2]||0)+leg(cx+26+hip,g-330,Lg.L[0],Lg.L[1],1,Lg.L[2]||0);
+  // upper body rotates against the hips around the waist (contrapposto)
+  let up=sweater(cx,sh,g-340,50)+coatFront(cx,sh,hem,48,false,false);
+  up+=turtleneck(cx,g-592,sh+4,36)+`<ellipse cx="${cx}" cy="${g-584}" rx="44" ry="16" fill="#2a1a0c" opacity="0.45" filter="url(#soft)"/>`+ribbon(cx,sh+4);
+  up+=arm(cx-96,sh+24,A.R[0],A.R[1],-1,A.R[2]||1)+arm(cx+96,sh+24,A.L[0],A.L[1],1,A.L[2]||1);
+  for(const s2 of [-1,1]) up+=`<path d="M${cx+s2*70},${sh-2} Q${cx+s2*104},${sh-2} ${cx+s2*118},${sh+30} Q${cx+s2*112},${sh+52} ${cx+s2*90},${sh+50} Q${cx+s2*74},${sh+30} ${cx+s2*70},${sh-2}Z" fill="${C.coat}" filter="url(#paintfx)"/><path d="M${cx+s2*70},${sh-2} Q${cx+s2*104},${sh-2} ${cx+s2*118},${sh+30}" stroke="${C.ink}" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+  up+=`<g transform="translate(${cx},${g-590}) rotate(${pose.head||0}) scale(1.2) translate(${-cx},${-(g-590)+26})">`+hair(cx,hc-34,112,"front")+faceFront(cx,hc,0,false,ex)+fringe(cx,hc-84,60,"front")+brows(cx,hc,ex)+`</g>`;
+  // a fore-arm that comes in front of the face (thinking) is drawn last so the hand sits on top
+  if(pose.handFront) up+=arm(cx-96,sh+24,A.R[0],A.R[1],-1,A.R[2]||1);
+  const o=`<g transform="translate(0,${bob}) rotate(${pose.lean||0} ${cx} ${g})">${legs}<g transform="translate(${hip},0) rotate(${tilt} ${cx} ${g-340})">${up}</g></g>`;
   return `<g filter="url(#glow)"><g filter="url(#drop)"><g filter="url(#paintfx)"><g filter="url(#ink)">${o}</g></g></g></g>`;
 }
-const POSES={ // arms: [upper-arm angle out from body, forearm fold]; legs: [splay, knee lift 0..1, shoe tilt]
-  idle:{ex:"neutral",arms:{L:[6,4],R:[6,4]},legs:{L:[3,0],R:[3,0]}},
-  walk:{ex:"neutral",lean:2,bob:-6,arms:{L:[16,14],R:[4,24]},legs:{L:[6,0],R:[2,0.6,-16]},hem:2},
-  run:{ex:"determined",lean:7,bob:-16,head:3,arms:{L:[28,105],R:[30,95]},legs:{L:[10,0,6],R:[0,1,-28]},hem:5},
-  point:{ex:"determined",arms:{L:[92,0],R:[6,4]},legs:{L:[8,0],R:[3,0]},head:-4},
-  startled:{ex:"surprised",lean:-5,bob:-4,head:-5,arms:{L:[62,-110],R:[62,-110]},legs:{L:[12,0],R:[2,0.4,-10]},hem:-3},
-  thinking:{ex:"suspicious",head:6,arms:{L:[12,112],R:[22,178]},legs:{L:[5,0],R:[2,0.15,-4]}},
+const POSES={ // arms: [upper-arm angle out, forearm fold, upper-arm length scale]; legs: [splay, knee lift 0..1, shoe tilt]; hip px shift, tilt = shoulder counter-tilt
+  idle:{ex:"neutral",hip:7,tilt:-2.5,head:3,arms:{L:[9,16],R:[5,10]},legs:{L:[4,0],R:[0,0.14,-6]}},
+  walk:{ex:"neutral",lean:2,bob:-6,hip:-5,tilt:2.5,head:-2,arms:{L:[22,26],R:[3,34]},legs:{L:[6,0],R:[2,0.55,-14]}},
+  run:{ex:"determined",lean:7,bob:-16,hip:-4,tilt:-3,head:3,arms:{L:[30,112,0.8],R:[36,100,0.75]},legs:{L:[10,0,6],R:[0,1,-28]}},
+  point:{ex:"determined",hip:6,tilt:-3,head:-5,arms:{L:[90,6],R:[7,14]},legs:{L:[8,0],R:[1,0.12,-4]}},
+  startled:{ex:"surprised",lean:-6,bob:-4,hip:-3,tilt:3,head:-6,arms:{L:[58,-112],R:[68,-98]},legs:{L:[12,0],R:[0,0.4,-10]}},
+  thinking:{ex:"suspicious",hip:7,tilt:2,head:7,handFront:true,arms:{L:[14,100,0.85],R:[10,160,0.45]},legs:{L:[5,0],R:[0,0.16,-5]}},
 };
