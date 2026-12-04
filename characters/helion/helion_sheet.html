@@ -20,7 +20,8 @@ function clump(bx,by,a,len,w,bend,col,sw=2.3){
   const t=[bx+dx*len+px*bend*len*0.45, by+dy*len+py*bend*len*0.45];
   const c1=[bx+dx*len*0.55+px*(w*0.55+bend*len*0.42), by+dy*len*0.55+py*(w*0.55+bend*len*0.42)];
   const c2=[bx+dx*len*0.62+px*(-w*0.15+bend*len*0.3), by+dy*len*0.62+py*(-w*0.15+bend*len*0.3)];
-  let o=P(`M${l[0]},${l[1]} Q${c1[0]},${c1[1]} ${t[0]},${t[1]} Q${c2[0]},${c2[1]} ${r[0]},${r[1]}Z`,col,sw);
+  const tw=w*0.13, tl=[t[0]+px*tw-dx*tw,t[1]+py*tw-dy*tw], tr=[t[0]-px*tw-dx*tw,t[1]-py*tw-dy*tw], tt=[t[0]+dx*tw*0.9,t[1]+dy*tw*0.9];
+  let o=P(`M${l[0]},${l[1]} Q${c1[0]},${c1[1]} ${tl[0]},${tl[1]} Q${tt[0]},${tt[1]} ${tr[0]},${tr[1]} Q${c2[0]},${c2[1]} ${r[0]},${r[1]}Z`,col,sw);
   // two strand lines following the clump + a soft light streak
   for(const k of [-0.18,0.16]) o+=L(`M${bx+px*w*k},${by+py*w*k} Q${bx+dx*len*0.5+px*(w*k+bend*len*0.3)},${by+dy*len*0.5+py*(w*k+bend*len*0.3)} ${bx+dx*len*0.85+px*bend*len*0.4},${by+dy*len*0.85+py*bend*len*0.4}`,1.05,C.hairD,0.7);
   o+=L(`M${bx+px*w*0.28},${by+py*w*0.28} Q${bx+dx*len*0.4+px*(w*0.3+bend*len*0.25)},${by+dy*len*0.4+py*(w*0.3+bend*len*0.25)} ${bx+dx*len*0.62+px*(w*0.12+bend*len*0.32)},${by+dy*len*0.62+py*(w*0.12+bend*len*0.32)}`,2.4,"#f0d79c",0.42);
@@ -92,23 +93,31 @@ function turtleneck(cx,top,bot,w){ let o=P(`M${cx-w},${top} L${cx-w*1.1},${bot} 
 function ribbon(cx,y){ return P(`M${cx},${y} Q${cx-26},${y-14} ${cx-30},${y+2} Q${cx-24},${y+14} ${cx},${y+4} Q${cx+24},${y+14} ${cx+30},${y+2} Q${cx+26},${y-14} ${cx},${y}Z`,C.tie,2.6)
   + P(`M${cx-4},${y+4} L${cx-22},${y+74} L${cx-12},${y+76} L${cx},${y+12}Z`,C.tie,2.2)+P(`M${cx+4},${y+4} L${cx+18},${y+70} L${cx+8},${y+72} L${cx},${y+12}Z`,C.tie,2.2); }
 function mottle(id){ return `filter="url(#mot)" clip-path="url(#${id})"`; }
-function coatFront(cx,sh,hem,openW,tq){ let o=""; const shw=100, hw=130, k=tq?-14:0;
-  // back panel + sleeves first
-  for(const s of [-1,1]){ const x0=cx+s*shw;
-    o+=P(`M${x0},${sh+6} Q${x0+s*30},${sh+60} ${x0+s*34},${sh+200} L${x0+s*36},${sh+228} L${x0+s*2},${sh+232} Q${x0-s*6},${sh+120} ${x0-s*14},${sh+40}Z`,C.coat,3.2); // sleeve
-    o+=P(`M${x0+s*36},${sh+190} L${x0+s*40},${sh+234} L${x0-s*2},${sh+238} L${x0-s*4},${sh+194}Z`,C.coatL,3); // folded cuff
-    o+=L(`M${x0+s*38},${sh+212} L${x0},${sh+216}`,1.2,C.coatD,0.7);
-    o+=P(`M${x0+s*4},${sh+236} q${s*10},26 ${s*6},52 q${-s*8},10 ${-s*22},0 q${-s*8},-24 ${-s*6},-50Z`,C.skin,2.8); // hand
-    for(let f=0;f<3;f++) o+=L(`M${x0+s*(-6+f*7)},${sh+262} l${s*1},18`,1.2,C.skinD,0.9);
-  }
-  for(const s of [-1,1]){ const xo=cx+s*shw, xi=cx+s*openW+(s<0?0:k);
-    const d=`M${xo},${sh} Q${xo+s*14},${(sh+hem)/2} ${cx+s*hw},${hem} L${cx+s*openW*0.9},${hem+4} L${xi},${sh+150} L${cx+s*34},${sh-6}Z`;
-    o+=`<clipPath id="cp${cx}${s}"><path d="${d}"/></clipPath>`+P(d,C.coat,3.4)+`<rect x="${cx-200}" y="${sh-50}" width="400" height="${hem-sh+80}" ${mottle(`cp${cx}${s}`)}/>`
-      +`<g clip-path="url(#cp${cx}${s})"><path d="M${cx+s*openW},${sh+40} L${cx+s*openW*1.6},${sh+60} L${cx+s*hw*0.8},${hem} L${cx+s*openW*0.9},${hem}Z" fill="#1a1006" opacity="0.32" filter="url(#soft)"/><path d="M${xo},${sh+20} Q${xo+s*8},${(sh+hem)/2} ${cx+s*hw},${hem}" stroke="#1a1006" stroke-width="26" opacity="0.28" fill="none" filter="url(#soft)"/></g>`;
-    o+=P(`M${cx+s*34},${sh-6} L${cx+s*70},${sh+6} L${cx+s*58},${sh+46} L${cx+s*76},${sh+60} L${xi},${sh+150} Z`,C.coatL,2.8); // lapel
-    o+=L(`M${cx+s*(hw-12)},${hem-8} l${-s*8},10 l${-s*6},-6 l${-s*10},12`,2,C.ink,0.8); // frayed hem
-    o+=E(cx+s*(openW+18),sh+218,8,8,C.coatD,2.6);
+function coatFront(cx,sh,hem,openW,tq){ let o=""; const F=s=>tq?(s<0?0.8:1.06):1;
+  // raised collar behind the neck
+  o+=P(`M${cx-60*F(-1)},${sh+2} Q${cx-58*F(-1)},${sh-34} ${cx-30},${sh-40} L${cx+30},${sh-40} Q${cx+58*F(1)},${sh-34} ${cx+60*F(1)},${sh+2}Z`,C.coatD,3);
+  for(const s of [-1,1]){ const shw=100*F(s), hw=130*F(s), ow=openW*F(s), xo=cx+s*shw, xi=cx+s*ow+(tq?-10:0);
+    const d=`M${xo},${sh} Q${xo+s*14},${(sh+hem)/2} ${cx+s*hw},${hem} L${cx+s*ow*0.9},${hem+4} L${xi},${sh+150} L${cx+s*34},${sh-6}Z`;
+    o+=`<clipPath id="cp${cx}${s}"><path d="${d}"/></clipPath>`+P(d,C.coat,3.4,'filter="url(#paintfx)"')+`<rect x="${cx-200}" y="${sh-50}" width="400" height="${hem-sh+80}" ${mottle(`cp${cx}${s}`)}/>`
+      +`<g clip-path="url(#cp${cx}${s})"><path d="M${cx+s*ow},${sh+40} L${cx+s*ow*1.6},${sh+60} L${cx+s*hw*0.8},${hem} L${cx+s*ow*0.9},${hem}Z" fill="#1a1006" opacity="0.32" filter="url(#soft)"/><path d="M${xo},${sh+20} Q${xo+s*8},${(sh+hem)/2} ${cx+s*hw},${hem}" stroke="#1a1006" stroke-width="26" opacity="0.28" fill="none" filter="url(#soft)"/>`
+      +(tq&&s<0?`<rect x="${cx-200}" y="${sh-50}" width="400" height="${hem-sh+80}" fill="#120a04" opacity="0.22"/>`:'')+`</g>`;
+    o+=P(`M${cx+s*34},${sh-6} L${cx+s*72*F(s)},${sh+6} L${cx+s*60*F(s)},${sh+46} L${cx+s*80*F(s)},${sh+62} L${xi},${sh+150} Z`,C.coatL,2.8); // lapel
+    o+=L(`M${cx+s*58*F(s)},${sh+46} L${cx+s*46*F(s)},${sh+52}`,1.4,C.coatD,0.8);
+    o+=P(`M${cx+s*(ow+30)},${sh+262} L${cx+s*(hw-14)},${sh+258} L${cx+s*(hw-12)},${sh+280} L${cx+s*(ow+32)},${sh+284}Z`,C.coatL,2.4); // pocket flap
+    o+=L(`M${cx+s*(hw-12)},${hem-8} l${-s*8},10 l${-s*6},-6 l${-s*10},12 l${-s*6},-8`,2,C.ink,0.8); // frayed hem
+    o+=E(cx+s*(ow+18),sh+218,8,8,C.coatD,2.6)+L(`M${cx+s*(ow+15)},${sh+216} l6,4`,1.2,"#8a7656",0.8);
     o+=L(`M${xo-s*6},${sh+30} Q${xo+s*4},${sh+150} ${cx+s*(hw-18)},${hem-14}`,1.3,C.coatD,0.7); // seam
+    o+=L(`M${cx+s*(ow+40)},${sh+300} Q${cx+s*(ow+56)},${hem-60} ${cx+s*(ow+48)},${hem-10}`,1.2,C.coatD,0.6)+L(`M${cx+s*(hw-30)},${sh+120} Q${cx+s*(hw-26)},${sh+200} ${cx+s*(hw-40)},${sh+250}`,1.1,C.coatD,0.5); // folds
+  }
+  for(const s of [-1,1]){ const shw=104*F(s), x0=cx+s*shw;
+    o+=P(`M${x0},${sh+6} Q${x0+s*34},${sh+60} ${x0+s*38},${sh+196} L${x0+s*40},${sh+222} L${x0-s*2},${sh+226} Q${x0-s*8},${sh+120} ${x0-s*16},${sh+40}Z`,C.coat,3.2,'filter="url(#paintfx)"'); // sleeve
+    o+=L(`M${x0+s*12},${sh+118} q${s*10},6 ${s*22},2`,1.5,C.coatD,0.8)+L(`M${x0+s*8},${sh+132} q${s*12},8 ${s*26},4`,1.3,C.coatD,0.7)+L(`M${x0+s*20},${sh+60} Q${x0+s*30},${sh+120} ${x0+s*30},${sh+180}`,1.2,C.coatD,0.5);
+    o+=P(`M${x0+s*42},${sh+176} Q${x0+s*48},${sh+204} ${x0+s*46},${sh+240} L${x0-s*6},${sh+246} Q${x0-s*8},${sh+208} ${x0-s*6},${sh+180}Z`,C.coatL,3); // big folded cuff
+    o+=L(`M${x0+s*44},${sh+200} Q${x0+s*20},${sh+206} ${x0-s*6},${sh+202}`,1.3,C.coatD,0.75)+L(`M${x0+s*40},${sh+184} L${x0+s*36},${sh+242}`,1.1,C.coatD,0.5);
+    // hand: palm + thumb + finger separations
+    o+=P(`M${x0+s*8},${sh+244} Q${x0+s*22},${sh+262} ${x0+s*18},${sh+294} Q${x0+s*8},${sh+306} ${x0-s*8},${sh+300} Q${x0-s*16},${sh+276} ${x0-s*10},${sh+246}Z`,C.skin,2.8);
+    o+=P(`M${x0-s*10},${sh+252} q${-s*10},10 ${-s*8},26 q${s*6},4 ${s*10},-4Z`,C.skin,2.4);
+    for(let f=0;f<3;f++) o+=L(`M${x0+s*(-2+f*7)},${sh+278} q${s*1},10 ${s*0},20`,1.2,C.skinD,0.9);
   }
   return o; }
 function coatBack(cx,sh,hem){ const shw=104,hw=132; let o="";
@@ -125,8 +134,8 @@ function coatBack(cx,sh,hem){ const shw=104,hw=132; let o="";
 
 // ---- assemble a view at (cx, ground) ----
 function view(cx,g,mode){ let o=""; const sh=g-545, hem=g-215, hc=g-702;
-  if(mode==="front"||mode==="tq"){ const k=mode==="tq"?-12:0;
-    o+=trousers(cx+k*0.5,g-330,g-24,44); o+=sweater(cx+k,sh,g-340,50); o+=coatFront(cx,sh,hem,48,mode==="tq");
+  if(mode==="front"||mode==="tq"){ const k=mode==="tq"?-22:0;
+    o+=trousers(cx+k*0.6,g-330,g-24,mode==="tq"?40:44); o+=sweater(cx+k,sh,g-340,50); o+=coatFront(cx,sh,hem,48,mode==="tq");
     o+=turtleneck(cx+k,g-592,sh+4,36); o+=`<ellipse cx="${cx+k}" cy="${g-584}" rx="44" ry="16" fill="#2a1a0c" opacity="0.45" filter="url(#soft)"/>`; o+=ribbon(cx+k,sh+4);
     for(const s2 of [-1,1]) o+=L(`M${cx+s2*40},${sh-4} Q${cx+s2*82},${sh-2} ${cx+s2*98},${sh+16}`,3,"#a88a58",0.55);
     o+=`<g transform="translate(${cx},${g-590}) scale(1.2) translate(${-cx},${-(g-590)+26})">`+hair(cx+k,hc-34,112,mode)+faceFront(cx,hc,k*1.6,mode==="tq")+fringe(cx+k*1.6,hc-84,58,mode)+`</g>`;
@@ -161,19 +170,28 @@ function view(cx,g,mode){ let o=""; const sh=g-545, hem=g-215, hc=g-702;
     for(let i=0;i<7;i++){ const u=i/6-0.5; o+=clump(cx+u*150+(rnd()-0.5)*10,hc-10+rnd()*14,Math.PI/2+u*0.7+(rnd()-0.5)*0.3,74+rnd()*30,58,(u<0?1:-1)*(0.6+rnd()*0.4),i%2?C.hairL:C.hair,2.3); }
     o+=`</g>`;
   }
-  return `<g filter="url(#paintfx)"><g filter="url(#ink)">${o}</g></g>`;
+  return `<g filter="url(#drop)"><g filter="url(#paintfx)"><g filter="url(#ink)">${o}</g></g></g>`;
 }
 let body=`<defs>
  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+ <filter id="drop" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dx="8" dy="12"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.3 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
  <filter id="paintfx" x="-5%" y="-5%" width="110%" height="110%">
    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="4" seed="21" result="big"/>
    <feColorMatrix in="big" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.17  0 0 0 0 0.08  0 0 0 0.9 -0.42" result="blot"/>
-   <feComposite in="blot" in2="SourceAlpha" operator="in" result="blotIn"/>
+   <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.8 -1.4 -0.25 0 1.6" result="darkmask"/>
+   <feComposite in="blot" in2="darkmask" operator="in" result="blotM"/>
+   <feComposite in="blotM" in2="SourceAlpha" operator="in" result="blotIn"/>
+   <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="3" seed="13" result="brush"/>
+   <feColorMatrix in="brush" type="matrix" values="0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0.75 -0.42" result="brushc"/>
+   <feComposite in="brushc" in2="darkmask" operator="in" result="brushM"/>
+   <feComposite in="brushM" in2="SourceAlpha" operator="in" result="brushIn"/>
    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="fine"/>
-   <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 0 0.04  0 0 0 0.9 -0.25" result="fg"/>
+   <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.07  0 0 0 0 0.04  0 0 0 0.6 -0.2" result="fg"/>
    <feComposite in="fg" in2="SourceAlpha" operator="in" result="fgIn"/>
-   <feBlend in="SourceGraphic" in2="blotIn" mode="multiply" result="b1"/>
+   <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="softsrc"/>
+   <feBlend in="softsrc" in2="blotIn" mode="multiply" result="b0"/>
+   <feBlend in="b0" in2="brushIn" mode="multiply" result="b1"/>
    <feBlend in="b1" in2="fgIn" mode="multiply" result="b2"/>
    <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="sh"/><feOffset in="sh" dx="6" dy="10" result="sho"/>
    <feComposite in="sho" in2="SourceAlpha" operator="out" result="drop"/><feColorMatrix in="drop" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0" result="dropc"/>
