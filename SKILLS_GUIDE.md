@@ -414,3 +414,18 @@
 | `scientific-pkg-gget` | gget CLI and Python workflow for quick genomic database queries, sequence lookup, BLAST-style searches, enrichment checks, and reproducible bioinformatics evidence logs. |
 | `social-graph-ranker` | Weighted social-graph ranking for warm intro discovery, bridge scoring, and network gap analysis across X and LinkedIn. |
 | `visa-doc-translate` | Translate visa document images (bank deposit, employment, income, and retirement certificates; HEIC, PNG, or JPG) into English via OCR and produce a bilingual PDF pairing the original image with a formatted certified-style transla… |
+
+## 🔍 REA — Reverse Engineer Anything (নতুন, ২৯টা skill)
+
+হারানো source code উদ্ধার, binary/APK/firmware খুলে দেখা, codebase বুঝে knowledge graph বানানো।
+
+- **শুরুর skill:** `reverse-engineer-anything` (সব target-এর জন্য), `rea-universal-orchestrator` (কাজ ভাগ করে দেয়)
+- **Source উদ্ধার:** `rea-full-code-recovery`, `rea-web-bundle-recovery`, `rea-mobile-app-recovery`, `rea-game-asset-recovery`, `rea-database-storage-recovery`, `rea-protocol-api-recovery`, `rea-firmware-iot-extension`
+- **Binary:** `rea-binary-disassembly`, `rea-anti-evasion`, `rea-performance-crash-triage`
+- **কোড বোঝা:** `understand`, `understand-chat`, `understand-dashboard`, `understand-diff`, `understand-domain`, `understand-explain`, `understand-figma`, `understand-knowledge`, `understand-onboard`
+- **অনুমতি/নিয়ম:** `rea-owner-authorization`, `rea-personal-use-authorization` — শুধু নিজের বা অনুমতি নেওয়া জিনিস reverse করার জন্য।
+
+**Setup:** REA MCP server লাগে → `claude mcp add rea -- npx -y rea-agents@latest run`। Binary কাজে Ghidra বা IDA লাগে।
+**মনে রেখো:** শুধু নিজের সফটওয়্যার, অথবা যেটার লিখিত অনুমতি আছে, সেটাই reverse করবে।
+
+> দ্রষ্টব্য: এই pack-এর সাথে আসা offensive hacking skill (exploit, C2, shellcode) গুলো install করা হয়নি, কারণ ওগুলো তুমি চাওনি আর আলাদা অনুমতি লাগে।
