@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HELION kit</title>
+<style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script src="helion_lib.js"></script>
+<script>
+// ?sheet=expressions|poses  or ?one=expr:NAME / ?one=pose:NAME (transparent single asset)
+const q=new URLSearchParams(location.search), S=document.getElementById('s');
+const BG=`<rect width="1920" height="1080" fill="url(#bg)"/><rect width="1920" height="1080" filter="url(#paint)"/>`;
+const title=(t,sub)=>`<text x="70" y="104" font-family="Georgia, serif" font-size="80" letter-spacing="10" fill="#e3d6b4" filter="url(#ink)">HELION</text><text x="74" y="140" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#a99a78">${sub}</text>`;
+const lab=(x,y,t)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="5" fill="#cbbd98">${t.toUpperCase()}</text>`;
+function bust(cx,cy,name,sc=1){ const ex=EX[name]; const g=cy+590; // head + collar only
+  let o=`<g transform="translate(${cx},${cy}) scale(${sc}) translate(${-cx},${-cy})">`;
+  o+=turtleneck(cx,cy-2,cy+40,36)+P(`M${cx-110},${cy+44} Q${cx},${cy+20} ${cx+110},${cy+44} L${cx+130},${cy+120} L${cx-130},${cy+120}Z`,C.coat,3)+ribbon(cx,cy+44);
+  o+=`<g transform="translate(${cx},${cy}) scale(1.2) translate(${-cx},${-cy+26})">`+hair(cx,cy-112-34,112,"front")+faceFront(cx,cy-112,0,false,ex)+fringe(cx,cy-112-84,60,"front")+brows(cx,cy-112,ex)+`</g></g>`;
+  return `<g filter="url(#glow)"><g filter="url(#drop)"><g filter="url(#paintfx)"><g filter="url(#ink)">${o}</g></g></g></g>`; }
+let b=DEFS(); const sheet=q.get('sheet'), one=q.get('one');
+if(sheet==="expressions"){ b+=BG+title("","EXPRESSION SHEET · 8 EXPRESSIONS"); const names=Object.keys(EX);
+  names.forEach((n,i)=>{ const cx=250+(i%4)*470, cy=i<4?470:930; b+=bust(cx,cy-60,n,0.78)+lab(cx,cy+52,n); }); }
+else if(sheet==="poses"){ b+=BG+title("","MOVEMENT & ACTION POSES · 6 POSES"); const names=Object.keys(POSES);
+  const XS=[150,430,720,980,1460,1770]; names.forEach((n,i)=>{ const cx=XS[i]; b+=`<g transform="translate(${cx},1000) scale(0.62) translate(${-cx},-1000)">`+poseFigure(cx,1000,POSES[n])+`</g>`+`<ellipse cx="${cx}" cy="1004" rx="110" ry="12" fill="#000" opacity="0.28"/>`+lab(cx,1056,n); }); }
+else if(one){ const [kind,n]=one.split(':');
+  if(kind==="expr") b+=bust(960,700,n,1.5); else b+=`<g transform="translate(960,1060) scale(0.95) translate(-960,-1000)">`+poseFigure(960,1000,POSES[n])+`</g>`; }
+S.innerHTML=b+(sheet?`<rect width="1920" height="1080" filter="url(#grain)" style="mix-blend-mode:multiply"/>`:"");
+</script></body></html>
