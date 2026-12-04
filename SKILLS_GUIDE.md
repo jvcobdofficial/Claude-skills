@@ -17,9 +17,9 @@
 | `librosa-audio` | `pip install librosa soundfile` |
 | `manim`, `manim-video` | `pip install manim` (system-এ cairo/pango লাগে) |
 | `story-*` (StickStory) | `StickStory-Pack/00-setup/setup.sh` চালাও |
-| `lemo-opuscar` | প্রথমবার নিজেই library clone করে (~/lemo-opuscar) |
-| `pixelfx` | project-এর পাশে `git clone https://github.com/patch-gg/pixelfx` |
-| `blender-mcp` | শুধু তোমার নিজের কম্পিউটারে: Blender + `claude mcp add blender -- uvx blender-mcp` |
+| `lemo-opuscar` | ৯৯টা film style-এ (তেলরং, জলরং, উকিয়ো-এ...) শুধু কোড দিয়ে ছোট ছবি বানানো |
+| `pixelfx` | ২৪৪টা তৈরি pixel art effect ও sprite animation (আগুন, বিস্ফোরণ, জাদু...) |
+| `blender-mcp` | Claude থেকে চালু থাকা Blender নিয়ন্ত্রণ: object, material, আলো, camera, render |
 
 এগুলো ছাড়াও আছে **72টা agent** (`.claude/agents/`, যেমন code-reviewer, planner) আর **99টা slash command** (`.claude/commands/`)। ECC hooks install করা নেই; চালু করতে চাইলে আগে জিজ্ঞেস করা হবে।
 
@@ -43,377 +43,377 @@
 
 | Skill | কী কাজ করে / কখন লাগে |
 |---|---|
-| `blender-mcp` | Control a running Blender from Claude through the Blender MCP server (github.com/ahujasid/blender-mcp) - create and edit objects, materials, lighting and cameras, run Blender Python, pull Poly Haven / Sketchfab / Hyper3D assets, a… |
-| `blender-motion-state-inspection` | Inspects Blender characters, rigs, poses, animation retargeting, ground contact, facing direction, or model-vs-motion alignment where screenshots alone are not enough. |
-| `crosspost` | Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. |
-| `earshot` | Make sounds with earshot whenever a product, game, page, animation or film needs a sound and no recording is at hand - interface sounds (taps, toggles, hovers, typing, success, error, notifications), everyday foley for games, 3D a… |
-| `eyes` | Watch videos as an agent: index a video once (URL or local file), then skim contact sheets, search what was said or shown with word-exact timestamps, zoom into exact moments, and measure its editing DNA (pacing, captions, audio, c… |
-| `lemo-opuscar` | Direct and produce a short film made entirely in code, in one of the styles of the Lemo-Opuscar library (e.g. |
-| `librosa-audio` | Analyse music and voice audio with librosa (github.com/librosa/librosa) for video work - tempo and beat grid, onsets, loudness/energy curves, silence and pause detection, spectral features, pitch. |
-| `manim` | This skill should be used when the user asks to "make a math animation", "animate an equation", "use Manim", "make a 3Blue1Brown-style video", "plot or animate a graph/function", "visualize a math/physics/CS concept", "morph one f… |
-| `manim-video` | Build reusable Manim explainers for technical concepts, graphs, system diagrams, and product walkthroughs, then hand off to the wider ECC video stack if needed. |
-| `motion-advanced` | Advanced motion patterns for React / Next.js — drag & drop, gestures, text animations, SVG path drawing, custom hooks, imperative sequences (useAnimate), loaders, and the full API decision tree. |
-| `motion-foundations` | Motion tokens, spring presets, performance rules, device adaptation, accessibility enforcement, and SSR safety for React / Next.js using motion/react. |
-| `motion-patterns` | Production-ready animation patterns for React / Next.js — button, modal, toast, stagger, page transitions, exit animations, scroll, and layout — built on motion-foundations tokens and springs. |
-| `pixelfx` | Make pixel art effects and sprite animations in code with the pixelfx library, which has 244 ready-made ones, acted out by a character who winds up, freezes on contact and recovers (fire, explosions, water, ice, lightning, sci-fi,… |
-| `react-three-rapier` | Add real-time physics (rigid bodies, colliders, joints, forces, collision events) to React Three Fiber scenes with @react-three/rapier (github.com/pmndrs/react-three-rapier). |
-| `real-sound` | Build premium, realistic soundtracks for code-made videos and animations from real licensed recordings - launch films, product and feature videos, UI walkthroughs, logo stings, explainers, trailers and animated shorts made with Re… |
-| `remotion-video-creation` | Best practices for Remotion - Video creation in React. |
-| `short-video-distribution` | Ship a finished vertical video to TikTok, YouTube Shorts, and Instagram Reels. |
-| `social-publisher` | Agent-driven scheduling and publishing of social media posts across 13 platforms via SocialClaw. |
-| `story-lifecycle` | Manage a file-based epic → story → sprint development loop without requiring an external project management tool. |
-| `story-pipeline` | Stage 8 build of a Stick Story tech-news video after the viewer says "start" - voice, word timing, scene planning, plates, characters, maps, charts, SFX mix, QA and chunked final render. |
-| `story-script` | Stages 1-6 of the Stick Story pack - trending categories, topics, research, length, news-explainer script, and the minimal material list (people photos, logos, optional AI background prompts). |
-| `story-style` | Locked Stick Story look - character, environment, map, chart, motion, camera, text and sound rules (tokens and timings). |
-| `story-thumbnails` | Stage 9 - design and render 3 different click-worthy YouTube thumbnails from scratch for a Stick Story video, matching the pro "cartoon CEO drama" thumbnail look (story background, huge expressive character with neon rim, hero obj… |
-| `story-toolkit` | Catalogue of the Stick Story Remotion components (core, rig2, fx, fx2, thumb) with props, and recipes for common tech-news beats. |
-| `story-voice` | Voiceover handling for Stick Story - trimming, offline Kokoro TTS, pocketsphinx word alignment, and anchoring actions/SFX to word frames. |
-| `tasteforge-video` | Use for file-driven multimodal image, video, and 3D-asset discovery; taste interviews; distill or apply workflows; style-pack validation; editable EDL/FCPXML export; provenance audits; and offline planning that must fail closed be… |
-| `token-card` | Render a token-usage stat card from local Claude Code, Codex, Gemini CLI, and OpenCode session logs and commit it into the repository as a file. |
-| `ui-canvas` | Preview a UI component mockup in a local browser canvas where the human directly edits it (move, resize, edit text, delete, restyle), switches mobile/desktop/custom viewports, tests it, chats with you, and clicks Save and Finish. |
-| `ui-demo` | Record polished UI demo videos using Playwright. |
-| `video-editing` | AI-assisted video editing workflows for cutting, structuring, and augmenting real footage. |
-| `video-shotcraft` | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. |
-| `videodb` | Ingest, index, search, edit, and monitor video and audio with the VideoDB Python SDK — upload from files, URLs, or RTSP feeds, build spoken and scene indexes with timestamped search and playable clips, transcode and reframe, do ti… |
-| `voicestudio` | Generate local speech with saved or designed voices, transcribe audio, and automate dubbing or narration workflows through VoiceStudio's REST API or MCP server. |
-| `voicestudio-maintainer` | Triage GitHub issues, review contributor pull requests, diagnose CI, and prepare explicitly requested releases for VoiceStudio's Electron desktop app and Python backend. |
+| `blender-mcp` | Claude থেকে চালু থাকা Blender নিয়ন্ত্রণ: object, material, আলো, camera, render |
+| `blender-motion-state-inspection` | Blender চরিত্রের rig, pose, মাটিতে পা ঠিক আছে কিনা, মুখের দিক যাচাই |
+| `crosspost` | একই কনটেন্ট X, LinkedIn, Threads, Bluesky-তে ছড়ানো |
+| `earshot` | রেকর্ডিং ছাড়াই কোড দিয়ে শব্দ বানানো (UI, গেম, অ্যানিমেশন, ফিল্ম) |
+| `eyes` | ভিডিও দেখা: একবার index করে contact sheet, কে কী বলেছে খোঁজা |
+| `lemo-opuscar` | ৯৯টা film style-এ (তেলরং, জলরং, উকিয়ো-এ...) শুধু কোড দিয়ে ছোট ছবি বানানো |
+| `librosa-audio` | গান/ভয়েস বিশ্লেষণ: beat, বিরতি, শক্তি; ভিডিও সিঙ্ক করতে |
+| `manim` | Manim দিয়ে গণিতের অ্যানিমেশন, সমীকরণ নড়াচড়া |
+| `manim-video` | Manim দিয়ে প্রযুক্তি ব্যাখ্যার ভিডিও, গ্রাফ, ডায়াগ্রাম |
+| `motion-advanced` | React-এ উন্নত অ্যানিমেশন: drag, gesture, লেখা, SVG |
+| `motion-foundations` | অ্যানিমেশনের মূল নিয়ম: spring, পারফরম্যান্স, accessibility |
+| `motion-patterns` | React-এ প্রচলিত অ্যানিমেশন: বোতাম, modal, পেজ পরিবর্তন |
+| `pixelfx` | ২৪৪টা তৈরি pixel art effect ও sprite animation (আগুন, বিস্ফোরণ, জাদু...) |
+| `react-three-rapier` | React Three Fiber scene-এ physics: পড়া, ধাক্কা, লাফানো |
+| `real-sound` | আসল লাইসেন্সকৃত রেকর্ডিং দিয়ে ভিডিওর প্রিমিয়াম সাউন্ডট্র্যাক |
+| `remotion-video-creation` | React দিয়ে ভিডিও বানানো (Remotion) এর ভালো অভ্যাস |
+| `short-video-distribution` | তৈরি vertical ভিডিও TikTok, YouTube Shorts, Reels-এ পাঠানো |
+| `social-publisher` | ১৩টা সোশ্যাল প্ল্যাটফর্মে পোস্ট সময়সূচি করে প্রকাশ |
+| `story-lifecycle` | ফাইলভিত্তিক epic→story→sprint ডেভেলপমেন্ট লুপ |
+| `story-pipeline` | Stick Story ভিডিওর ধাপ ৮: ভয়েস, শব্দ-সময়, দৃশ্য, render |
+| `story-script` | Stick Story ধাপ ১-৬: বিষয় বাছাই, গবেষণা, স্ক্রিপ্ট |
+| `story-style` | Stick Story-র নির্ধারিত চেহারা: চরিত্র, পরিবেশ, ক্যামেরা, শব্দ |
+| `story-thumbnails` | Stick Story ভিডিওর জন্য ৩টা আকর্ষণীয় YouTube থাম্বনেইল |
+| `story-toolkit` | Stick Story-র Remotion component-এর তালিকা ও ব্যবহার |
+| `story-voice` | Stick Story ভয়েসওভার: Kokoro TTS, শব্দ-সময় মেলানো |
+| `tasteforge-video` | ছবি, ভিডিও, 3D asset খোঁজা ও style প্রয়োগ |
+| `token-card` | Claude/Codex token ব্যবহারের পরিসংখ্যান কার্ড বানানো |
+| `ui-canvas` | browser-এ UI mockup দেখিয়ে মানুষকে সরাসরি এডিট করতে দেওয়া |
+| `ui-demo` | Playwright দিয়ে UI-র ডেমো ভিডিও রেকর্ড |
+| `video-editing` | AI দিয়ে আসল ফুটেজ কাটা, সাজানো ও উন্নত করা |
+| `video-shotcraft` | Remotion দিয়ে সিনেমাটিক প্রোডাক্ট ভিডিও, ১২৪টা shot card, sound effect |
+| `videodb` | VideoDB দিয়ে ভিডিও/অডিও আপলোড, খোঁজা, এডিট |
+| `voicestudio` | নিজস্ব কণ্ঠে লোকাল TTS, ট্রান্সক্রিপশন, ডাবিং |
+| `voicestudio-maintainer` | VoiceStudio repo-র issue, PR, release পরিচালনা |
 
 ## 🎨 ডিজাইন, UI ও ফ্রন্টএন্ড (28)
 
 | Skill | কী কাজ করে / কখন লাগে |
 |---|---|
-| `accessibility` | Design, implement, and audit accessible UI to WCAG 2.2 Level AA across Web, iOS, and Android — semantic ARIA roles and labels, accessibility traits and hints, focus management, contrast, target size, and screen-reader support. |
-| `angular-developer` | Generates Angular code and provides architectural guidance. |
-| `api-design` | REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate limiting for production APIs. |
-| `brand-discovery` | Run a structured, resumable multi-session brand identity interview across 8 modules (purpose, positioning, audience, personality, voice, narrative, founder tension) using laddering, 5 Whys, and projective techniques, persisting an… |
-| `brand-voice` | Build a source-derived writing style profile from real posts, essays, launch notes, docs, or site copy, then reuse that profile across content, outreach, and social workflows. |
-| `dashboard-builder` | Build monitoring dashboards that answer real operator questions for Grafana, SigNoz, and similar platforms. |
-| `design-system` | Generate a design system from an existing codebase or audit one for visual consistency: extract tokens (colors, typography, spacing, shadows) into design-tokens.json and CSS custom properties with DESIGN.md rationale and an intera… |
-| `frontend-a11y` | Accessibility patterns for React and Next.js — semantic HTML, ARIA attributes, form labeling, keyboard navigation, focus management, and screen reader support. |
-| `frontend-design-direction` | Set an ECC-specific frontend design direction for production UI work. |
-| `frontend-patterns` | Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices. |
-| `frontend-slides` | Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. |
-| `liquid-glass-design` | iOS 26 Liquid Glass design system — dynamic glass material with blur, reflection, and interactive morphing for SwiftUI, UIKit, and WidgetKit. |
-| `loop-design-check` | Design a goal-oriented agent loop or review one for failure modes: spinning, Goodhart-gaming the verifier, or running a wrong answer to completion. |
-| `make-interfaces-feel-better` | Apply concrete design-engineering details that make interfaces feel polished. |
-| `nextjs-turbopack` | Next.js 16+ and Turbopack guidance — incremental Rust bundling, file-system caching, faster dev startup and HMR, Turbopack vs webpack tradeoffs, and the middleware.ts to proxy.ts filename change. |
-| `nuxt4-patterns` | Nuxt 4 app patterns for hydration safety, performance, route rules, lazy loading, and SSR-safe data fetching with useFetch and useAsyncData. |
-| `react-native-patterns` | React Native and Expo app patterns — Expo Router navigation, state separation (server/client/route/form), TanStack Query data fetching with Zod, performant lists, NativeWind/StyleSheet styling, native APIs, and secure storage. |
-| `react-patterns` | React 18/19 patterns including hooks discipline, server/client component boundaries, Suspense + error boundaries, form actions, data fetching, state management decision trees, and accessibility-first composition. |
-| `react-performance` | React and Next.js performance optimization patterns adapted from Vercel Engineering's React Best Practices (https://github.com/vercel-labs/agent-skills). |
-| `react-testing` | React component testing with React Testing Library, Vitest/Jest, MSW for network mocking, accessibility assertions with axe, and the decision boundary between component tests and Playwright/Cypress end-to-end runs. |
-| `seo` | Audit, plan, and implement SEO improvements across technical SEO, on-page optimization, structured data, Core Web Vitals, and content strategy. |
-| `swiftui-patterns` | SwiftUI architecture patterns, state management with @Observable, view composition, navigation, performance optimization, and modern iOS/macOS UI best practices. |
-| `taste` | Creative-direction layer for music videos and short-form edits in the angelcore / cloud-trance / hyperpop family — a named-genre aesthetic vocabulary, mood + color + light system, beat-synced editing grammar, and a pipeline chaini… |
-| `taste-application` | Generate new video against a distilled style pack and cut it into a finished piece - plan takes from the reference's cut rhythm, generate on fal, grade with the pack's measured LUT, cut at the measured cadence, weave in existing f… |
-| `taste-distillation` | Measure a set of reference videos into a reusable style pack - colour grade as a 3D LUT, cut rhythm as a shot-length distribution, hero stills, screen-blend overlay plates, and a text spec for a generative model. |
-| `ui-to-vue` | Use when the user has UI screenshots or design exports that need batch conversion into Vue 3 components, especially with Vant, Element Plus, or Ant Design Vue. |
-| `vite-patterns` | Vite build tool patterns including config, plugins, HMR, env variables, proxy setup, SSR, library mode, dependency pre-bundling, and build optimization. |
-| `vue-patterns` | Vue.js 3 Composition API patterns, component architecture, reactivity best practices, Pinia state management, Vue Router navigation, and Nuxt SSR patterns. |
+| `accessibility` | Web, iOS, Android-এ WCAG 2.2 মান অনুযায়ী সবার ব্যবহারযোগ্য UI বানানো ও যাচাই |
+| `angular-developer` | Angular কোড লেখা ও কাঠামোর পরামর্শ |
+| `api-design` | REST API ডিজাইন: নামকরণ, status code, pagination, error, versioning, rate limit |
+| `brand-discovery` | ৮ ধাপের সাক্ষাৎকারে ব্র্যান্ডের পরিচয়, অবস্থান, কণ্ঠস্বর ঠিক করা |
+| `brand-voice` | আসল লেখা থেকে নিজস্ব লেখার ধাঁচ বের করে সব কনটেন্টে ব্যবহার |
+| `dashboard-builder` | Grafana ইত্যাদিতে কাজের প্রশ্নের উত্তর দেয় এমন monitoring dashboard |
+| `design-system` | বিদ্যমান কোড থেকে design system (রং, ফন্ট, spacing) বের করা বা যাচাই |
+| `frontend-a11y` | React/Next.js-এ সবার ব্যবহারযোগ্য UI: ARIA, keyboard, focus |
+| `frontend-design-direction` | প্রোডাকশন UI-র জন্য নির্দিষ্ট ডিজাইন দিক ঠিক করা |
+| `frontend-patterns` | React/Next.js ফ্রন্টএন্ড কাঠামো, state, পারফরম্যান্স |
+| `frontend-slides` | অ্যানিমেশনসহ সুন্দর HTML presentation বানানো বা PowerPoint রূপান্তর |
+| `liquid-glass-design` | iOS 26-এর Liquid Glass ডিজাইন (কাঁচের মতো স্বচ্ছ UI) |
+| `loop-design-check` | agent লুপ ঘুরপাক খায় বা ফাঁকি দেয় কিনা যাচাই |
+| `make-interfaces-feel-better` | ছোট ছোট ডিজাইন খুঁটিনাটিতে UI-কে মসৃণ ও পেশাদার করা |
+| `nextjs-turbopack` | Next.js 16+ ও Turbopack: দ্রুত build |
+| `nuxt4-patterns` | Nuxt 4: hydration, পারফরম্যান্স, SSR ডেটা |
+| `react-native-patterns` | React Native ও Expo অ্যাপের ধাঁচ |
+| `react-patterns` | React 18/19: hooks, server/client component, Suspense |
+| `react-performance` | React/Next.js পারফরম্যান্স অপ্টিমাইজেশন (Vercel-এর নিয়ম) |
+| `react-testing` | React Testing Library, Vitest দিয়ে component test |
+| `seo` | SEO audit ও উন্নতি: টেকনিক্যাল, পেজ, structured data |
+| `swiftui-patterns` | SwiftUI কাঠামো, @Observable, navigation |
+| `taste` | মিউজিক ভিডিও ও ছোট এডিটের সৃজনশীল দিকনির্দেশনা |
+| `taste-application` | তৈরি style pack অনুযায়ী নতুন ভিডিও বানিয়ে এডিট |
+| `taste-distillation` | রেফারেন্স ভিডিও মেপে পুনরায় ব্যবহারযোগ্য style pack (রং, কাট-ছন্দ) |
+| `ui-to-vue` | UI স্ক্রিনশট/ডিজাইন থেকে Vue 3 component |
+| `vite-patterns` | Vite build: config, plugin, HMR, SSR |
+| `vue-patterns` | Vue 3 Composition API, Pinia, component কাঠামো |
 
 ## 🤖 AI এজেন্ট ও Claude ওয়ার্কফ্লো (117)
 
 | Skill | কী কাজ করে / কখন লাগে |
 |---|---|
-| `agent-architecture-audit` | Full-stack diagnostic for agent and LLM applications. |
-| `agent-eval` | Head-to-head comparison of coding agents (Claude Code, Aider, Codex, etc.) on custom tasks with pass rate, cost, time, and consistency metrics. |
-| `agent-harness-construction` | Design and optimize AI agent action spaces, tool definitions, and observation formatting for higher completion rates. |
-| `agent-introspection-debugging` | Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection reports. |
-| `agent-payment-x402` | Add x402 payment execution to AI agents with per-task budgets, spending controls, and non-custodial wallets. |
-| `agent-runtime-gateway-smoke-test` | Verify a local agent API, temporary gateway tunnel, and remote sandbox callback with a tool-free task, then restore the original app connection. |
-| `agent-security-hardening` | Security hardening guidance for AI agent frameworks that process untrusted content, invoke tools, write workspace files, manage runtime identifiers, or handle credentials. |
-| `agent-self-evaluation` | Use after completing any non-trivial task. |
-| `agent-sort` | Build an evidence-backed ECC install plan for a specific repo by sorting skills, commands, rules, hooks, and extras into DAILY vs LIBRARY buckets using parallel repo-aware review passes. |
-| `agentic-engineering` | Operate as an agentic engineer using eval-first execution, decomposition, and cost-aware model routing. |
-| `agentic-os` | Build persistent multi-agent operating systems on Claude Code. |
-| `ai-first-engineering` | Engineering operating model for teams where AI agents generate a large share of implementation output. |
-| `ai-regression-testing` | Regression testing strategies for AI-assisted development. |
-| `autonomous-agent-harness` | Transform Claude Code into a fully autonomous agent system with persistent memory, scheduled operations, computer use, and task queuing. |
-| `autonomous-loops` | Patterns and architectures for autonomous Claude Code loops — from simple sequential pipelines to RFC-driven multi-agent DAG systems. |
-| `benchmark-optimization-loop` | Turn a user's improvement goal into a bounded benchmark-guided loop: define success and hard constraints, establish a baseline, test one-hypothesis variants, and promote the best measured admissible result with reproducible comman… |
-| `blueprint` | Turn a one-line objective into a step-by-step construction plan for multi-session, multi-agent engineering projects: one-PR-sized steps with self-contained context briefs, dependency graph with parallel-step detection, adversarial… |
-| `change-impact` | Perform evidence-backed impact analysis before changing code, data, interfaces, or governance documents, then compare the planned impact with the actual diff after implementation. |
-| `ck` | Persistent per-project memory for Claude Code (Context Keeper) driven by deterministic Node.js /ck commands: init, save, resume, info, list, forget, and v1-to-v2 migrate, plus a SessionStart hook that injects a compact project bri… |
-| `codehealth-mcp` | Real-time structural Code Health via CodeScene MCP — review before edits, verify score deltas after changes, gate commits and PRs. |
-| `config-gc` | Garbage collection for your Claude Code configuration. |
-| `config-health` | Runtime configuration integrity monitoring for Claude Code. |
-| `configure-ecc` | Run the conversational ECC setup wizard inside the current harness: inventory the install, collect scope (user/project/local) and hook mode (off/minimal/standard/strict) in Claude Code, use Codex's native plugin lifecycle, or inst… |
-| `context-and-decisions` | Govern stable domain context with a narrowly scoped CONTEXT.md when needed, and route hard-to-reverse decisions to ECC's existing architecture-decision-records skill. |
-| `context-budget` | Routes live context checks to the native Codex or Claude Code meter without scanning files, and performs a bounded static component audit only when explicitly requested. |
-| `continuous-agent-loop` | Patterns for continuous autonomous agent loops with quality gates, evals, and recovery controls. |
-| `continuous-learning` | [DEPRECATED - use continuous-learning-v2] Legacy v1 stop-hook skill extractor. |
-| `continuous-learning-v2` | Instinct-based learning system that observes sessions via hooks, creates atomic instincts with confidence scoring, and evolves them into skills/commands/agents. |
-| `cost-aware-llm-pipeline` | Cost optimization patterns for LLM API usage — model routing by task complexity, budget tracking, retry logic, and prompt caching. |
-| `cost-tracking` | Track and report Claude Code token usage, spending, and budgets from the local ECC cost-tracker metrics log. |
-| `council` | Convene a four-voice council for ambiguous decisions, tradeoffs, and go/no-go calls. |
-| `council-multi-model` | Add one optional external Codex critique after the existing council has produced a decision draft. |
-| `data-scraper-agent` | Build a fully automated AI-powered data collection agent for any public source — job boards, prices, news, GitHub, sports, anything. |
-| `data-throughput-accelerator` | Diagnose and accelerate large data movement — ingestion, backfill, export, ETL, warehouse loading, manifest catch-up, and table synchronization — by isolating the true bottleneck, benchmarking variants, and codifying the fastest p… |
-| `deepseek-harness-setup` | Install and operate Everything Claude Code (ECC) on the DeepSeek Harness (DSH): native skill roots (~/.dsh/skills, .agents/skills), the @deepseek-ai/dsh-hooks-claude-code bridge for command hooks, bare-insert patch mounting, gener… |
-| `delivery-gate` | Stop hook that blocks Claude from finishing until quality checks pass. |
-| `dev-team` | Simulate a collaborative dev team session where multiple role-based personas (PM, Architect, Developer, QA) respond to the same problem together in one session. |
-| `devfleet` | Orchestrate multi-agent coding tasks via Claude DevFleet — plan projects, dispatch parallel agents in isolated worktrees, monitor progress, and read structured reports. |
-| `dmux-workflows` | Multi-agent orchestration using dmux (tmux pane manager for AI agents). |
-| `docs-governance` | Route broad documentation-governance requests to existing ECC skills and run an opt-in, read-only audit of mapped documentation roles, links, ADR indexes, and evidence references. |
-| `dynamic-workflow-mode` | Design task-local harnesses, eval gates, and reusable skill extraction for Claude dynamic workflow mode and other adaptive agent harnesses. |
-| `ecc-contribution-review` | Prepare an ECC skill contribution for review by organizing repository, install-surface, cross-harness, validation, security, and commit observations into a local proposal. |
-| `ecc-guide` | Answer questions about ECC by reading the live repo surface — agents, skills, commands, hooks, rules, install profiles, and docs — instead of memory. |
-| `ecc-recipes` | Map a described workflow to the right ECC command group with run-order and stop condition, or browse all command-group recipe families read live from the commands directory. |
-| `ecc-tools-cost-audit` | Evidence-first ECC Tools burn and billing audit workflow. |
-| `enterprise-agent-ops` | Operational controls for long-lived or cloud-hosted agent systems — runtime lifecycle (start, pause, stop, restart), observability (logs, metrics, traces), least-privilege safety scopes and kill switches, and rollout/rollback chan… |
-| `eval-harness` | Eval-driven development (EDD) framework for AI coding sessions — define capability and regression evals before coding, grade with code-based, model-based, rule, or human graders, and track pass@k and pass^k reliability. |
-| `evm-token-decimals` | Prevent silent decimal mismatch bugs across EVM chains. |
-| `fal-ai-media` | Unified media generation via fal.ai MCP — image, video, and audio. |
-| `foundation-models-on-device` | Apple FoundationModels framework for on-device LLM — text generation, guided generation with @Generable, tool calling, and snapshot streaming in iOS 26+. |
-| `gan-style-harness` | GAN-inspired Generator-Evaluator agent harness for building high-quality applications autonomously. |
-| `gateguard` | PreToolUse fact-forcing gate that denies the first Edit/Write/Bash (including MultiEdit and NotebookEdit) attempt until the agent presents concrete facts (importers, data schemas, verbatim user instruction), then allows retry; A/B… |
-| `google-workspace-ops` | Operate across Google Drive, Docs, Sheets, and Slides as one workflow surface for plans, trackers, decks, and shared documents. |
-| `healthcare-eval-harness` | Patient safety evaluation harness for healthcare application deployments. |
-| `hermes-imports` | Convert local Hermes operator workflows into sanitized ECC skills and release-pack artifacts. |
-| `hookify-rules` | Create and configure hookify rules — markdown files with YAML frontmatter that match bash, file, prompt, or stop events by regex or conditions and show warn/block messages to the agent. |
-| `intent-driven-development` | Turn ambiguous or high-impact product and engineering changes into scoped, verifiable acceptance criteria before or alongside implementation. |
-| `inventory-demand-planning` | Codified demand planning expertise for multi-location retailers: demand forecasting method selection, ABC/XYZ segmentation, safety stock and reorder-point optimization, promotional lift and post-promo dip estimation, and seasonal … |
-| `iterative-retrieval` | Pattern for progressively refining context retrieval to solve the subagent context problem. |
-| `ito-baskets` | Read-only Itô basket and prediction-market data skill. |
-| `ito-compute` | Query live GPU inventory, submit an authenticated Itô fixed-rate RFQ, inspect RFQ or procurement status, revoke device credentials, and run explicitly gated node qualification through the separately installed canonical CLI. |
-| `ito-inference` | Inspect the availability of model serving on a completed Itô compute booking and, when the canonical backend becomes available, hand off an explicitly confirmed serving manifest. |
-| `ito-training` | Inspect the availability of ML training on a completed Itô compute booking and, when the canonical backend becomes available, hand off an explicitly confirmed training manifest. |
-| `knowledge-ops` | Knowledge base management, ingestion, sync, and retrieval across multiple storage layers (local files, MCP memory, vector stores, Git repos). |
-| `leanrea` | Reverse engineers shipped software with bounded local CLI inspection. |
-| `living-docs-governance` | Keep a long-lived project's documentation from rotting by assigning existing project docs clear constitution, map, status, and history roles, then wiring the active agent harness to those canonical sources. |
-| `llm-trading-agent-security` | Security patterns for autonomous trading agents with wallet or transaction authority. |
-| `mcp-dependency-review` | Statically review MCP configuration for mutable package references before approval or CI, without executing discovered MCP servers. |
-| `mcp-server-patterns` | Build MCP servers with Node/TypeScript SDK — tools, resources, prompts, Zod validation, stdio vs Streamable HTTP. |
-| `module-governance` | Establish or maintain a business module's local agent instructions, domain-context links, and interface ownership when implementing a new module or changing its responsibilities. |
-| `module-regression` | Govern cross-module regression in large repositories with a REGRESSION.md ledger that records each module's downstream consumers and executable acceptance command. |
-| `nanoclaw-repl` | Operate and extend NanoClaw, ECC's zero-dependency session-aware REPL, with persistent markdown-backed sessions and slash commands for model switching, skill loading, session branching, cross-session search, history compaction, an… |
-| `nasiko-control-plane` | Manage the experimental Nasiko CLI lifecycle through ECC — read-only status checks, consent-gated install of the pinned qualified version with dry-run preview, and ownership-checked uninstall, under explicit telemetry and secrets … |
-| `network-config-validation` | Pre-deployment checks for router and switch configuration, including dangerous commands, duplicate addresses, subnet overlaps, stale references, management-plane risk, and IOS-style security hygiene. |
-| `nodejs-keccak256` | Prevent Ethereum hashing bugs in JavaScript and TypeScript. |
-| `openclaw-persona-forge` | 为 OpenClaw AI Agent 锻造完整的龙虾灵魂方案。根据用户偏好或随机抽卡， 输出身份定位、灵魂描述(SOUL.md)、角色化底线规则、名字和头像生图提示词。 |
-| `operator-approval-loop` | Operator approval contract with internal filing notices for agent-drafted outbound messages, hashed drafts, epoch-keyed decisions, durable delivery claims and receipts, and a pre-draft baseline gate. |
-| `orch-add-feature` | Orchestrate building a brand-new feature end to end — research, plan, TDD implementation, review, and gated commit — by delegating each phase to the matching ECC agent. |
-| `orch-build-mvp` | Orchestrate bootstrapping a working MVP from a design or spec document — ingest the SDD/PRD, plan thin vertical slices, scaffold the first end-to-end slice, then drive a generator-evaluator build loop with review and gated feat co… |
-| `orch-change-feature` | Orchestrate altering an existing, working feature to new desired behavior — update its tests to the new spec, change the implementation to match, review, and gated commit. |
-| `orch-fix-defect` | Orchestrate fixing a bug — reproduce it as a failing regression test, fix to green, review, and gated commit — by delegating each phase to the matching ECC agent. |
-| `orch-pipeline` | Shared orchestration engine behind the orch-* skill family — the gated Research-Plan-TDD-Review-Commit pipeline, size classifier, agent and command map, and two human gates (plan approval, commit confirmation) that orch-* operatio… |
-| `orch-refine-code` | Orchestrate a behavior-preserving refactor — confirm tests are green, restructure without changing behavior, keep tests green, review, and gated commit. |
-| `parallel-execution-optimizer` | Speed up a task by turning it into a dependency graph of parallel lanes with a lane matrix, batched reads and checks, write surfaces isolated by file, worktree, branch, or service, and a final verification table. |
-| `plan-canvas` | Open plans and HTML artifacts in a local browser canvas where the human annotates elements, chats, and approves or requests changes without leaving the page. |
-| `plan-orchestrate` | Read a plan document, decompose it into steps, classify each step, and emit the ready-to-paste ECC slash command for that step, carrying the step identifier and scope in the command's own documented argument form. |
-| `plankton-code-quality` | Write-time code quality enforcement using Plankton — auto-formatting, linting, and Claude-powered fixes on every file edit via hooks. |
-| `platform-factory` | Build deterministic OCI images, SBOM/provenance evidence and hardened container or microVM runs from a compiled executable with the Platform Factory (pf) CLI, and keep its freeze lock in sync with a companion Claude Code hook. |
-| `product-capability` | Translate PRD intent, roadmap asks, or product discussions into an implementation-ready capability plan that exposes constraints, invariants, interfaces, and unresolved decisions before multi-service work starts. |
-| `product-lens` | Validate the why before building through four product diagnostics — a YC-style product diagnostic that produces PRODUCT-BRIEF.md with a go/no-go recommendation, a founder review scoring product-market-fit signals, a user journey a… |
-| `prompt-caching-strategy` | Optimize LLM prompt caching hit rate to reduce API costs and improve latency. |
-| `prompt-optimizer` | Analyze draft prompts, detect intent and missing context, match ECC commands, skills, and agents, and output a ready-to-paste optimized prompt with diagnosis and rationale — advisory only, never executes the task. |
-| `pytorch-patterns` | PyTorch deep learning patterns and best practices for building robust, efficient, and reproducible training pipelines, model architectures, and data loading. |
-| `ralphinho-rfc-pipeline` | Split an RFC into a multi-agent execution DAG — decompose into work units with dependencies and acceptance tests, run research, plan, implement, test, and review per unit, then merge through a queue with re-based branches and fina… |
-| `recursive-decision-ledger` | Run repeated rollouts ("Prime Gauss" style recursive prompting) while keeping an append-only decision ledger of trials, marks, coherence checks, and promotion gates, so recursive confidence never auto-approves live trading, deploy… |
-| `regex-vs-llm-structured-text` | Decision framework for parsing structured text (quizzes, forms, invoices, receipts, tables) with a hybrid regex-first pipeline — regex extraction handles 95%+ cheaply, a confidence scorer flags low-confidence items, and an LLM val… |
-| `research-ops` | Evidence-first current-state research workflow for ECC. |
-| `rules-distill` | Scan skills to extract cross-cutting principles and distill them into rules — append, revise, or create new rule files. |
-| `safety-guard` | Guard against destructive operations with three modes: Careful intercepts dangerous commands (rm -rf, git push --force, DROP TABLE) for confirmation, Freeze locks writes to one directory, and Guard combines both. |
-| `santa-method` | Multi-agent adversarial verification: two independent reviewers with the same rubric must both pass before output ships, with a fix-and-re-review convergence loop and human escalation cap. |
-| `scientific-thinking-scholar-evaluation` | Structured scholarly-work evaluation for papers, proposals, literature reviews, methods sections, evidence quality, citation support, and research-writing feedback. |
-| `search-first` | Research-before-coding workflow: search npm/PyPI, MCP servers, skills, and GitHub for existing tools before writing custom code, then adopt, extend, or build. |
-| `skill-comply` | Visualize whether skills, rules, and agent definitions are actually followed — auto-generates scenarios at 3 prompt strictness levels, runs agents, classifies behavioral sequences, and reports compliance rates with full tool call … |
-| `skill-host-compat` | Lint ECC skills for Codex/Cursor-safe frontmatter and Claude-only substitutions before a skill PR. |
-| `skill-scout` | Search existing local, marketplace, GitHub, and web skill sources before creating a new skill. |
-| `skill-stocktake` | Use when auditing Claude skills and commands for quality. |
-| `strategic-compact` | Suggests manual context compaction at logical intervals to preserve context through task phases rather than arbitrary auto-compaction. |
-| `team-agent-orchestration` | Run team-based orchestration for agent squads: work items with owners and scope, agent Kanban state, branch isolation, control pane visibility, and merge gates. |
-| `team-builder` | Interactive picker that discovers available agent personas via the claude agents command and agents/ markdown globs, groups them into domains, has the user select up to five, dispatches them in parallel on one task, and synthesize… |
-| `terminal-opener` | Open an executable and its argument array in a visible terminal window through a reusable, shell-free launch plan with dry-run, JSON, capability detection, detached fallback, and standalone recovery modes. |
-| `terminal-ops` | Evidence-first repo execution workflow for ECC. |
-| `token-budget-advisor` | Offer a choice of response depth (25%/50%/75%/100%) with token estimates before answering, then answer at that level. |
-| `uncloud` | Use when managing an Uncloud cluster — deploying services, configuring Caddy ingress, adding static proxy routes for non-cluster devices, publishing ports, scaling, inspecting logs, or managing machines and volumes with the `uc` C… |
-| `unified-memory` | Share durable, inspectable context and handoffs between Claude, Codex, Hermes, Cursor, OpenCode, and other agents through the local ECC Memory Vault. |
-| `unified-notifications-ops` | Operate notifications as one ECC-native workflow across GitHub, Linear, desktop alerts, hooks, and connected communication surfaces. |
-| `verification-loop` | Run a six-phase verification of a Claude Code session's work — build, type check, lint, tests with coverage, security grep, and diff review — then produce a PASS/FAIL verification report. |
-| `workspace-surface-audit` | Audit the active repo, MCP servers, plugins, connectors, env surfaces, and harness setup, then recommend the highest-value ECC-native skills, hooks, agents, and operator workflows. |
+| `agent-architecture-audit` | AI agent বা LLM অ্যাপের পুরো কাঠামো পরীক্ষা করে সমস্যা খোঁজা |
+| `agent-eval` | বিভিন্ন coding agent (Claude Code, Codex ইত্যাদি) একই কাজে মুখোমুখি তুলনা: সফলতা, খরচ, সময় |
+| `agent-harness-construction` | AI agent-এর tool ও নির্দেশনা এমনভাবে সাজানো যাতে কাজ বেশি সফল হয় |
+| `agent-introspection-debugging` | AI agent ভুল করলে ধাপে ধাপে কারণ খুঁজে ঠিক করার পদ্ধতি |
+| `agent-payment-x402` | AI agent-কে বাজেট-সীমা দিয়ে x402 পদ্ধতিতে পেমেন্ট করার ক্ষমতা দেওয়া |
+| `agent-runtime-gateway-smoke-test` | লোকাল agent API, gateway tunnel আর রিমোট sandbox ঠিক চলছে কিনা দ্রুত পরীক্ষা |
+| `agent-security-hardening` | অবিশ্বস্ত কনটেন্ট নিয়ে কাজ করা AI agent-কে নিরাপদ করার নির্দেশনা |
+| `agent-self-evaluation` | বড় কাজ শেষে agent নিজের কাজের মান ৫টা মাপকাঠিতে যাচাই করে |
+| `agent-sort` | কোন repo-তে কোন ECC skill/command প্রতিদিন লাগবে আর কোনটা লাইব্রেরিতে থাকবে, তা ঠিক করা |
+| `agentic-engineering` | eval-আগে, কাজ ভাগ করে আর খরচ বুঝে model বেছে agent দিয়ে প্রকৌশল |
+| `agentic-os` | Claude Code-এর উপর স্থায়ী multi-agent সিস্টেম বানানো |
+| `ai-first-engineering` | যে টিমে কোডের বড় অংশ AI লেখে, তাদের কাজের পদ্ধতি |
+| `ai-regression-testing` | AI দিয়ে লেখা কোডে পুরনো জিনিস ভেঙে গেছে কিনা ধরার test কৌশল |
+| `autonomous-agent-harness` | Claude Code-কে স্মৃতি, সময়সূচি আর কাজের সারিসহ স্বয়ংক্রিয় agent বানানো |
+| `autonomous-loops` | Claude Code-এর স্বয়ংক্রিয় লুপ: সাধারণ pipeline থেকে multi-agent DAG পর্যন্ত |
+| `benchmark-optimization-loop` | একটা উন্নতির লক্ষ্যকে মাপা-যায় এমন ধাপে ধাপে পরীক্ষার লুপে পরিণত করা |
+| `blueprint` | এক লাইনের লক্ষ্যকে বহু-session প্রকল্পের ধাপে ধাপে পরিকল্পনায় পরিণত করা |
+| `change-impact` | কোড বা ডেটা বদলানোর আগে কী কী প্রভাব পড়বে তা প্রমাণসহ বিশ্লেষণ |
+| `ck` | প্রতিটা প্রকল্পের জন্য Claude Code-এর স্থায়ী স্মৃতি (save, resume) |
+| `codehealth-mcp` | CodeScene দিয়ে কোডের স্বাস্থ্য-নম্বর মাপা, পরিবর্তনের আগে-পরে তুলনা |
+| `config-gc` | Claude Code কনফিগারেশনের অপ্রয়োজনীয় জিনিস পরিষ্কার করা |
+| `config-health` | Claude Code কনফিগারেশন ঠিক আছে কিনা চলমান অবস্থায় নজর |
+| `configure-ecc` | কথোপকথনের মাধ্যমে ECC setup করার wizard |
+| `context-and-decisions` | প্রকল্পের স্থির তথ্য CONTEXT.md-তে আর বড় সিদ্ধান্ত ADR-এ রাখা |
+| `context-budget` | Claude-এর context কতটা ভরেছে দেখা ও অপ্রয়োজনীয় অংশ খোঁজা |
+| `continuous-agent-loop` | মান-যাচাই আর পুনরুদ্ধারসহ অবিরাম চলা agent লুপ |
+| `continuous-learning` | [পুরনো, v2 ব্যবহার করো] session থেকে skill শেখা |
+| `continuous-learning-v2` | session দেখে ছোট ছোট অভ্যাস শিখে সেগুলোকে skill-এ পরিণত করা |
+| `cost-aware-llm-pipeline` | LLM API খরচ কমানো: কাজ অনুযায়ী model, বাজেট, cache |
+| `cost-tracking` | Claude Code-এর token ব্যবহার ও খরচের হিসাব |
+| `council` | দ্বিধার সিদ্ধান্তে চার রকম কণ্ঠের পরামর্শসভা বসানো |
+| `council-multi-model` | council-এর সিদ্ধান্তের উপর বাড়তি একটা Codex সমালোচনা যোগ |
+| `data-scraper-agent` | যেকোনো পাবলিক উৎস থেকে স্বয়ংক্রিয়ভাবে ডেটা সংগ্রহের AI agent |
+| `data-throughput-accelerator` | বড় ডেটা আনা-নেওয়া (ETL, backfill) দ্রুত করা |
+| `deepseek-harness-setup` | DeepSeek Harness-এ ECC install ও চালানো |
+| `delivery-gate` | মান-যাচাই পাস না করা পর্যন্ত Claude-কে কাজ শেষ করতে না দেওয়া |
+| `dev-team` | PM, Architect, Developer, QA একসাথে আলোচনা করছে এমন অনুকরণ |
+| `devfleet` | একাধিক agent আলাদা worktree-তে সমান্তরালে কোড লেখানো |
+| `dmux-workflows` | tmux প্যানেলে একাধিক AI agent একসাথে চালানো |
+| `docs-governance` | ডকুমেন্টেশন ঠিক জায়গায় আছে কিনা পড়ে-দেখা audit |
+| `dynamic-workflow-mode` | কাজ অনুযায়ী agent harness আর eval gate বানানো |
+| `ecc-contribution-review` | ECC-তে নতুন skill জমা দেওয়ার আগে প্রস্তুত করা |
+| `ecc-guide` | ECC সম্পর্কে প্রশ্নের উত্তর repo পড়ে দেওয়া |
+| `ecc-recipes` | কোন কাজের জন্য কোন ECC command কোন ক্রমে চালাতে হবে |
+| `ecc-tools-cost-audit` | ECC Tools-এর খরচ ও বিলিং প্রমাণভিত্তিক যাচাই |
+| `enterprise-agent-ops` | দীর্ঘ চলা cloud agent-এর চালু/বন্ধ, লগ, নজরদারি |
+| `eval-harness` | কোড লেখার আগে eval ঠিক করে তারপর যাচাই করার পদ্ধতি |
+| `evm-token-decimals` | বিভিন্ন EVM chain-এ token-এর দশমিক গরমিলের বাগ ঠেকানো |
+| `fal-ai-media` | fal.ai দিয়ে ছবি, ভিডিও, অডিও তৈরি |
+| `foundation-models-on-device` | Apple ডিভাইসে লোকাল LLM (FoundationModels) ব্যবহার |
+| `gan-style-harness` | Generator আর Evaluator agent মিলে মানসম্পন্ন অ্যাপ বানানো |
+| `gateguard` | agent প্রমাণ না দেখানো পর্যন্ত প্রথম Edit/Write/Bash আটকে রাখা |
+| `google-workspace-ops` | Google Drive, Docs, Sheets, Slides একসাথে পরিচালনা |
+| `healthcare-eval-harness` | স্বাস্থ্য অ্যাপ deploy-এর আগে রোগী-নিরাপত্তা পরীক্ষা |
+| `hermes-imports` | Hermes workflow-কে ECC skill-এ রূপান্তর |
+| `hookify-rules` | hookify নিয়ম ফাইল বানানো (কখন কী আটকাবে/সতর্ক করবে) |
+| `intent-driven-development` | অস্পষ্ট পরিবর্তনকে কাজের আগে যাচাইযোগ্য শর্তে পরিণত করা |
+| `inventory-demand-planning` | দোকানের চাহিদা পূর্বাভাস ও মজুদ পরিকল্পনা |
+| `iterative-retrieval` | subagent-এর জন্য ধাপে ধাপে প্রয়োজনীয় তথ্য খুঁজে আনা |
+| `ito-baskets` | Itô basket ও prediction-market ডেটা পড়া |
+| `ito-compute` | Itô-তে GPU খোঁজা ও ভাড়ার অনুরোধ |
+| `ito-inference` | Itô GPU বুকিংয়ে model serving চালু করা |
+| `ito-training` | Itô GPU বুকিংয়ে ML training চালু করা |
+| `knowledge-ops` | জ্ঞানভাণ্ডার পরিচালনা: সংরক্ষণ, sync, খোঁজা |
+| `leanrea` | লোকাল CLI দিয়ে সীমিত পরিসরে সফটওয়্যার reverse engineering |
+| `living-docs-governance` | দীর্ঘ প্রকল্পের ডকুমেন্টেশন পুরনো হয়ে যাওয়া ঠেকানো |
+| `llm-trading-agent-security` | টাকা লেনদেনের ক্ষমতা আছে এমন trading agent-এর নিরাপত্তা |
+| `mcp-dependency-review` | MCP কনফিগে অনিরাপদ পরিবর্তনশীল প্যাকেজ আছে কিনা যাচাই |
+| `mcp-server-patterns` | Node/TypeScript দিয়ে MCP সার্ভার বানানো |
+| `module-governance` | প্রতিটা মডিউলের জন্য আলাদা agent নির্দেশনা ও মালিকানা |
+| `module-regression` | বড় repo-তে এক মডিউল বদলালে অন্যটা ভাঙছে কিনা হিসাব |
+| `nanoclaw-repl` | NanoClaw REPL চালানো ও বাড়ানো |
+| `nasiko-control-plane` | Nasiko CLI পরিচালনা |
+| `network-config-validation` | রাউটার/সুইচ কনফিগ deploy-এর আগে বিপজ্জনক কিছু আছে কিনা যাচাই |
+| `nodejs-keccak256` | JavaScript-এ Ethereum hashing বাগ ঠেকানো |
+| `openclaw-persona-forge` | OpenClaw AI agent-এর পরিচয়, ব্যক্তিত্ব, নাম ও অবতার তৈরি |
+| `operator-approval-loop` | agent-এর লেখা বার্তা পাঠানোর আগে মানুষের অনুমোদন |
+| `orch-add-feature` | নতুন feature: গবেষণা→পরিকল্পনা→TDD→রিভিউ→commit |
+| `orch-build-mvp` | ডিজাইন ডক থেকে কাজ করা MVP বানানো |
+| `orch-change-feature` | চলমান feature-এর আচরণ বদলানো (test আগে আপডেট) |
+| `orch-fix-defect` | বাগ ঠিক করা: আগে ব্যর্থ test, তারপর সমাধান |
+| `orch-pipeline` | orch-* skill-গুলোর পেছনের মূল পরিচালনা ইঞ্জিন |
+| `orch-refine-code` | আচরণ না বদলে কোড পুনর্গঠন (refactor) |
+| `parallel-execution-optimizer` | কাজকে সমান্তরাল ধাপে ভাগ করে দ্রুত শেষ করা |
+| `plan-canvas` | পরিকল্পনা browser-এ খুলে মানুষকে দাগ দিয়ে মন্তব্য করতে দেওয়া |
+| `plan-orchestrate` | পরিকল্পনা ডক পড়ে ধাপে ভাগ করে চালানোর command দেওয়া |
+| `plankton-code-quality` | লেখার সময়েই স্বয়ংক্রিয় format, lint ও সংশোধন |
+| `platform-factory` | নির্ভরযোগ্য container image ও নিরাপত্তা প্রমাণ বানানো |
+| `product-capability` | প্রোডাক্ট আলোচনাকে বাস্তবায়নযোগ্য পরিকল্পনায় পরিণত করা |
+| `product-lens` | বানানোর আগে "কেন" যাচাই: ৪টা প্রোডাক্ট পরীক্ষা |
+| `prompt-caching-strategy` | prompt cache বাড়িয়ে LLM খরচ ও দেরি কমানো |
+| `prompt-optimizer` | খসড়া prompt বিশ্লেষণ করে আরও ভালো prompt বানানো |
+| `pytorch-patterns` | PyTorch দিয়ে নির্ভরযোগ্য deep learning training |
+| `ralphinho-rfc-pipeline` | একটা RFC-কে multi-agent কাজের DAG-এ ভাগ করা |
+| `recursive-decision-ledger` | বারবার চালিয়ে সিদ্ধান্তের লগ রেখে উত্তর পাকা করা |
+| `regex-vs-llm-structured-text` | কাঠামোবদ্ধ লেখা পড়তে regex নাকি LLM, সিদ্ধান্তের কাঠামো |
+| `research-ops` | বর্তমান অবস্থা নিয়ে প্রমাণভিত্তিক গবেষণা |
+| `rules-distill` | skill-গুলো থেকে সাধারণ নীতি বের করে rule বানানো |
+| `safety-guard` | rm -rf, force push-এর মতো বিপজ্জনক command আটকানো |
+| `santa-method` | দুইজন স্বাধীন reviewer দুজনেই পাস না করলে কাজ গ্রহণ নয় |
+| `scientific-thinking-scholar-evaluation` | গবেষণাপত্র ও প্রস্তাবের মান মূল্যায়ন |
+| `search-first` | কোড লেখার আগে বিদ্যমান tool/লাইব্রেরি খুঁজে দেখা |
+| `skill-comply` | skill ও rule আসলে মানা হচ্ছে কিনা দেখানো |
+| `skill-host-compat` | skill অন্য টুলে (Codex/Cursor) চলবে কিনা যাচাই |
+| `skill-scout` | নতুন skill বানানোর আগে আগে থেকে আছে কিনা খোঁজা |
+| `skill-stocktake` | Claude skill ও command-এর মান যাচাই |
+| `strategic-compact` | কাজের যৌক্তিক বিরতিতে context compact করার পরামর্শ |
+| `team-agent-orchestration` | agent দলকে কাজ, মালিকানা, Kanban দিয়ে পরিচালনা |
+| `team-builder` | উপলব্ধ agent persona বেছে দল বানানো |
+| `terminal-opener` | দৃশ্যমান terminal জানালায় প্রোগ্রাম খোলা |
+| `terminal-ops` | repo-তে প্রমাণভিত্তিক কাজ চালানোর পদ্ধতি |
+| `token-budget-advisor` | উত্তরের আগে কতটা বিস্তারিত চাও (২৫-১০০%) জিজ্ঞেস করা |
+| `uncloud` | Uncloud cluster-এ সার্ভিস deploy ও পরিচালনা |
+| `unified-memory` | Claude, Codex, Cursor ইত্যাদির মধ্যে স্মৃতি ও হস্তান্তর শেয়ার |
+| `unified-notifications-ops` | GitHub, Linear, ডেস্কটপ notification এক জায়গায় পরিচালনা |
+| `verification-loop` | ৬ ধাপে কাজ যাচাই: build, type, lint, test, নিরাপত্তা, diff |
+| `workspace-surface-audit` | repo, MCP, plugin, connector যাচাই করে সেরা setup সুপারিশ |
 
 ## 🧪 টেস্টিং, কোড কোয়ালিটি ও সিকিউরিটি (54)
 
 | Skill | কী কাজ করে / কখন লাগে |
 |---|---|
-| `automation-audit-ops` | Evidence-first automation inventory and overlap audit workflow for ECC. |
-| `benchmark` | Measure performance baselines and detect regressions across browser Core Web Vitals (LCP, INP, CLS, page weight), API endpoint latency percentiles, and build/test feedback times, with before/after comparison stored in git-tracked … |
-| `benchmark-methodology` | Score a scoped competitor set into comparable profile cards: nine weighted dimensions (positioning, voice, visual craft, offer packaging, evidence, enterprise-readiness, thought leadership, pricing, client tension) with 1-5 eviden… |
-| `browser-qa` | Run automated post-deploy UI verification with a browser automation MCP (claude-in-chrome, Playwright, or Puppeteer): console-error and Core Web Vitals smoke checks, form and auth-flow interaction tests, screenshot visual regressi… |
-| `canary-watch` | Monitors and verifies deployed URLs after releases by checking HTTP endpoints, SSE streams, static assets, console errors, and performance regressions after deploys, merges, or dependency upgrades. |
-| `click-path-audit` | Trace every user-facing button/touchpoint through its full state change sequence to find bugs where functions individually work but cancel each other out, produce wrong final state, or leave the UI in an inconsistent state. |
-| `coding-standards` | Baseline cross-project coding conventions for naming, readability, immutability, and code-quality review. |
-| `conventional-commit-review` | Reviews staged changes and drafts a Conventional Commits-compliant commit message with the right type, scope, and length. |
-| `cpp-coding-standards` | C++ coding standards based on the C++ Core Guidelines (isocpp.github.io). |
-| `cpp-testing` | Use only when writing/updating/fixing C++ tests, configuring GoogleTest/CTest, diagnosing failing or flaky tests, or adding coverage/sanitizers. |
-| `csharp-testing` | C# and .NET testing patterns with xUnit, FluentAssertions, mocking, integration tests, and test organization best practices. |
-| `defi-amm-security` | Security checklist for Solidity AMM contracts, liquidity pools, and swap flows. |
-| `django-security` | Django security best practices, authentication, authorization, CSRF protection, SQL injection prevention, XSS prevention, and secure deployment configurations. |
-| `django-tdd` | Django testing strategies with pytest-django, TDD methodology, factory_boy, mocking, coverage, and testing Django REST Framework APIs. |
-| `django-verification` | Run the full Django verification loop — environment check, mypy/ruff/black linting, migration safety, pytest with coverage targets, pip-audit and bandit security scans, settings and logging review, and diff review — producing a ph… |
-| `e2e-testing` | Playwright E2E testing patterns, Page Object Model, configuration, CI/CD integration, artifact management, and flaky test strategies. |
-| `error-handling` | Patterns for robust error handling across TypeScript, Python, and Go. |
-| `flutter-dart-code-review` | Library-agnostic Flutter/Dart code review checklist covering widget best practices, state management patterns (BLoC, Riverpod, Provider, GetX, MobX, Signals), Dart idioms, performance, accessibility, security, and clean architectu… |
-| `fsharp-testing` | F# testing patterns with xUnit, FsUnit, Unquote, FsCheck property-based testing, integration tests, and test organization best practices. |
-| `godot-testing` | Testing Godot 4 GDScript projects - a zero-dependency headless check scene, gdUnit4 and GUT suites, scene-runner tests, signal assertions, and CI commands. |
-| `golang-testing` | Go testing patterns including table-driven tests, subtests, benchmarks, fuzzing, and test coverage. |
-| `issue-review` | Review a GitHub issue the way /code-review reviews a PR. |
-| `java-coding-standards` | Java coding standards for Spring Boot and Quarkus services: naming, immutability, Optional usage, streams, exceptions, generics, CDI, reactive patterns, and project layout. |
-| `kotlin-testing` | Kotlin testing patterns with Kotest, MockK, coroutine testing, property-based testing, and Kover coverage. |
-| `laravel-security` | Laravel security best practices — authentication, authorization, Eloquent safety, CSRF, XSS prevention, API security, and secure deployment configurations. |
-| `laravel-tdd` | Laravel testing strategies with PHPUnit, Pest, model factories, HTTP tests, Sanctum authentication testing, mocking, and coverage. |
-| `laravel-verification` | Verification loop for Laravel projects: env checks, linting, static analysis, tests with coverage, security scans, and deployment readiness. |
-| `perl-security` | Comprehensive Perl security covering taint mode, input validation, safe process execution, DBI parameterized queries, web security (XSS/SQLi/CSRF), and perlcritic security policies. |
-| `perl-testing` | Perl testing patterns using Test2::V0, Test::More, prove runner, mocking, coverage with Devel::Cover, and TDD methodology. |
-| `prediction-market-oracle-research` | Research prediction markets as data sources or oracle signals for products, agents, dashboards, and corporate decision intelligence. |
-| `prediction-market-risk-review` | Review prediction-market, basket, oracle, and trading-agent workflows for compliance, safety, data-quality, privacy, and execution risk. |
-| `production-audit` | Local-evidence production readiness audit for shipped apps, pre-launch reviews, post-merge checks, and "what breaks in prod?" questions without sending repo data to an external audit service. |
-| `python-testing` | Python testing strategies using pytest, TDD methodology, fixtures, mocking, parametrization, and coverage requirements. |
-| `quality-nonconformance` | Quality control and non-conformance management for regulated manufacturing (FDA 21 CFR 820, IATF 16949, AS9100): NCR lifecycle and disposition, 5-Why/Ishikawa/fault-tree/8D root cause analysis, CAPA systems, SPC interpretation, AQ… |
-| `quarkus-security` | Quarkus security implementation patterns: JWT and OIDC authentication, @RolesAllowed RBAC and SecurityIdentity checks, Bean Validation and custom validators, parameterized Panache queries, BCrypt password hashing, CORS and securit… |
-| `quarkus-tdd` | Test-driven development for Quarkus 3.x LTS using JUnit 5, Mockito, REST Assured, Camel testing, and JaCoCo. |
-| `quarkus-verification` | Verification loop for Quarkus projects: build, static analysis (Checkstyle, PMD, SpotBugs), tests with JaCoCo coverage, OWASP dependency and container security scans, GraalVM native compilation, health checks, and config validatio… |
-| `rails-security` | Ruby on Rails security practices for Rails 7.1+ and 8.x apps. |
-| `repo-scan` | Bootstrap pointer that installs the external repo-scan skill from a pinned, reviewable commit. |
-| `roundhouse-x402` | Discover x402-paid services and ERC-8004 agent identity via Roundhouse (open catalog, paid SQL, MCP server, rh-x402 CLI), and optionally settle through Roundhouse's Base mainnet facilitator. |
-| `rust-testing` | Rust testing patterns including unit tests, integration tests, async testing, property-based testing, mocking, and coverage. |
-| `scientific-thinking-literature-review` | Systematic literature-review workflow for academic, biomedical, technical, and scientific topics, including search planning, source screening, synthesis, citation checks, and evidence logging. |
-| `security-bounty-hunter` | Hunt for exploitable, bounty-worthy security issues in repositories. |
-| `security-review` | Security review checklist and patterns for adding authentication, handling user input, managing secrets, creating API endpoints, or implementing payment and sensitive features. |
-| `security-scan` | Scan your Claude Code configuration (.claude/ directory) for security vulnerabilities, misconfigurations, and injection risks using AgentShield. |
-| `springboot-security` | Spring Security best practices for authn/authz, validation, CSRF, secrets, headers, rate limiting, and dependency security in Java Spring Boot services. |
-| `springboot-tdd` | Test-driven development for Spring Boot using JUnit 5, Mockito, MockMvc, Testcontainers, and JaCoCo. |
-| `springboot-verification` | Run the full Spring Boot verification loop — Maven or Gradle build, SpotBugs, PMD, and Checkstyle static analysis, unit and Testcontainers integration tests with JaCoCo coverage, OWASP dependency and secret scans, and diff review … |
-| `swift-protocol-di-testing` | Protocol-based dependency injection for testable Swift code — mock file system, network, and external APIs using focused protocols and Swift Testing. |
-| `tdd-workflow` | Test-driven development workflow: write a failing test first, watch it fail, implement the smallest change to green, then refactor with 80%+ coverage across unit, integration, and E2E tests. |
-| `test-collaboration` | Inventory and govern a project's test assets. |
-| `web-perimeter-owasp-2025-audit` | Passive, non-destructive web perimeter security auditing mapped to OWASP Top 10:2025 surface leads, CDN Unkeyed Header Web Cache Poisoning (X-Forwarded-Host), supply chain manifest exposure, git object dumping prevention (/.git/HE… |
-| `windows-desktop-e2e` | E2E testing for Windows native desktop apps (WPF, WinForms, Win32/MFC, Qt) using pywinauto and Windows UI Automation. |
-| `yoruba-localization-testing` | Test Yoruba (yo) and English bilingual interfaces for tone marks, underdots, Unicode normalization, translation fallback, and accessibility. |
+| `automation-audit-ops` | কোন automation চলছে আর কোথায় দ্বৈততা আছে তার প্রমাণভিত্তিক তালিকা |
+| `benchmark` | ওয়েবসাইট ও API-র গতি মাপা আর ধীর হয়ে গেলে ধরা |
+| `benchmark-methodology` | প্রতিদ্বন্দ্বীদের ৯টা মাপকাঠিতে নম্বর দিয়ে তুলনামূলক কার্ড বানানো |
+| `browser-qa` | deploy-এর পর browser দিয়ে স্বয়ংক্রিয়ভাবে UI ঠিক আছে কিনা পরীক্ষা |
+| `canary-watch` | নতুন release-এর পর live ওয়েবসাইট ঠিক চলছে কিনা নজর রাখা |
+| `click-path-audit` | প্রতিটা বোতাম চাপার পুরো ধারা ট্রেস করে লুকানো বাগ খোঁজা |
+| `coding-standards` | সব প্রকল্পের জন্য মৌলিক কোডিং নিয়ম: নামকরণ, পাঠযোগ্যতা, মান |
+| `conventional-commit-review` | staged পরিবর্তন দেখে Conventional Commits মেনে commit message লেখা |
+| `cpp-coding-standards` | C++ Core Guidelines অনুযায়ী C++ কোডিং নিয়ম |
+| `cpp-testing` | C++ test লেখা, GoogleTest/CTest, ব্যর্থ test ঠিক করা |
+| `csharp-testing` | C#/.NET-এ xUnit দিয়ে test লেখার নিয়ম |
+| `defi-amm-security` | Solidity AMM ও liquidity pool-এর নিরাপত্তা চেকলিস্ট |
+| `django-security` | Django নিরাপত্তা: লগইন, অনুমতি, CSRF, SQL injection প্রতিরোধ |
+| `django-tdd` | Django-তে pytest দিয়ে TDD |
+| `django-verification` | Django প্রকল্পের পূর্ণ যাচাই: lint, migration, test, নিরাপত্তা |
+| `e2e-testing` | Playwright দিয়ে শুরু-থেকে-শেষ test, Page Object Model |
+| `error-handling` | TypeScript, Python, Go-তে মজবুত error handling |
+| `flutter-dart-code-review` | Flutter/Dart কোড রিভিউ চেকলিস্ট |
+| `fsharp-testing` | F#-এ xUnit, FsCheck দিয়ে test |
+| `godot-testing` | Godot 4 প্রকল্পের test (gdUnit4, GUT) |
+| `golang-testing` | Go-তে table-driven test, benchmark, fuzzing |
+| `issue-review` | GitHub issue পর্যালোচনা, ঠিক যেমন PR-এর code review হয় |
+| `java-coding-standards` | Spring Boot/Quarkus-এর Java কোডিং নিয়ম |
+| `kotlin-testing` | Kotest, MockK দিয়ে Kotlin test |
+| `laravel-security` | Laravel নিরাপত্তা: লগইন, অনুমতি, CSRF, XSS |
+| `laravel-tdd` | Laravel-এ PHPUnit/Pest দিয়ে TDD |
+| `laravel-verification` | Laravel প্রকল্পের পূর্ণ যাচাই লুপ |
+| `perl-security` | Perl নিরাপত্তা: taint mode, ইনপুট যাচাই |
+| `perl-testing` | Perl-এ Test2 দিয়ে test |
+| `prediction-market-oracle-research` | prediction market-কে ডেটা উৎস হিসেবে গবেষণা |
+| `prediction-market-risk-review` | prediction market ও trading agent-এর ঝুঁকি ও নিয়ম পর্যালোচনা |
+| `production-audit` | লঞ্চের আগে/পরে অ্যাপ প্রোডাকশন-উপযুক্ত কিনা যাচাই |
+| `python-testing` | pytest দিয়ে Python test ও TDD |
+| `quality-nonconformance` | নিয়ন্ত্রিত কারখানায় মান নিয়ন্ত্রণ ও ত্রুটি ব্যবস্থাপনা |
+| `quarkus-security` | Quarkus নিরাপত্তা: JWT, OIDC, RBAC |
+| `quarkus-tdd` | Quarkus-এ JUnit দিয়ে TDD |
+| `quarkus-verification` | Quarkus প্রকল্পের পূর্ণ যাচাই লুপ |
+| `rails-security` | Ruby on Rails নিরাপত্তা |
+| `repo-scan` | বাইরের repo-scan skill নিরাপদ commit থেকে install |
+| `roundhouse-x402` | x402-পেইড সার্ভিস ও agent পরিচয় খোঁজা |
+| `rust-testing` | Rust-এ unit, integration, async test |
+| `scientific-thinking-literature-review` | পদ্ধতিগত সাহিত্য পর্যালোচনা |
+| `security-bounty-hunter` | repo-তে bounty পাওয়ার মতো নিরাপত্তা ত্রুটি খোঁজা |
+| `security-review` | লগইন, ইনপুট, secret-এর নিরাপত্তা চেকলিস্ট |
+| `security-scan` | Claude Code কনফিগে নিরাপত্তা ঝুঁকি স্ক্যান |
+| `springboot-security` | Spring Security: লগইন, অনুমতি, CSRF |
+| `springboot-tdd` | Spring Boot-এ JUnit দিয়ে TDD |
+| `springboot-verification` | Spring Boot প্রকল্পের পূর্ণ যাচাই লুপ |
+| `swift-protocol-di-testing` | Swift-এ protocol দিয়ে testable কোড |
+| `tdd-workflow` | আগে ব্যর্থ test, তারপর ছোট কোড দিয়ে পাস করানো |
+| `test-collaboration` | প্রকল্পের test সম্পদের তালিকা ও ব্যবস্থাপনা |
+| `web-perimeter-owasp-2025-audit` | ওয়েবসাইটের বাইরের দিক নিষ্ক্রিয়ভাবে OWASP 2025 অনুযায়ী নিরাপত্তা যাচাই |
+| `windows-desktop-e2e` | Windows ডেস্কটপ অ্যাপের (WPF, WinForms, Qt) E2E test |
+| `yoruba-localization-testing` | ইওরুবা ও ইংরেজি দ্বিভাষিক UI পরীক্ষা |
 
 ## ⚙️ ব্যাকএন্ড, ভাষা ও ফ্রেমওয়ার্ক (67)
 
 | Skill | কী কাজ করে / কখন লাগে |
 |---|---|
-| `android-clean-architecture` | Clean Architecture patterns for Android and Kotlin Multiplatform projects — module structure, dependency rules, UseCases, Repositories, and data layer patterns. |
-| `api-connector-builder` | Build a new API connector or provider by matching the target repo's existing integration pattern exactly. |
-| `architecture-decision-records` | Capture architectural decisions as numbered ADR markdown files in docs/adr/ with context, alternatives considered, consequences, and an index README. |
-| `backend-patterns` | Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes. |
-| `bun-runtime` | Bun as runtime, package manager, bundler, and test runner. |
-| `cisco-ios-patterns` | Cisco IOS and IOS-XE review patterns for show commands, config hierarchy, wildcard masks, ACL placement, interface hygiene, and safe change-window verification. |
-| `clickhouse-io` | ClickHouse database patterns, query optimization, analytics, and data engineering best practices for high-performance analytical workloads. |
-| `compose-multiplatform-patterns` | Compose Multiplatform and Jetpack Compose patterns for KMP projects — state management, navigation, theming, performance, and platform-specific UI. |
-| `content-hash-cache-pattern` | Cache expensive file processing results using SHA-256 content hashes — path-independent, auto-invalidating, with service layer separation. |
-| `contract-first` | Coordinate frontend/backend or service-to-service work through one authoritative machine-checkable contract (OpenAPI, AsyncAPI, Protocol Buffers, or JSON Schema), with generated consumer types and contract-verified integration. |
-| `dart-flutter-patterns` | Production-ready Dart and Flutter patterns covering null safety, immutable state with Freezed, async composition, widget architecture, state management (BLoC, Riverpod, Provider), GoRouter navigation with auth guards, Dio networki… |
-| `database-migrations` | Safe, reversible database migration patterns: forward-only production changes, expand-contract zero-downtime renames, concurrent indexes, batched backfills, and per-tool workflows for PostgreSQL, Prisma, Drizzle, Kysely, Django, a… |
-| `deployment-patterns` | Deployment workflows, CI/CD pipeline patterns, Docker containerization, health checks, rollback strategies, and production readiness checklists for web applications. |
-| `django-celery` | Django + Celery async task patterns — configuration, task design, beat scheduling, retries, canvas workflows, monitoring, and testing. |
-| `django-patterns` | Django architecture patterns, REST API design with DRF, ORM best practices, caching, signals, middleware, and production-grade Django apps. |
-| `docker-patterns` | Docker and Docker Compose patterns for local development, hardened CLI installer harnesses, container security, networking, volumes, and multi-service orchestration. |
-| `dotnet-patterns` | Idiomatic C# and .NET patterns, conventions, dependency injection, async/await, and best practices for building robust, maintainable .NET applications. |
-| `fastapi-patterns` | FastAPI best practices covering project structure, Pydantic v2 schemas, dependency injection, async handlers, authentication, authorization, transactional service layers, and testing with httpx and pytest. |
-| `flox-environments` | Create reproducible, cross-platform (macOS/Linux) development environments with Flox, a declarative Nix-based environment manager. |
-| `generating-python-installer` | Commercial-grade Python installer expert for Windows: Nuitka extreme compilation, dist slimming, DLL footprint analysis, and Inno Setup packaging to ship the smallest, fastest installers. |
-| `git-workflow` | Git workflow patterns including branching strategies, commit conventions, keeping history clean and readable, tidying local commits before merging, merge vs rebase, conflict resolution, and collaborative development best practices… |
-| `github-ops` | GitHub repository operations, automation, and management. |
-| `godot-patterns` | Idiomatic Godot 4 GDScript patterns - static typing, scene and node design, signals, resources, autoloads, input, and lifecycle safety. |
-| `golang-patterns` | Idiomatic Go patterns, best practices, and conventions for building robust, efficient, and maintainable Go applications. |
-| `hexagonal-architecture` | Design, implement, and refactor Ports & Adapters systems with clear domain boundaries, dependency inversion, and testable use-case orchestration across TypeScript, Java, Kotlin, and Go services. |
-| `homelab-network-readiness` | Readiness checklist for homelab VLAN segmentation, local DNS filtering (Pi-hole, AdGuard Home), and WireGuard-style remote access. |
-| `homelab-network-setup` | Practical home and homelab network planning for gateways, switches, access points, IP ranges, DHCP reservations, DNS, cabling, and common beginner mistakes. |
-| `homelab-pihole-dns` | Pi-hole installation, blocklist management, DNS-over-HTTPS setup, DHCP integration, local DNS records, and troubleshooting broken DNS resolution on a home network. |
-| `homelab-vlan-segmentation` | Segmenting home networks into VLANs for IoT, guest, trusted, and server traffic using UniFi, pfSense/OPNsense, and MikroTik — including switch trunk config, firewall rules, and wireless SSID mapping. |
-| `homelab-wireguard-vpn` | WireGuard VPN server setup, peer configuration, key generation, split tunneling vs full tunnel routing, and remote access to a home network from mobile and laptop clients. |
-| `jira-integration` | Retrieves Jira tickets, analyzes requirements, updates ticket status, adds comments, or transitions issues via MCP or direct REST API patterns. |
-| `jpa-patterns` | JPA/Hibernate patterns for entity design, relationships, query optimization, transactions, auditing, indexing, pagination, and pooling in Spring Boot. |
-| `kotlin-coroutines-flows` | Kotlin Coroutines and Flow patterns for Android and KMP — structured concurrency, Flow operators, StateFlow, error handling, and testing. |
-| `kotlin-exposed-patterns` | JetBrains Exposed ORM patterns including DSL queries, DAO pattern, transactions, HikariCP connection pooling, Flyway migrations, and repository pattern. |
-| `kotlin-ktor-patterns` | Ktor server patterns including routing DSL, plugins, authentication, Koin DI, kotlinx.serialization, WebSockets, and testApplication testing. |
-| `kotlin-patterns` | Idiomatic Kotlin patterns, best practices, and conventions for building robust, efficient, and maintainable Kotlin applications with coroutines, null safety, and DSL builders. |
-| `kubernetes-patterns` | Kubernetes workload patterns, resource management, RBAC, probes, autoscaling, ConfigMap/Secret handling, and kubectl debugging for production-grade deployments. |
-| `laravel-patterns` | Laravel architecture patterns, routing/controllers, Eloquent ORM, service layers, queues, events, caching, and API resources for production apps. |
-| `laravel-plugin-discovery` | Discover and evaluate Laravel packages via LaraPlugins.io MCP. |
-| `latency-critical-systems` | Optimize and verify latency-sensitive systems — realtime dashboards, market data feeds, streaming agents, execution gateways, queues, and caches — by tracking p50/p95/p99 latency, freshness age, and queue depth, mapping hot paths,… |
-| `ml-adoption-playbook` | End-to-end methodology for AI agents and software engineers to add machine learning algorithms to existing non-ML codebases. |
-| `mle-workflow` | Production machine-learning engineering workflow for data contracts, reproducible training, model evaluation, deployment, monitoring, and rollback. |
-| `mybatis-patterns` | MyBatis and MyBatis-Spring patterns for mapper design, XML and annotation SQL, result mapping, dynamic SQL safety, transactions, batching, pagination, and query performance. |
-| `mysql-patterns` | MySQL and MariaDB schema, query, indexing, transaction, replication, and connection-pool patterns for production backends. |
-| `nestjs-patterns` | NestJS architecture patterns for modules, controllers, providers, DTO validation, guards, interceptors, config, and production-grade TypeScript backends. |
-| `netmiko-ssh-automation` | Safe Python Netmiko patterns for read-only collection, bounded batch SSH, TextFSM parsing, guarded config changes, timeouts, and network automation error handling. |
-| `network-bgp-diagnostics` | Diagnostics-only BGP troubleshooting patterns for neighbor state, route exchange, prefix policy, AS path inspection, and safe evidence collection. |
-| `network-interface-health` | Diagnose interface errors, drops, CRCs, duplex mismatches, flapping, speed negotiation issues, and counter trends on routers, switches, and Linux hosts. |
-| `perl-patterns` | Modern Perl 5.36+ idioms, best practices, and conventions for building robust, maintainable Perl applications. |
-| `postgres-patterns` | PostgreSQL database patterns for query optimization, schema design, indexing, and security. |
-| `prisma-patterns` | Prisma ORM patterns for TypeScript backends — schema design, query optimization, transactions, pagination, and critical traps like updateMany returning count not records, $transaction timeouts, migrate dev resetting the DB, @updat… |
-| `python-patterns` | Pythonic idioms, PEP 8 standards, type hints, and best practices for building robust, efficient, and maintainable Python applications. |
-| `quarkus-patterns` | Quarkus 3.x LTS architecture patterns with Camel for messaging, RESTful API design, CDI services, data access with Panache, and async processing. |
-| `rails-patterns` | Ruby on Rails framework patterns for Rails 7.1+ and 8.x apps. |
-| `recsys-pipeline-architect` | Design composable recommendation, ranking, and feed pipelines using the six-stage Source→Hydrator→Filter→Scorer→Selector→SideEffect framework popularized by xAI's open-sourced For You algorithm. |
-| `redis-patterns` | Redis data structure patterns, caching strategies, distributed locks, rate limiting, pub/sub, and connection management for production applications. |
-| `rust-patterns` | Idiomatic Rust patterns, ownership, error handling, traits, concurrency, and best practices for building safe, performant applications. |
-| `scientific-db-openalex-database` | OpenAlex REST API workflows for cross-disciplinary literature search, DOI/PMID lookup, open-access links, citation counts, and reproducible search logs. |
-| `scientific-db-pubmed-database` | Direct PubMed and NCBI E-utilities search workflows for biomedical literature, MeSH queries, PMID lookup, citation retrieval, and API-backed literature monitoring. |
-| `scientific-db-uspto-database` | USPTO patent and trademark data workflow for official record lookup, PatentSearch queries, TSDR checks, assignment data, and reproducible IP research logs. |
-| `springboot-patterns` | Spring Boot architecture patterns, REST API design, layered services, data access, caching, async processing, and logging. |
-| `swift-actor-persistence` | Thread-safe data persistence in Swift using actors — in-memory cache with file-backed storage, eliminating data races by design. |
-| `swift-concurrency-6-2` | Swift 6.2 Approachable Concurrency — single-threaded by default, @concurrent for explicit background offloading, isolated conformances for main actor types. |
-| `terraform-patterns` | Terraform and OpenTofu infrastructure-as-code patterns for project layout, remote state, modules, variables, secrets, safe plan/apply workflows, and CI. |
-| `tinystruct-patterns` | Expert guidance for developing with the tinystruct Java framework. |
-| `typescript-patterns` | TypeScript patterns for strict, type-safe, maintainable code in modern TypeScript and JavaScript applications. |
-| `x-api` | X/Twitter API integration for posting tweets, threads, reading timelines, search, and analytics. |
+| `android-clean-architecture` | Android ও Kotlin Multiplatform-এ Clean Architecture: module, UseCase, Repository |
+| `api-connector-builder` | repo-র আগের ধাঁচ হুবহু মেনে নতুন API connector বানানো |
+| `architecture-decision-records` | বড় কাঠামোগত সিদ্ধান্ত নম্বর দেওয়া ADR ফাইলে লিখে রাখা |
+| `backend-patterns` | Node.js/Express/Next.js ব্যাকএন্ড কাঠামো, API ও database অপ্টিমাইজেশন |
+| `bun-runtime` | Bun দিয়ে কোড চালানো, প্যাকেজ, bundle আর test |
+| `cisco-ios-patterns` | Cisco IOS রাউটার/সুইচ কনফিগারেশন পর্যালোচনা ও নিরাপদ পরিবর্তন |
+| `clickhouse-io` | ClickHouse database-এ দ্রুত বিশ্লেষণমূলক query ও ডেটা প্রকৌশল |
+| `compose-multiplatform-patterns` | Jetpack/Compose Multiplatform UI: state, navigation, theme |
+| `content-hash-cache-pattern` | ফাইলের hash দিয়ে ভারী কাজের ফল cache করে রাখা |
+| `contract-first` | frontend/backend একটা নির্দিষ্ট চুক্তি (OpenAPI ইত্যাদি) মেনে একসাথে বানানো |
+| `dart-flutter-patterns` | Dart/Flutter-এ null safety, state, widget কাঠামো |
+| `database-migrations` | নিরাপদ, ফেরানো যায় এমন database পরিবর্তন |
+| `deployment-patterns` | deploy, CI/CD, Docker, health check, rollback |
+| `django-celery` | Django + Celery দিয়ে ব্যাকগ্রাউন্ড কাজ ও সময়সূচি |
+| `django-patterns` | Django কাঠামো, DRF API, ORM, cache |
+| `docker-patterns` | Docker ও Compose: লোকাল ডেভেলপমেন্ট, নিরাপত্তা, নেটওয়ার্ক |
+| `dotnet-patterns` | C#/.NET-এর প্রচলিত ধাঁচ, DI, async |
+| `fastapi-patterns` | FastAPI কাঠামো, Pydantic, DI, async, লগইন |
+| `flox-environments` | Flox দিয়ে একই রকম ডেভেলপমেন্ট পরিবেশ (macOS/Linux) |
+| `generating-python-installer` | Windows-এর জন্য Python অ্যাপের পেশাদার installer (Nuitka, Inno Setup) |
+| `git-workflow` | Git branch, commit নিয়ম, পরিষ্কার history |
+| `github-ops` | GitHub repo পরিচালনা ও automation |
+| `godot-patterns` | Godot 4 GDScript-এর প্রচলিত ধাঁচ: scene, signal, resource |
+| `golang-patterns` | Go-এর প্রচলিত ধাঁচ ও ভালো অভ্যাস |
+| `hexagonal-architecture` | Ports & Adapters কাঠামো: পরিষ্কার domain সীমানা |
+| `homelab-network-readiness` | বাসার নেটওয়ার্কে VLAN, Pi-hole, WireGuard-এর প্রস্তুতি চেকলিস্ট |
+| `homelab-network-setup` | বাসার নেটওয়ার্ক পরিকল্পনা: router, switch, WiFi, IP |
+| `homelab-pihole-dns` | Pi-hole দিয়ে বিজ্ঞাপন-ব্লক ও লোকাল DNS |
+| `homelab-vlan-segmentation` | বাসার নেটওয়ার্ককে VLAN-এ ভাগ করা (IoT, অতিথি, সার্ভার) |
+| `homelab-wireguard-vpn` | WireGuard VPN সার্ভার setup |
+| `jira-integration` | Jira ticket পড়া, আপডেট, মন্তব্য |
+| `jpa-patterns` | JPA/Hibernate entity, সম্পর্ক, query অপ্টিমাইজেশন |
+| `kotlin-coroutines-flows` | Kotlin Coroutines ও Flow-এর ধাঁচ |
+| `kotlin-exposed-patterns` | Kotlin Exposed ORM-এর ধাঁচ |
+| `kotlin-ktor-patterns` | Ktor সার্ভার: routing, লগইন, WebSocket |
+| `kotlin-patterns` | Kotlin-এর প্রচলিত ধাঁচ ও ভালো অভ্যাস |
+| `kubernetes-patterns` | Kubernetes workload, resource, RBAC, autoscaling |
+| `laravel-patterns` | Laravel কাঠামো, Eloquent, queue, cache |
+| `laravel-plugin-discovery` | LaraPlugins.io থেকে Laravel প্যাকেজ খোঁজা ও যাচাই |
+| `latency-critical-systems` | রিয়েলটাইম সিস্টেমের দেরি (latency) কমানো ও যাচাই |
+| `ml-adoption-playbook` | বিদ্যমান সফটওয়্যারে machine learning যোগ করার পদ্ধতি |
+| `mle-workflow` | প্রোডাকশন ML: ডেটা চুক্তি, training, মূল্যায়ন, deploy |
+| `mybatis-patterns` | MyBatis mapper ও SQL-এর ধাঁচ |
+| `mysql-patterns` | MySQL/MariaDB schema, query, index |
+| `nestjs-patterns` | NestJS মডিউল, controller, guard, config |
+| `netmiko-ssh-automation` | Netmiko দিয়ে নিরাপদে নেটওয়ার্ক যন্ত্রে SSH automation |
+| `network-bgp-diagnostics` | BGP রাউটিং সমস্যা নির্ণয় |
+| `network-interface-health` | নেটওয়ার্ক ইন্টারফেসের error, drop, flapping নির্ণয় |
+| `perl-patterns` | আধুনিক Perl-এর প্রচলিত ধাঁচ |
+| `postgres-patterns` | PostgreSQL query, schema, index, নিরাপত্তা |
+| `prisma-patterns` | Prisma ORM: schema, query, transaction |
+| `python-patterns` | Python-এর প্রচলিত ধাঁচ, PEP 8, type hint |
+| `quarkus-patterns` | Quarkus 3 কাঠামো, REST API, Camel |
+| `rails-patterns` | Ruby on Rails 7/8-এর ধাঁচ |
+| `recsys-pipeline-architect` | recommendation ও ranking pipeline ডিজাইন |
+| `redis-patterns` | Redis cache, lock, rate limit, pub/sub |
+| `rust-patterns` | Rust-এর ownership, error handling, trait |
+| `scientific-db-openalex-database` | OpenAlex দিয়ে গবেষণাপত্র খোঁজা |
+| `scientific-db-pubmed-database` | PubMed দিয়ে চিকিৎসা গবেষণাপত্র খোঁজা |
+| `scientific-db-uspto-database` | মার্কিন পেটেন্ট ও ট্রেডমার্ক তথ্য খোঁজা |
+| `springboot-patterns` | Spring Boot কাঠামো, REST API, cache |
+| `swift-actor-persistence` | Swift actor দিয়ে নিরাপদ ডেটা সংরক্ষণ |
+| `swift-concurrency-6-2` | Swift 6.2-এর সহজ concurrency |
+| `terraform-patterns` | Terraform/OpenTofu দিয়ে infrastructure-as-code |
+| `tinystruct-patterns` | tinystruct Java ফ্রেমওয়ার্ক নির্দেশনা |
+| `typescript-patterns` | কঠোর, type-safe TypeScript কোডের ধাঁচ |
+| `x-api` | X/Twitter API: পোস্ট, thread, খোঁজা, বিশ্লেষণ |
 
 ## 📈 ব্যবসা, গবেষণা, ডকুমেন্টেশন ও অন্যান্য (46)
 
 | Skill | কী কাজ করে / কখন লাগে |
 |---|---|
-| `article-writing` | Write articles, guides, blog posts, tutorials, newsletter issues, and other long-form content in a distinctive voice derived from supplied examples or brand guidance. |
-| `bengali-nlp` | Bengali (Bangla) text processing patterns including Unicode normalization, script detection, tokenization, conjunct handling, and Bangla-specific NLP best practices for AI applications. |
-| `brownfield-retrospective` | Run the ECC engineering process retroactively against an existing project slice. |
-| `carrier-relationship-management` | Manage truckload, LTL, and intermodal carrier portfolios: sourcing and FMCSA vetting, freight rate and fuel-surcharge negotiation, RFPs and routing guides, carrier scorecards, allocation, and renewals. |
-| `code-tour` | Create CodeTour `.tour` files — persona-targeted, step-by-step walkthroughs with real file and line anchors. |
-| `codebase-onboarding` | Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions, and a starter CLAUDE.md. |
-| `competitive-platform-analysis` | Use when scoping a competitive landscape — identifying, categorising, and score-filtering a competitor set before any benchmarking begins. |
-| `competitive-report-structure` | Assemble scored competitor profile cards (from benchmark-methodology) into a decision-grade competitive report with landscape map, competitor tiers, benchmarking matrix, white-space analysis, strategic recommendations, and team al… |
-| `connections-optimizer` | Reorganize the user's X and LinkedIn network with review-first pruning, add/follow recommendations, and channel-specific warm outreach drafted in the user's real voice. |
-| `content-engine` | Create platform-native content systems for X, LinkedIn, TikTok, YouTube, newsletters, and repurposed multi-platform campaigns. |
-| `counterparty-channel-discipline` | Per-channel strict prompts, mention gating, silent observation, and a communication autonomy policy for agents that sit in shared channels with external counterparties. |
-| `customer-billing-ops` | Operate customer billing workflows such as subscriptions, refunds, churn triage, billing-portal recovery, and plan analysis using connected billing tools like Stripe. |
-| `customs-trade-compliance` | Codified customs and trade compliance expertise — HS/HTS tariff classification with GRI rules, commercial invoices and entry documentation, Incoterms 2020, FTA qualification and duty optimization (USMCA, RCEP, FTZs, drawback), den… |
-| `deep-research` | Produce cited research reports from multiple web sources using firecrawl and exa MCP tools — plan sub-questions, search and deep-read sources, then synthesize findings with inline citations and confidence levels. |
-| `documentation-lookup` | Use up-to-date library and framework docs via Context7 MCP instead of training data. |
-| `email-ops` | Evidence-first mailbox triage, drafting, send verification, and sent-mail-safe follow-up workflow for ECC. |
-| `energy-procurement` | Procure electricity and natural gas for commercial and industrial facilities: tariff and rate-schedule optimization, demand-charge mitigation, supplier RFPs, fixed/index/block-and-index hedging, renewable PPA and REC evaluation, a… |
-| `esign-field-placement` | Deterministic method for placing signature, date, and text fields in a web e-signature composer through a browser automation session, using a fixed signature page, numeric Location panel coordinates instead of drag, and a save-as-… |
-| `exa-search` | Neural search via Exa MCP for web, code, and company research. |
-| `finance-billing-ops` | Evidence-first revenue, pricing, refunds, team-billing, and billing-model truth workflow for ECC. |
-| `growth-log` | Write growth log entries that extract reusable patterns from completed work — root cause, transferable rule, and a recognizable signal — instead of diary-style event narration, with a 4-8 sentence template and merge-duplicates dis… |
-| `healthcare-cdss-patterns` | Clinical Decision Support System (CDSS) development patterns. |
-| `healthcare-emr-patterns` | EMR/EHR development patterns for healthcare applications. |
-| `healthcare-phi-compliance` | Protected Health Information (PHI) and PII compliance patterns for healthcare applications: data classification, row-level access control, tamper-proof audit trails, schema tagging, and common leak vectors such as logs, URLs, and … |
-| `hipaa-compliance` | HIPAA-specific entrypoint for healthcare privacy and security work. |
-| `i18n-sync` | Translate and synchronize application JSON locale files using source-key usage, project terminology, and focused validation. |
-| `inherit-legacy-style` | Prevent AI style drift on legacy projects by scanning the codebase for implicit conventions, resolving conflicts with the operator one at a time, and writing an enforceable .ai-style-rules.md (Golden Files, naming rules, DONTs) pl… |
-| `investor-materials` | Create and update pitch decks, one-pagers, investor memos, accelerator applications, financial models, and fundraising materials. |
-| `investor-outreach` | Draft cold emails, warm intro blurbs, follow-ups, update emails, and investor communications for fundraising. |
-| `ios-icon-gen` | Generate iOS app icons as PNG imagesets for Xcode asset catalogs from SF Symbols (5000+ Apple-native) or Iconify API (275k+ open source icons from 200+ collections). |
-| `lead-intelligence` | AI-native lead intelligence and outreach pipeline. |
-| `logistics-exception-management` | Codified freight-exception handling expertise for shipment delays, damages, losses, shortages, and carrier disputes, with escalation protocols, carrier-specific behaviors by mode, claims procedures, and eat-the-cost vs fight-the-c… |
-| `mailtrap-email-integration` | Guides agents through integrating transactional email sending via Mailtrap's Email API, including sandbox testing, domain verification, and API authentication. |
-| `market-research` | Conduct market research, competitive analysis, investor due diligence, and industry intelligence with source attribution and decision-oriented summaries. |
-| `marketing-campaign` | End-to-end marketing campaign planning and execution. |
-| `master-agreement-generator` | Generate review drafts of counterparty master agreements from one template plus a JSON spec, with role-selected clauses and a Schedule A workflow limited to the executed agreement's notice authority. |
-| `messages-ops` | Evidence-first live messaging workflow for ECC. |
-| `nutrient-document-processing` | Process, convert, OCR, extract, redact, sign, and fill documents using the Nutrient DWS API. |
-| `opensource-pipeline` | Open-source pipeline: fork, sanitize, and package private projects for safe public release. |
-| `osint-investigation` | Sparse-clue OSINT investigation methodology for extracting overlooked leads, connecting fragmented evidence, and testing explanations across sources. |
-| `production-scheduling` | Codified expertise for production scheduling, job sequencing, line balancing, changeover optimization, and bottleneck resolution in discrete and batch manufacturing. |
-| `project-flow-ops` | Operate execution flow across GitHub and Linear by triaging issues and pull requests, linking active work, and keeping GitHub public-facing while Linear remains the internal execution layer. |
-| `returns-reverse-logistics` | Codified expertise for returns authorization, receipt and inspection, disposition decisions, refund processing, fraud detection, and warranty claims management. |
-| `scientific-pkg-gget` | gget CLI and Python workflow for quick genomic database queries, sequence lookup, BLAST-style searches, enrichment checks, and reproducible bioinformatics evidence logs. |
-| `social-graph-ranker` | Weighted social-graph ranking for warm intro discovery, bridge scoring, and network gap analysis across X and LinkedIn. |
-| `visa-doc-translate` | Translate visa document images (bank deposit, employment, income, and retirement certificates; HEIC, PNG, or JPG) into English via OCR and produce a bilingual PDF pairing the original image with a formatted certified-style transla… |
+| `article-writing` | নিজস্ব লেখার ধাঁচে প্রবন্ধ, ব্লগ, টিউটোরিয়াল, নিউজলেটার লেখা |
+| `bengali-nlp` | বাংলা লেখা প্রক্রিয়াকরণ: Unicode, যুক্তাক্ষর, tokenization |
+| `brownfield-retrospective` | পুরনো প্রকল্পে পেছন ফিরে ECC প্রক্রিয়া প্রয়োগ করে ঘাটতি খোঁজা |
+| `carrier-relationship-management` | ট্রাক/মালবাহী পরিবহন সংস্থা বাছাই, ভাড়া দর-কষাকষি ও ব্যবস্থাপনা |
+| `code-tour` | কোডের ভেতর দিয়ে ধাপে ধাপে ঘোরানোর CodeTour গাইড বানানো |
+| `codebase-onboarding` | অচেনা codebase বিশ্লেষণ করে নতুনদের জন্য গাইড তৈরি |
+| `competitive-platform-analysis` | বাজারে কারা প্রতিদ্বন্দ্বী তা খুঁজে ভাগ করা ও বাছাই |
+| `competitive-report-structure` | প্রতিদ্বন্দ্বী তুলনা থেকে সিদ্ধান্ত নেওয়ার মতো পূর্ণ রিপোর্ট বানানো |
+| `connections-optimizer` | X ও LinkedIn নেটওয়ার্ক গুছানো, কাকে follow করবে, outreach খসড়া |
+| `content-engine` | X, LinkedIn, TikTok, YouTube-এর জন্য কনটেন্ট সিস্টেম বানানো |
+| `counterparty-channel-discipline` | শেয়ার করা chat চ্যানেলে agent কখন বলবে, কখন চুপ থাকবে তার নিয়ম |
+| `customer-billing-ops` | গ্রাহকের subscription, refund, বিলিং সমস্যা সামলানো |
+| `customs-trade-compliance` | কাস্টমস ও আমদানি-রপ্তানি নিয়ম: HS কোড, ইনভয়েস, শুল্ক |
+| `deep-research` | বহু ওয়েব উৎস থেকে তথ্যসূত্রসহ গবেষণা রিপোর্ট |
+| `documentation-lookup` | পুরনো জ্ঞান নয়, Context7 থেকে লাইব্রেরির হালনাগাদ ডক দেখা |
+| `email-ops` | ইমেইল বাছাই, খসড়া, পাঠানো যাচাই ও follow-up |
+| `energy-procurement` | কারখানা/অফিসের জন্য বিদ্যুৎ ও গ্যাস কেনা, ট্যারিফ অপ্টিমাইজেশন |
+| `esign-field-placement` | ই-সিগনেচার ফর্মে স্বাক্ষর, তারিখ, লেখার ঘর সঠিক জায়গায় বসানো |
+| `exa-search` | Exa দিয়ে ওয়েব, কোড ও কোম্পানি গবেষণা |
+| `finance-billing-ops` | আয়, দাম, refund, বিলিং মডেলের সঠিক হিসাব |
+| `growth-log` | শেষ হওয়া কাজ থেকে পুনরায় ব্যবহারযোগ্য শিক্ষা লিখে রাখা |
+| `healthcare-cdss-patterns` | চিকিৎসা সিদ্ধান্ত-সহায়ক সিস্টেম (CDSS) বানানোর ধাঁচ |
+| `healthcare-emr-patterns` | হাসপাতালের ইলেকট্রনিক রোগী রেকর্ড (EMR) অ্যাপের ধাঁচ |
+| `healthcare-phi-compliance` | রোগীর ব্যক্তিগত তথ্য (PHI/PII) সুরক্ষার নিয়ম |
+| `hipaa-compliance` | HIPAA (মার্কিন স্বাস্থ্য-গোপনীয়তা আইন) অনুযায়ী কাজ |
+| `i18n-sync` | অ্যাপের ভাষা-ফাইল (JSON) অনুবাদ ও মিলিয়ে রাখা |
+| `inherit-legacy-style` | পুরনো প্রকল্পের অলিখিত কোডিং ধাঁচ খুঁজে AI-কে সেটা মানানো |
+| `investor-materials` | pitch deck, বিনিয়োগকারী মেমো, আর্থিক মডেল বানানো |
+| `investor-outreach` | বিনিয়োগকারীদের ইমেইল, পরিচয়, follow-up খসড়া |
+| `ios-icon-gen` | SF Symbols থেকে iOS অ্যাপ আইকন বানানো |
+| `lead-intelligence` | সম্ভাব্য গ্রাহক খোঁজা ও outreach pipeline |
+| `logistics-exception-management` | চালান দেরি, ক্ষতি, হারানো মাল সামলানো |
+| `mailtrap-email-integration` | Mailtrap দিয়ে অ্যাপ থেকে ইমেইল পাঠানো |
+| `market-research` | বাজার গবেষণা, প্রতিদ্বন্দ্বী বিশ্লেষণ, তথ্যসূত্রসহ |
+| `marketing-campaign` | মার্কেটিং ক্যাম্পেইন পরিকল্পনা থেকে বাস্তবায়ন |
+| `master-agreement-generator` | একটা টেমপ্লেট থেকে চুক্তিপত্রের খসড়া বানানো |
+| `messages-ops` | live মেসেজিং কাজের প্রমাণভিত্তিক পদ্ধতি |
+| `nutrient-document-processing` | ডকুমেন্ট রূপান্তর, OCR, তথ্য বের করা, স্বাক্ষর |
+| `opensource-pipeline` | ব্যক্তিগত প্রকল্প পরিষ্কার করে নিরাপদে open-source করা |
+| `osint-investigation` | অল্প সূত্র থেকে খোলা উৎসে তদন্ত (OSINT) |
+| `production-scheduling` | কারখানার উৎপাদন সময়সূচি ও লাইন ভারসাম্য |
+| `project-flow-ops` | GitHub ও Linear-এ issue/PR গুছিয়ে কাজের ধারা চালানো |
+| `returns-reverse-logistics` | ফেরত পণ্য গ্রহণ, পরীক্ষা, refund সামলানো |
+| `scientific-pkg-gget` | gget দিয়ে জিনোম ডেটাবেস দ্রুত খোঁজা |
+| `social-graph-ranker` | X/LinkedIn নেটওয়ার্কে উষ্ণ পরিচয়ের সুযোগ খোঁজা |
+| `visa-doc-translate` | ভিসার কাগজপত্র (ব্যাংক, চাকরির সনদ) ছবি থেকে অনুবাদ |
 
 ## 🔍 REA — Reverse Engineer Anything (নতুন, ২৯টা skill)
 
