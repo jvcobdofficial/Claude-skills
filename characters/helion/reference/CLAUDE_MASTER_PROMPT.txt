@@ -1,0 +1,59 @@
+CLAUDE MASTER PROMPT — MATCH THE HELION REFERENCE STYLE
+
+I have attached:
+1. HELION_Original_Reference.webp — the exact character reference image.
+2. HELION_STYLE_BIBLE.md — the written visual rules.
+
+Your task is to understand and reproduce THIS specific visual style. Do not modernize it and do not redesign the character.
+
+MOST IMPORTANT INSTRUCTION:
+The attached HELION image is the visual source of truth. Match its appearance closely. The written guide only clarifies what to preserve.
+
+STYLE DESCRIPTION:
+A moody, hand-illustrated storybook / graphic-novel character design with anime-influenced facial construction, dark organic ink outlines, painterly textured shading, subtle grain, muted earthy colors and an old-fashioned mysterious atmosphere.
+
+HELION MUST KEEP:
+- Messy layered golden-blond hair.
+- Large round black goggles.
+- Quiet, serious, slightly melancholic face.
+- Long worn dark-brown trench coat.
+- Dark ribbed high-neck sweater.
+- Black ribbon/bow tie.
+- Dark trousers and simple shoes.
+- Slim, slightly stylized teenage proportions.
+
+DO NOT CHANGE THE ART DIRECTION:
+No glossy 3D.
+No modern Pixar/Disney look.
+No photorealism.
+No futuristic or cyberpunk styling.
+No chibi proportions.
+No bright modern palette.
+No smooth plastic materials.
+No fashionable redesign.
+No generic AI fantasy style.
+
+WHAT I WANT YOU TO DO FIRST:
+1. Study the attached reference image carefully.
+2. Explain the visible style in your own words, identifying linework, shading, texture, proportions, palette, clothing and mood.
+3. Create a precise HELION character consistency sheet.
+4. Create a four-view turnaround: front, three-quarter, side and back.
+5. Create 8 restrained facial expressions while keeping his identity unchanged.
+6. Create 6 simple action poses while preserving the exact costume and proportions.
+7. Create a reusable prompt template for generating HELION in different scenes.
+
+IMAGE REQUIREMENTS:
+- Keep the same illustrated finish as the supplied reference.
+- Use full-body framing when requested.
+- Keep the face, hair silhouette, goggles, coat and ribbon tie consistent.
+- Use a muted warm-grey / dark neutral background for model sheets.
+- Maintain visible hand-drawn outlines and painterly texture.
+- Do not add titles, labels, watermarks or decorative graphic design unless requested.
+
+WORKFLOW:
+Do not generate all assets at once.
+First return the style analysis and the proposed character consistency rules.
+Then generate the clean four-view model sheet.
+Wait for my approval before creating expressions, action poses or scene illustrations.
+
+If your result starts looking too modern, too glossy, too 3D, too cute or too clean, stop and correct it by returning to the attached HELION reference image.

@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HELION turnaround</title>
+<style>html,body{margin:0;background:#2a2a27}svg{display:block}</style></head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+<script>
+// HELION four-view turnaround, hand-built SVG matched to HELION_Original_Reference.webp.
+// Palette sampled from the reference: hair #a58157, coat ~#4a3a1c..#2c1f0c, sweater tan, skin #d5b08a, bg charcoal-olive #454541.
+const C={ink:"#1a120b",hair:"#b8935e",hairL:"#d8b77e",hairD:"#7a5a30",skin:"#d9b48c",skinD:"#b48a63",coat:"#5a4524",coatL:"#76603a",coatD:"#33260f",
+ sweat:"#8a6a48",sweatD:"#5e4530",neck:"#9a7a55",trou:"#25211d",trouL:"#6e6457",shoe:"#17120e",belt:"#1e1610",gog:"#4a3826",lens:"#0a0806",tie:"#0d0b0a"};
+const S=document.getElementById('s'); const NS="http://www.w3.org/2000/svg";
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const P=(d,fill,sw=3.2,extra="")=>`<path d="${d}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const L=(d,sw=1.6,col=C.ink,op=0.85)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" opacity="${op}"/>`;
+const E=(cx,cy,rx,ry,fill,sw=3.2,extra="")=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" ${extra}/>`;
+
+// ---- hair: spiky tousled locks radiating from a crown, fringe over the forehead ----
+function hair(cx,cy,R,mode){ // soft, tousled mop: rounded mass + short curved clumps, a few longer signature locks on top
+  let out=""; const side=mode==="side", back=mode==="back";
+  // base mass (dark under-layer) hugging the skull down to the ears
+  const mx=side?cx+10:cx;
+  out+=P(`M${mx-R*1.08},${cy+R*0.55} Q${mx-R*1.22},${cy-R*0.55} ${mx-R*0.55},${cy-R*0.98} Q${mx},${cy-R*1.18} ${mx+R*0.6},${cy-R*0.98} Q${mx+R*1.22},${cy-R*0.5} ${mx+R*1.08},${cy+R*0.55} Q${mx},${cy+R*0.15} ${mx-R*1.08},${cy+R*0.55}Z`,C.hairD,3);
+  // clumps around the outline: short, curved, tips flicking outward
+  const N=back?20:17; const a0=side?-3.2:-3.35, a1=side?0.1:0.2;
+  for(let i=0;i<N;i++){ const a=a0+(a1-a0)*i/(N-1)+(rnd()-0.5)*0.08; const top=Math.abs(a+1.57)<0.7;
+    const len=R*(top?0.28+rnd()*0.22:0.14+rnd()*0.18); const curl=(a<-1.57?-1:1)*(0.25+rnd()*0.35);
+    const w=0.16+rnd()*0.08, r0=R*1.0;
+    const l1=[mx+Math.cos(a-w)*r0*1.02,cy+Math.sin(a-w)*r0*0.98], l2=[mx+Math.cos(a+w)*r0*1.02,cy+Math.sin(a+w)*r0*0.98];
+    const t=[mx+Math.cos(a+curl*0.4)*(r0+len),cy+Math.sin(a+curl*0.4)*(r0+len)-len*0.2];
+    const c1=[(l1[0]+t[0])/2+Math.cos(a+1.57)*len*0.25*curl,(l1[1]+t[1])/2], c2=[(l2[0]+t[0])/2,(l2[1]+t[1])/2+len*0.1];
+    out+=P(`M${l1[0]},${l1[1]} Q${c1[0]},${c1[1]} ${t[0]},${t[1]} Q${c2[0]},${c2[1]} ${l2[0]},${l2[1]}Z`, i%3?C.hair:C.hairL, 2.4);
+  }
+  // body of the mop: overlapping lighter layers over the crown with strand lines
+  out+=P(`M${mx-R*1.02},${cy+R*0.25} Q${mx-R*1.05},${cy-R*0.7} ${mx-R*0.3},${cy-R*0.98} Q${mx+R*0.4},${cy-R*1.05} ${mx+R*0.95},${cy-R*0.55} Q${mx+R*1.08},${cy-R*0.1} ${mx+R*1.0},${cy+R*0.3} Q${mx+R*0.4},${cy-R*0.15} ${mx-R*1.02},${cy+R*0.25}Z`,C.hair,2.6);
+  for(let i=0;i<14;i++){ const u=i/13-0.5, x0=mx+u*R*1.7, y0=cy-R*(0.95-Math.abs(u)*0.7);
+    out+=L(`M${x0},${y0} Q${x0+u*R*0.4+ (rnd()-0.5)*16},${y0+R*0.3} ${x0+u*R*0.7},${y0+R*0.55+rnd()*12}`,1.3,C.hairD,0.75);
+    if(i%3===0) out+=L(`M${x0+6},${y0+4} Q${x0+u*R*0.3+8},${y0+R*0.25} ${x0+u*R*0.55+8},${y0+R*0.42}`,2.2,C.hairL,0.6); }
+  // 2-3 longer signature locks sticking up and curling
+  const sig=side?[[-0.4,1.35,-1],[0.2,1.25,1]]:back?[[-0.2,1.3,-1],[0.25,1.32,1],[0.05,1.4,1]]:[[-0.35,1.32,-1],[0.15,1.42,1],[0.55,1.25,1]];
+  sig.forEach(([u,h,dir])=>{ const x0=mx+u*R, y0=cy-R*0.9; out+=P(`M${x0-14},${y0+8} Q${x0+dir*6},${cy-R*h+20} ${x0+dir*R*0.32},${cy-R*h} Q${x0+dir*10},${cy-R*h+44} ${x0+16},${y0+6}Z`,C.hairL,2.4); });
+  return out;
+}
+function fringe(cx,top,w,mode){ let out=""; const n=7;
+  for(let i=0;i<n;i++){ const u=i/(n-1)-0.5, x0=cx+u*w*1.9, len=40+rnd()*26, dir=u*30+(mode==="tq"?-12:0)+(rnd()-0.5)*14;
+    out+=P(`M${x0-20},${top} Q${x0-6+dir*0.2},${top+len*0.55} ${x0+dir},${top+len} Q${x0+10+dir*0.3},${top+len*0.5} ${x0+22},${top}Z`, i%2?C.hair:C.hairL, 2.3);
+    out+=L(`M${x0},${top+4} Q${x0+dir*0.3},${top+len*0.5} ${x0+dir*0.85},${top+len*0.92}`,1.1,C.hairD,0.8); }
+  return out; }
+// ---- face ----
+function goggles(cx,cy,sep,r,squeezeFar=1){ let o="";
+  o+=L(`M${cx-sep-r},${cy} L${cx-sep-r-40},${cy+4}`,7,C.gog,1)+L(`M${cx+sep+r},${cy} L${cx+sep+r+40},${cy+4}`,7,C.gog,1);
+  o+=E(cx-sep,cy,r*squeezeFar,r,C.gog,3.4)+E(cx+sep,cy,r,r,C.gog,3.4);
+  o+=E(cx-sep,cy,(r-7)*squeezeFar,r-7,C.lens,2)+E(cx+sep,cy,r-7,r-7,C.lens,2);
+  o+=`<rect x="${cx-sep+ (r-6)*squeezeFar}" y="${cy-5}" width="${2*sep-(r-6)*(1+squeezeFar)}" height="10" fill="${C.gog}" stroke="${C.ink}" stroke-width="2.4"/>`;
+  o+=L(`M${cx-sep-r*0.45*squeezeFar},${cy-r*0.45} q8,-6 16,-4`,2.2,"#6a5a48",0.6)+L(`M${cx+sep-r*0.45},${cy-r*0.45} q8,-6 16,-4`,2.2,"#6a5a48",0.6);
+  return o; }
+function faceFront(cx,cy,shift=0,tq=false){ let o="";
+  const R=112;
+  o+=E(cx-R*0.98,cy+14,20,28,C.skin,3)+E(cx+R*0.98,cy+14,20,28,C.skin,3); // ears
+  o+=L(`M${cx-R*0.98-6},${cy+6} q6,8 2,18`,1.5)+L(`M${cx+R*0.98+6},${cy+6} q-6,8 -2,18`,1.5);
+  o+=P(`M${cx-R},${cy-30} Q${cx-R*1.02},${cy+60} ${cx-R*0.55},${cy+98} Q${cx},${cy+122} ${cx+R*0.55},${cy+98} Q${cx+R*1.02},${cy+60} ${cx+R},${cy-30} Q${cx},${cy-95} ${cx-R},${cy-30}Z`,C.skin,3.4);
+  o+=`<path d="M${cx-R*0.95},${cy+10} Q${cx-R*0.9},${cy+70} ${cx-R*0.5},${cy+96} Q${cx-R*0.7},${cy+50} ${cx-R*0.9},${cy}Z" fill="${C.skinD}" opacity="0.45"/>`;
+  o+=goggles(cx+shift,cy+4,46,40,tq?0.82:1);
+  o+=L(`M${cx+shift-2},${cy+50} q4,6 8,2`,2.2)+L(`M${cx+shift-14},${cy+78} q14,-3 28,0`,2.4); // nose + flat mouth
+  return o; }
+// ---- body pieces ----
+function trousers(cx,top,bot,w){ let o="";
+  for(const s of [-1,1]){ const x=cx+s*(w*0.55); o+=P(`M${x-w*0.5},${top} L${x-w*0.46},${bot} L${x+w*0.46},${bot} L${x+w*0.5},${top}Z`,C.trou,3);
+    for(const k of [-0.25,0.2]) o+=L(`M${x+k*w},${top+6} L${x+k*w*0.95},${bot-4}`,1.4,C.trouL,0.8); }
+  for(const s of [-1,1]) o+=P(`M${cx+s*w*0.55-w*0.6},${bot-8} Q${cx+s*w*0.55-w*0.62},${bot+16} ${cx+s*w*0.55},${bot+16} Q${cx+s*w*0.55+w*0.66},${bot+16} ${cx+s*w*0.55+w*0.6},${bot-6}Z`,C.shoe,3);
+  return o; }
+function sweater(cx,top,bot,w){ let o=P(`M${cx-w},${top} L${cx-w*0.95},${bot} L${cx+w*0.95},${bot} L${cx+w},${top}Z`,C.sweat,3);
+  for(let i=-3;i<=3;i++) o+=L(`M${cx+i*w*0.27},${top+4} L${cx+i*w*0.26},${bot-2}`,1.3,C.sweatD,0.8);
+  o+=P(`M${cx-w*1.02},${bot-2} L${cx-w*1.02},${bot+20} L${cx+w*1.02},${bot+20} L${cx+w*1.02},${bot-2}Z`,C.belt,2.6); // belt
+  o+=`<rect x="${cx-15}" y="${bot}" width="30" height="18" fill="none" stroke="#8a7656" stroke-width="3"/>`;
+  return o; }
+function turtleneck(cx,top,bot,w){ let o=P(`M${cx-w},${top} L${cx-w*1.1},${bot} L${cx+w*1.1},${bot} L${cx+w},${top}Z`,C.neck,3);
+  for(let y=top+8;y<bot;y+=8) o+=L(`M${cx-w*1.02},${y} Q${cx},${y+3} ${cx+w*1.02},${y}`,1.2,C.sweatD,0.8); return o; }
+function ribbon(cx,y){ return P(`M${cx},${y} Q${cx-26},${y-14} ${cx-30},${y+2} Q${cx-24},${y+14} ${cx},${y+4} Q${cx+24},${y+14} ${cx+30},${y+2} Q${cx+26},${y-14} ${cx},${y}Z`,C.tie,2.6)
+  + P(`M${cx-4},${y+4} L${cx-22},${y+74} L${cx-12},${y+76} L${cx},${y+12}Z`,C.tie,2.2)+P(`M${cx+4},${y+4} L${cx+18},${y+70} L${cx+8},${y+72} L${cx},${y+12}Z`,C.tie,2.2); }
+function mottle(id){ return `filter="url(#mot)" clip-path="url(#${id})"`; }
+function coatFront(cx,sh,hem,openW,tq){ let o=""; const shw=100, hw=130, k=tq?-14:0;
+  // back panel + sleeves first
+  for(const s of [-1,1]){ const x0=cx+s*shw;
+    o+=P(`M${x0},${sh+6} Q${x0+s*30},${sh+60} ${x0+s*34},${sh+200} L${x0+s*36},${sh+228} L${x0+s*2},${sh+232} Q${x0-s*6},${sh+120} ${x0-s*14},${sh+40}Z`,C.coat,3.2); // sleeve
+    o+=P(`M${x0+s*36},${sh+190} L${x0+s*40},${sh+234} L${x0-s*2},${sh+238} L${x0-s*4},${sh+194}Z`,C.coatL,3); // folded cuff
+    o+=L(`M${x0+s*38},${sh+212} L${x0},${sh+216}`,1.2,C.coatD,0.7);
+    o+=P(`M${x0+s*4},${sh+236} q${s*10},26 ${s*6},52 q${-s*8},10 ${-s*22},0 q${-s*8},-24 ${-s*6},-50Z`,C.skin,2.8); // hand
+    for(let f=0;f<3;f++) o+=L(`M${x0+s*(-6+f*7)},${sh+262} l${s*1},18`,1.2,C.skinD,0.9);
+  }
+  for(const s of [-1,1]){ const xo=cx+s*shw, xi=cx+s*openW+(s<0?0:k);
+    const d=`M${xo},${sh} Q${xo+s*14},${(sh+hem)/2} ${cx+s*hw},${hem} L${cx+s*openW*0.9},${hem+4} L${xi},${sh+150} L${cx+s*34},${sh-6}Z`;
+    o+=`<clipPath id="cp${cx}${s}"><path d="${d}"/></clipPath>`+P(d,C.coat,3.4)+`<rect x="${cx-200}" y="${sh-50}" width="400" height="${hem-sh+80}" ${mottle(`cp${cx}${s}`)}/>`;
+    o+=P(`M${cx+s*34},${sh-6} L${cx+s*70},${sh+6} L${cx+s*58},${sh+46} L${cx+s*76},${sh+60} L${xi},${sh+150} Z`,C.coatL,2.8); // lapel
+    o+=L(`M${cx+s*(hw-12)},${hem-8} l${-s*8},10 l${-s*6},-6 l${-s*10},12`,2,C.ink,0.8); // frayed hem
+    o+=E(cx+s*(openW+18),sh+218,8,8,C.coatD,2.6);
+    o+=L(`M${xo-s*6},${sh+30} Q${xo+s*4},${sh+150} ${cx+s*(hw-18)},${hem-14}`,1.3,C.coatD,0.7); // seam
+  }
+  return o; }
+function coatBack(cx,sh,hem){ const shw=104,hw=132; let o="";
+  for(const s of [-1,1]){ const x0=cx+s*shw; o+=P(`M${x0},${sh+6} Q${x0+s*30},${sh+60} ${x0+s*34},${sh+200} L${x0+s*36},${sh+228} L${x0+s*2},${sh+232} Q${x0-s*6},${sh+120} ${x0-s*14},${sh+40}Z`,C.coat,3.2);
+    o+=P(`M${x0+s*36},${sh+190} L${x0+s*40},${sh+234} L${x0-s*2},${sh+238} L${x0-s*4},${sh+194}Z`,C.coatL,3);
+    o+=P(`M${x0+s*4},${sh+236} q${s*10},26 ${s*6},52 q${-s*8},10 ${-s*22},0 q${-s*8},-24 ${-s*6},-50Z`,C.skin,2.8); }
+  const d=`M${cx-shw},${sh} Q${cx-shw-14},${(sh+hem)/2} ${cx-hw},${hem} L${cx+hw},${hem} Q${cx+shw+14},${(sh+hem)/2} ${cx+shw},${sh} Q${cx},${sh-26} ${cx-shw},${sh}Z`;
+  o+=`<clipPath id="cpb"><path d="${d}"/></clipPath>`+P(d,C.coat,3.4)+`<rect x="${cx-200}" y="${sh-50}" width="400" height="${hem-sh+80}" ${mottle("cpb")}/>`;
+  o+=L(`M${cx},${sh+20} L${cx},${hem-70}`,1.8,C.coatD,0.9)+P(`M${cx},${hem-70} L${cx-10},${hem} L${cx+10},${hem}Z`,C.coatD,2); // centre seam + vent
+  o+=L(`M${cx-shw+10},${sh+60} L${cx+shw-10},${sh+60}`,1.4,C.coatD,0.6); // yoke
+  o+=P(`M${cx-50},${sh-18} Q${cx},${sh-34} ${cx+50},${sh-18} L${cx+56},${sh+8} Q${cx},${sh-6} ${cx-56},${sh+8}Z`,C.coatL,2.8); // collar
+  o+=L(`M${cx-hw+12},${hem-8} l8,10 l6,-6 l10,12`,2,C.ink,0.8);
+  return o; }
+
+// ---- assemble a view at (cx, ground) ----
+function view(cx,g,mode){ let o=""; const sh=g-545, hem=g-215, hc=g-702;
+  if(mode==="front"||mode==="tq"){ const k=mode==="tq"?-12:0;
+    o+=trousers(cx+k*0.5,g-330,g-24,44); o+=sweater(cx+k,sh,g-340,50); o+=coatFront(cx,sh,hem,48,mode==="tq");
+    o+=turtleneck(cx+k,g-592,sh+4,36); o+=ribbon(cx+k,sh+4);
+    o+=`<g transform="translate(${cx},${g-590}) scale(1.2) translate(${-cx},${-(g-590)+26})">`+hair(cx+k,hc-34,112,mode)+faceFront(cx,hc,k*1.6,mode==="tq")+fringe(cx+k*1.6,hc-84,58,mode)+`</g>`;
+  } else if(mode==="side"){ // facing viewer's left
+    o+=P(`M${cx-26},${g-330} L${cx-30},${g-24} L${cx+22},${g-24} L${cx+20},${g-330}Z`,C.trou,3)+L(`M${cx-4},${g-320} L${cx-6},${g-28}`,1.4,C.trouL,0.8);
+    o+=P(`M${cx-58},${g-30} Q${cx-62},${g-6} ${cx-30},${g-6} L${cx+26},${g-8} L${cx+24},${g-30}Z`,C.shoe,3);
+    const d=`M${cx-34},${sh} Q${cx-58},${(sh+hem)/2} ${cx-70},${hem} L${cx+78},${hem+4} Q${cx+64},${(sh+hem)/2} ${cx+46},${sh-4} Q${cx+6},${sh-24} ${cx-34},${sh}Z`;
+    o+=`<clipPath id="cps"><path d="${d}"/></clipPath>`+P(d,C.coat,3.4)+`<rect x="${cx-200}" y="${sh-50}" width="400" height="${hem-sh+80}" ${mottle("cps")}/>`;
+    o+=P(`M${cx-34},${sh} L${cx-46},${sh+40} L${cx-30},${sh+130} L${cx-20},${sh+8}Z`,C.coatL,2.6); // lapel edge
+    o+=E(cx-40,sh+218,7,7,C.coatD,2.4);
+    o+=P(`M${cx-6},${sh+14} Q${cx-16},${sh+120} ${cx-12},${sh+222} L${cx+30},${sh+226} Q${cx+34},${sh+110} ${cx+30},${sh+20}Z`,C.coat,3); // arm
+    o+=P(`M${cx-14},${sh+186} L${cx-14},${sh+230} L${cx+32},${sh+230} L${cx+32},${sh+186}Z`,C.coatL,2.8);
+    o+=P(`M${cx-6},${sh+230} q-6,28 2,54 q12,8 22,-2 q4,-26 0,-52Z`,C.skin,2.8);
+    o+=P(`M${cx-36},${g-594} L${cx-40},${sh} L${cx+30},${sh} L${cx+26},${g-594}Z`,C.neck,3);
+    for(let y=g-586;y<sh;y+=8) o+=L(`M${cx-38},${y} L${cx+28},${y}`,1.1,C.sweatD,0.7);
+    o+=P(`M${cx-40},${sh+2} L${cx-52},${sh+70} L${cx-44},${sh+72} L${cx-34},${sh+8}Z`,C.tie,2.2);
+    o+=`<g transform="translate(${cx},${g-590}) scale(1.2) translate(${-cx},${-(g-590)+26})">`; o+=hair(cx+14,hc-34,110,"side");
+    // profile head
+    o+=E(cx+70,hc+14,20,28,C.skin,3)+L(`M${cx+66},${hc+6} q6,8 2,18`,1.5);
+    o+=P(`M${cx+78},${hc-40} Q${cx+92},${hc+60} ${cx+40},${hc+96} Q${cx-30},${hc+122} ${cx-72},${hc+96} Q${cx-88},${hc+80} ${cx-80},${hc+60} L${cx-92},${hc+40} Q${cx-96},${hc+30} ${cx-88},${hc+22} Q${cx-100},${hc-30} ${cx-60},${hc-70} Q${cx+20},${hc-100} ${cx+78},${hc-40}Z`,C.skin,3.4);
+    o+=L(`M${cx+60},${hc+4} L${cx+104},${hc+8}`,7,C.gog,1); o+=E(cx-62,hc+4,16,40,C.gog,3.4)+E(cx-66,hc+4,10,32,C.lens,2)+`<rect x="${cx-56}" y="${hc-1}" width="120" height="10" fill="${C.gog}" stroke="${C.ink}" stroke-width="2.4"/>`;
+    o+=L(`M${cx-80},${hc+82} l12,0`,2.2);
+    for(let i=0;i<4;i++){ const y=hc-82+i*6; o+=P(`M${cx-30+i*12},${y} Q${cx-58+i*6},${y+16} ${cx-66+i*10},${y+36} Q${cx-34+i*8},${y+18} ${cx-6+i*12},${y+2}Z`,i%2?C.hair:C.hairL,2.2); }
+    o+=`</g>`;
+  } else { // back
+    o+=trousers(cx,g-330,g-24,44); o+=coatBack(cx,sh,hem);
+    o+=`<g transform="translate(${cx},${g-590}) scale(1.2) translate(${-cx},${-(g-590)+26})">`+E(cx-108,hc+14,20,28,C.skin,3)+E(cx+108,hc+14,20,28,C.skin,3);
+    o+=L(`M${cx-150},${hc+4} Q${cx},${hc+30} ${cx+150},${hc+4}`,7,C.gog,1); // goggle strap across the back
+    o+=hair(cx,hc-24,114,"back");
+    o+=P(`M${cx-108},${hc+10} Q${cx-112},${hc+70} ${cx-60},${hc+96} Q${cx},${hc+108} ${cx+60},${hc+96} Q${cx+112},${hc+70} ${cx+108},${hc+10} Q${cx},${hc-20} ${cx-108},${hc+10}Z`,C.hair,2.8);
+    for(let i=0;i<9;i++){ const x=cx-92+i*23, y0=hc-6+Math.abs(i-4)*4; o+=P(`M${x-14},${y0} Q${x-4},${hc+70} ${x+(rnd()-0.5)*14},${hc+92+rnd()*14} Q${x+8},${hc+60} ${x+16},${y0}Z`,i%2?C.hair:C.hairL,2.2);
+      o+=L(`M${x},${y0+6} Q${x},${hc+60} ${x+2},${hc+86}`,1.1,C.hairD,0.75); }
+    o+=`</g>`;
+  }
+  return `<g filter="url(#ink)">${o}</g>`;
+}
+let body=`<defs>
+ <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+ <filter id="mot" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="4" seed="9"/>
+   <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 2.4 -1.05"/></filter>
+ <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/>
+   <feComponentTransfer><feFuncA type="table" tableValues="0 0.18"/></feComponentTransfer></filter>
+ <filter id="paint" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="3" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.5 0"/></filter>
+ <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0%" stop-color="#4e4d47"/><stop offset="70%" stop-color="#3a3935"/><stop offset="100%" stop-color="#22221f"/></radialGradient>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/><rect width="1920" height="1080" filter="url(#paint)"/>
+<text x="70" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="80" letter-spacing="10" fill="#e3d6b4" filter="url(#ink)">HELION</text>
+<text x="74" y="140" font-family="Georgia, serif" font-size="20" letter-spacing="6" fill="#a99a78">CHARACTER TURNAROUND · MODEL SHEET</text>`;
+const xs=[300,740,1180,1620], modes=["front","tq","side","back"], names=["FRONT","THREE-QUARTER","SIDE","BACK"];
+modes.forEach((m,i)=>{ body+=`<ellipse cx="${xs[i]}" cy="1000" rx="150" ry="16" fill="#000" opacity="0.28"/><g transform="translate(${xs[i]},1000) scale(0.86) translate(${-xs[i]},-1000)">`+view(xs[i],1000,m)+`</g>`;
+  body+=`<text x="${xs[i]}" y="1056" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="6" fill="#cbbd98">${names[i]}</text>`; });
+body+=`<line x1="40" y1="1000" x2="1880" y2="1000" stroke="#1a1714" stroke-width="2" opacity="0.6"/>`;
+body+=`<rect width="1920" height="1080" filter="url(#grain)" style="mix-blend-mode:multiply"/>`;
+S.innerHTML=body;
+</script></body></html>
