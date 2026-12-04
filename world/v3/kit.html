@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Cinzel;src:url(../fonts/cinzel-latin-700-normal.woff2)}
+html,body{margin:0;background:#f4e6c8}</style></head><body>
+<script>
+// HELION WORLD v3 — "Bold Storybook" style kit. Thick ink outline, flat saturated fills, one hard cel-shadow, one highlight.
+const INK="#1d130c", LW=6;
+const P={sky:"#f5a36b",dusk:"#e8735a",night:"#2c3a66",cream:"#f4e6c8",plaster:"#e9cfa0",plaster2:"#d9a86c",brick:"#c0573f",
+ roof:"#8c3b34",slate:"#4f5a78",wood:"#8a5a34",wood2:"#5e3a22",leaf:"#5f9a4e",leaf2:"#3f7440",gold:"#f2c043",lamp:"#ffd86a",
+ glass:"#7fb6d6",glassN:"#ffcf6a",stone:"#b9ab92",teal:"#3f8d8a",red:"#c8443a",skin:"#f2a07b",ant:"#2a1a14"};
+const S=(c,k)=>{const n=parseInt(c.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return "#"+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join("");};
+const O=(d,f,w=LW)=>`<path d="${d}" fill="${f}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const F=(d,f,o=1)=>`<path d="${d}" fill="${f}" opacity="${o}"/>`;
+const L=(d,w=LW,c=INK)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rect=(x,y,w,h,r=0)=>r?`M${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${y+h-r} Q${x+w},${y+h} ${x+w-r},${y+h} H${x+r} Q${x},${y+h} ${x},${y+h-r} V${y+r} Q${x},${y} ${x+r},${y}Z`:`M${x},${y} h${w} v${h} h${-w}Z`;
+const C=(x,y,r,f,w=LW)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${INK}" stroke-width="${w}"/>`;
+const E=(x,y,rx,ry,f,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" opacity="${o}"/>`;
+const shadow=(x,y,w)=>E(x,y,w,w*0.18,INK,0.18);
+
+// ---------- items (each drawn around a 300x260 cell, origin top-left) ----------
+const I={};
+I.window_sash=(n)=>{ const g=n?P.glassN:P.glass; let s=O(rect(95,40,110,170,6),P.plaster2,7)+O(rect(108,52,84,146,4),g);
+  if(n) s+=F(rect(108,52,84,146,4),"#fff3b0",0.35); else s+=F("M112,56 L140,56 L112,110Z","#fff",0.55);
+  s+=L("M150,52 V198")+L("M108,125 H192")+O(rect(85,205,130,16,3),P.stone)+O("M90,40 Q150,8 210,40Z",P.stone); return s; };
+I.window_shutter=(n)=>{ let s=O(rect(110,50,80,130,4),n?P.glassN:P.glass)+L("M150,50V180")+L("M110,115H190");
+  for(const x of [60,190]){ s+=O(rect(x,46,50,138,4),P.teal); for(let y=60;y<175;y+=14) s+=L(`M${x+8},${y} H${x+42}`,3); }
+  s+=O(rect(96,180,108,18,3),P.wood)+[118,140,160,182].map(x=>C(x,172,9,[P.red,"#f08aa0",P.gold,P.red][x%4])).join("")+[110,130,170,190].map(x=>E(x,182,10,6,P.leaf)).join(""); return s; };
+I.window_round=(n)=>{ let s=O("M90,210 V110 A60,60 0 0 1 210,110 V210Z",P.stone,7)+O("M104,204 V112 A46,46 0 0 1 196,112 V204Z",n?P.glassN:P.glass);
+  s+=L("M150,66 V204")+L("M104,140 H196")+L("M118,80 L150,112 L182,80",4); s+=F("M110,118 Q118,88 142,76 L120,130Z","#fff",n?0.15:0.5); return s; };
+I.window_bay=(n)=>{ const g=n?P.glassN:P.glass; let s=O("M70,90 L110,70 H190 L230,90 V210 H70Z",P.plaster)+O("M60,92 L110,40 H190 L240,92Z",P.slate);
+  s+=O("M82,100 L112,86 V196 L82,200Z",g)+O(rect(122,84,56,112,3),g)+O("M218,100 L188,86 V196 L218,200Z",g)+L("M150,84V196")+L("M122,140H178");
+  s+=O(rect(66,206,168,14,3),P.stone)+C(150,200,0,INK); return s; };
+I.door_round=()=>{ let s=O("M95,230 V110 A55,55 0 0 1 205,110 V230Z",P.red,7);
+  for(const x of [118,150,182]) s+=L(`M${x},${x==150?58:70} V226`,4,S(P.red,0.6)); s+=O("M110,70 A44,44 0 0 1 190,70Z",P.glassN)+L("M150,58V70",4);
+  s+=C(185,160,7,P.gold)+O(rect(80,228,140,14,3),P.stone)+O(rect(132,135,36,10,3),P.gold); return s; };
+I.door_shop=()=>{ let s=O(rect(60,40,180,30,4),P.teal)+`<text x="150" y="63" font-family="Cinzel" font-size="20" text-anchor="middle" fill="${P.gold}">BAKERY</text>`;
+  s+=O("M50,70 H250 L235,100 H65Z",P.red)+[0,1,2,3,4,5].map(i=>F(`M${65+i*30},100 h15 l3,-30 h-15Z`,"#fff",0.6)).join("");
+  s+=O(rect(70,108,90,110,3),P.glassN)+O(rect(170,108,60,122,3),P.wood)+C(180,170,5,P.gold)+L("M115,108V218")+E(115,200,30,8,"#d9934a"); return s; };
+I.roof_tile=()=>{ let s=O("M40,200 L150,60 L260,200Z",P.roof); for(let r=0;r<5;r++){ const y=95+r*22, half=(y-60)/140*110; for(let x=150-half+8;x<150+half;x+=18) s+=L(`M${x},${y} q9,10 18,0`,3,S(P.roof,0.55)); }
+  s+=F("M150,60 L260,200 H200Z",INK,0.15)+O(rect(185,70,30,60,2),P.brick)+O(rect(180,62,40,12,2),S(P.brick,0.7))+`<path d="M200,55 q-20,-20 0,-30 q20,-12 5,-25" fill="none" stroke="#cfc6b6" stroke-width="10" stroke-linecap="round" opacity=".8"/>`; return s; };
+I.roof_slate=()=>{ let s=O("M30,200 L80,80 H220 L270,200Z",P.slate); for(let y=100;y<200;y+=18) s+=L(`M${40+(200-y)*0.0},${y} H${260}`,2,S(P.slate,0.6));
+  s+=O("M120,80 L150,40 L180,80Z",P.slate)+O(rect(128,58,44,30,2),P.glassN)+F("M220,80 L270,200 H230Z",INK,0.18)+O(rect(60,62,22,30,2),P.brick)+O(rect(90,56,22,36,2),P.brick); return s; };
+I.chimneys=()=>{ let s=""; [[70,P.brick,90],[130,P.plaster2,120],[200,P.stone,100]].forEach(([x,c,h],i)=>{ s+=O(rect(x,220-h,44,h,2),c)+O(rect(x-6,220-h-12,56,14,2),S(c,0.75));
+  for(let k=0;k<(i+1);k++) s+=O(rect(x+6+k*14,220-h-28,10,18,2),"#b5683e"); if(i==0) for(let y=230-h;y<220;y+=14) s+=L(`M${x},${y} H${x+44}`,2,S(c,0.6)); }); return s; };
+I.street_lamp=(n)=>{ let s=O(rect(142,80,16,150,3),"#2d2a2a")+O("M125,230 h50 l-8,-18 h-34Z","#2d2a2a")+O("M118,80 h64 l-10,-44 h-44Z",n?P.lamp:"#cfe2ea")+O("M112,40 h76 l-38,-24Z","#2d2a2a")+L("M150,36V80",3);
+  if(n) s=`<circle cx="150" cy="60" r="90" fill="${P.lamp}" opacity=".18"/><circle cx="150" cy="60" r="55" fill="${P.lamp}" opacity=".22"/>`+s; return s; };
+I.lights=()=>{ let s=`<circle cx="80" cy="150" r="46" fill="${P.lamp}" opacity=".25"/>`+L("M80,20V80",3)+O("M62,80 h36 l-4,60 h-28Z",P.lamp)+O("M58,72 h44 l-22,-14Z","#2d2a2a")+O(rect(60,140,40,8,2),"#2d2a2a");
+  s+=`<circle cx="160" cy="120" r="34" fill="${P.lamp}" opacity=".3"/>`+O(rect(152,130,16,60,3),"#f6efdc")+O("M160,92 q12,18 0,30 q-12,-12 0,-30Z","#ffb44a")+O("M140,190 h40 l-6,14 h-28Z",P.gold);
+  s+=L("M210,40 Q240,60 270,40",3)+[220,240,260].map((x,i)=>C(x,52+(i==1?6:0),8,[P.lamp,"#ff9a5a",P.lamp][i],3)).join(""); return s; };
+I.tree_round=()=>shadow(150,232,70)+O("M138,232 L144,150 L156,150 L162,232Z",P.wood)+O("M150,40 C80,40 60,110 85,140 C60,170 110,190 150,175 C190,190 240,170 215,140 C240,110 220,40 150,40Z",P.leaf)+F("M190,60 C230,90 230,140 210,150 C230,175 190,185 160,175Z",INK,0.14)+F("M110,70 q15,-15 35,-10",P.cream,0)+L("M112,78 q14,-14 34,-12",5,"#9fcf7a");
+I.tree_pine=()=>shadow(150,232,50)+O(rect(142,200,16,32,2),P.wood)+O("M150,30 L200,110 H175 L215,170 H185 L225,210 H75 L115,170 H85 L125,110 H100Z",P.leaf2)+F("M150,30 L200,110 H175 L215,170 H185 L225,210 H150Z",INK,0.15);
+I.tree_willow=()=>{ let s=shadow(150,232,80)+O("M140,232 Q146,160 130,120 L150,110 L168,120 Q154,170 162,232Z",P.wood); s+=O("M150,40 C70,40 50,100 70,130 H230 C250,100 230,40 150,40Z",P.leaf);
+  for(let x=72;x<230;x+=16) s+=L(`M${x},120 Q${x+4},${170+((x*7)%30)} ${x-2},${190+((x*13)%30)}`,5,P.leaf2); return s; };
+I.bush_flowers=()=>{ let s=O("M50,220 C40,170 80,140 120,160 C140,120 200,130 205,165 C250,160 260,215 240,220Z",P.leaf)+F("M200,140 C250,160 260,215 240,220 H190Z",INK,0.14);
+  [[90,175,P.red],[130,160,"#f08aa0"],[170,170,P.gold],[210,190,P.red],[110,200,P.gold],[160,200,"#f08aa0"]].forEach(([x,y,c])=>{ for(let a=0;a<5;a++){ const t=a*1.2566; s+=C(x+Math.cos(t)*7,y+Math.sin(t)*7,6,c,3);} s+=C(x,y,4,P.gold,2); }); return s; };
+I.cat=()=>shadow(150,225,60)+O("M95,222 C90,170 110,140 150,140 C190,140 205,175 200,222Z","#e08a3c")+O("M120,150 C115,110 125,95 150,95 C175,95 185,110 180,150 C170,160 130,160 120,150Z","#e08a3c")+O("M124,108 L120,80 L140,98Z","#e08a3c")+O("M176,108 L180,80 L160,98Z","#e08a3c")+E(138,122,5,7,INK)+E(162,122,5,7,INK)+E(140,119,2,2,"#fff")+E(164,119,2,2,"#fff")+O("M146,132 h8 l-4,5Z","#f08aa0",3)+L("M150,137 q-6,8 -12,4 M150,137 q6,8 12,4",3)+L("M200,210 C250,210 250,160 225,150",10,INK)+L("M200,210 C250,210 250,160 225,150",5,"#e08a3c")+L("M120,180 q10,-6 0,-14 M175,175 q-10,-6 0,-14",4,"#b8642a");
+I.pigeon=()=>shadow(150,225,45)+O("M95,190 C100,150 140,140 170,150 C200,120 225,130 222,150 L240,158 L220,162 C215,190 185,215 140,212 C120,212 100,205 95,190Z","#8e95a6")+O("M120,170 C140,160 175,165 190,185 C165,195 135,195 120,170Z","#6c7386")+E(214,144,4,4,INK)+F("M195,150 C205,165 205,175 200,185 C195,170 190,160 195,150Z","#5fa38d",0.8)+L("M140,212 V228 M160,210 V228",4,"#d9734a");
+I.ant=()=>{ let s=shadow(150,205,55)+L("M118,170 L100,200 M135,172 L130,205 M160,172 L170,205 M175,168 L200,198 M120,160 L95,140 M178,158 L205,140",5)+L("M215,140 Q235,110 250,112 M215,145 Q245,128 258,140",4);
+  s+=O("M70,168 C70,140 105,135 120,160 C108,182 74,190 70,168Z",P.ant)+C(150,162,20,P.ant)+C(205,148,24,P.ant)+E(212,142,6,7,"#fff")+E(214,143,3,4,INK)+F("M84,150 q12,-6 22,4",P.cream,0)+L("M86,150 q12,-8 24,2",4,"#6a4a3a")+L("M196,132 q8,-6 16,0",4,"#6a4a3a");
+  s+=O("M150,95 l26,8 l-8,20 l-24,-6Z",P.leaf); return s; };
+I.beetle_snail=()=>{ let s=shadow(90,215,40)+O("M50,210 C50,160 130,160 130,210Z",P.teal)+L("M90,165V210",4)+C(90,165,0,INK)+O("M78,170 a14,14 0 1 1 24,0Z",INK)+C(76,190,6,P.gold,3)+C(104,195,5,P.gold,3)+L("M60,212 l-8,10 M120,212 l8,10",4);
+  s+=shadow(210,215,50)+O("M165,215 C165,200 180,195 200,195 L250,200 C262,205 262,215 250,217Z","#e8c79a")+O("M180,198 a32,32 0 1 1 62,0Z","#c97a3a")+L("M211,170 a16,16 0 1 1 -10,22",4)+L("M250,200 l8,-24 M244,200 l-2,-26",3)+C(258,176,4,INK,2)+C(242,174,4,INK,2); return s; };
+I.props_street=()=>{ let s=shadow(80,225,45)+O("M45,225 V160 Q45,145 80,145 Q115,145 115,160 V225Z",P.wood)+L("M45,170H115 M45,205H115",4,INK)+O(rect(40,140,80,10,4),S(P.wood,0.7));
+  s+=shadow(190,225,60)+O(rect(140,150,100,75,2),"#c99a5a")+L("M140,175H240 M140,200H240",3,S("#c99a5a",0.6))+L("M140,150 L240,225 M240,150 L140,225",3,S("#c99a5a",0.6))+O(rect(155,118,70,32,2),"#d8b070")+E(175,115,10,8,P.red)+E(198,113,10,8,P.gold); return s; };
+I.props_desk=()=>{ let s=O(rect(60,180,90,16,2),P.red)+O(rect(66,164,80,16,2),P.teal)+O(rect(56,148,96,16,2),P.gold)+L("M70,188H140",2,S(P.red,0.6));
+  s+=O("M190,140 C190,120 240,120 240,140 L235,190 H195Z","#f6efdc")+O("M240,150 c22,0 22,30 0,30",P.cream,0)+L("M240,150 c22,0 22,30 0,30",6)+`<path d="M205,115 q-6,-14 4,-24 M222,115 q-6,-14 4,-24" stroke="#cfc6b6" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s+=C(110,95,26,"none",8)+C(110,95,26,P.glass,0)+F("M96,84 a16,16 0 0 1 18,-8",P.cream,0)+L("M98,84 a16,16 0 0 1 18,-8",4,"#fff")+C(110,95,26,"none",7)+L("M128,113 L160,140",12,P.wood2); return s; };
+I.palette=()=>{ let s=""; const sw=["sky","dusk","night","plaster","brick","roof","slate","wood","leaf","teal","red","gold","lamp","glass"]; sw.forEach((k,i)=>{ const x=20+(i%7)*40, y=60+Math.floor(i/7)*90; s+=O(rect(x,y,34,50,6),P[k],4)+`<text x="${x+17}" y="${y+70}" font-family="Cinzel" font-size="10" text-anchor="middle" fill="${INK}">${k}</text>`; }); return s; };
+
+const CELLS=[["Sash window · day","window_sash",0],["Sash window · night","window_sash",1],["Shutters + flower box","window_shutter",0],["Arched window","window_round",1],["Bay window","window_bay",0],["Round door","door_round"],
+ ["Bakery shopfront","door_shop"],["Tile roof + smoke","roof_tile"],["Slate roof + dormer","roof_slate"],["Chimneys","chimneys"],["Street lamp · night","street_lamp",1],["Lantern · candle · festoon","lights"],
+ ["Oak","tree_round"],["Pine","tree_pine"],["Willow","tree_willow"],["Bush + flowers","bush_flowers"],["Cat","cat"],["Pigeon","pigeon"],
+ ["Ant (carrying leaf)","ant"],["Beetle + snail","beetle_snail"],["Barrel + crate","props_street"],["Books · tea · magnifier","props_desk"],["Palette","palette"]];
+const W0=2400,CW=390,CH=330,X0=30,Y0=170;
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W0}" height="${Y0+4*CH+40}" viewBox="0 0 ${W0} ${Y0+4*CH+40}">`;
+svg+=`<rect width="100%" height="100%" fill="${P.cream}"/><text x="40" y="85" font-family="Cinzel" font-size="56" fill="${INK}">HELION WORLD · BOLD STORYBOOK KIT</text>`;
+svg+=`<text x="42" y="130" font-family="Cinzel" font-size="22" fill="${S(INK,2.5)}">Phase 1 · ink outline ${LW}px · flat colour · one hard shadow · one highlight · lamps glow gold</text>`;
+CELLS.forEach(([name,fn,n],i)=>{ const x=X0+(i%6)*CW, y=Y0+Math.floor(i/6)*CH, night=n===1&&fn!=="window_round"?1:n;
+  const bg=night?P.night:"#fbf1dc"; svg+=`<g transform="translate(${x},${y})">${O(rect(0,0,CW-24,CH-24,18),bg,4)}<g transform="translate(${(CW-24-300)/2},6)">${I[fn](night)}</g>`;
+  svg+=`<text x="${(CW-24)/2}" y="${CH-40}" font-family="Cinzel" font-size="19" text-anchor="middle" fill="${night?P.cream:INK}">${name}</text></g>`; });
+svg+="</svg>"; document.body.innerHTML=svg; document.fonts.ready.then(()=>window.READY=true);
+</script></body></html>
