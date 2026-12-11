@@ -448,3 +448,8 @@
 | `elevenlabs-setup-api-key` | API key সেটআপ |
 | `elevenlabs-onboarding` | ElevenLabs শুরু করার গাইড |
 | `elevenlabs-migration` | পুরনো SDK/API থেকে নতুন সংস্করণে কোড আপডেট |
+
+## ✂️ Copy Video Style (নতুন)
+| Skill | কাজ |
+|---|---|
+| `copy-video-style` | যেকোনো ভিডিওর (YouTube/Instagram/TikTok লিংক বা ফাইল) এডিটিং ধাঁচ ফ্রেম ধরে পড়ে style card (রং, ফন্ট, মোশন, কাট-ছন্দ) বানায়, তারপর সেই ধাঁচে নতুন ২০ সেকেন্ডের উদাহরণ ভিডিও। ফ্রি সংস্করণ: রেফারেন্সের ১ মিনিট, ১টা উদাহরণ; নিজের ফুটেজ এডিট করে না। লাগবে Node 22+, ffmpeg, yt-dlp |
