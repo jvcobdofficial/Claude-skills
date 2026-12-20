@@ -21,3 +21,9 @@ pip install manim librosa soundfile          # manim, librosa-audio
 - pixelfx: clone https://github.com/patch-gg/pixelfx next to the project (Node only).
 - blender-mcp: needs Blender on your own computer plus `claude mcp add blender -- uvx blender-mcp`.
 Re-create the Great Train Robbery audio: see StickStory-Pack/02-videos/great-train-robbery/STATUS.md (mix.wav and vo.wav are not committed).
+
+### Blender (cloud render)
+```
+curl -sSfL https://download.blender.org/release/Blender4.2/blender-4.2.5-linux-x64.tar.xz | tar xJ -C /home/user && ln -sf /home/user/blender-4.2.5-linux-x64/blender /usr/local/bin/blender
+```
+বিস্তারিত: `blender/README.md`
