@@ -24,3 +24,9 @@ blender -b blender/projects/<নাম>/scene.blend -P blender/render.py -- --fr
 
 Cloud-এ Blender 4.2 LTS, GPU নেই (CPU Cycles/EEVEE)। PC-তেও 4.2 বা কাছাকাছি সংস্করণ ব্যবহার করো।
 নতুন cloud session-এ Blender আবার install লাগবে (README-র setup অংশ দেখো)।
+
+## Cloud-এ MCP for Blender (Claude নিজেই Blender চালায়)
+- Addon: `ahujasid/mcp-for-blender`-এর `addon.py`, cloud Blender-এ install করা।
+- চালু: `blender/run_blender_mcp.sh` (Xvfb ভার্চুয়াল স্ক্রিনে Blender, port 9876-এ server)।
+- Claude config: `claude mcp add -s user blender -- uvx mcp-for-blender` (নতুন session-এ blender tool হিসেবে আসে)।
+- নতুন cloud session-এ আবার লাগবে: Blender install → addon install → `run_blender_mcp.sh` → mcp add।
