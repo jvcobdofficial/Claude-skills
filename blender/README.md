@@ -22,7 +22,7 @@ blender -b blender/projects/<নাম>/scene.blend -P blender/render.py -- --fr
 ```
 ফল: `blender/projects/<নাম>/renders/` (PNG ফ্রেম → ffmpeg দিয়ে MP4)।
 
-Cloud-এ Blender 4.2 LTS, GPU নেই (CPU Cycles/EEVEE)। PC-তেও 4.2 বা কাছাকাছি সংস্করণ ব্যবহার করো।
+Cloud-এ Blender 5.3.1, GPU নেই (CPU Cycles/EEVEE)। PC-তেও 5.3 (একই সংস্করণ) ব্যবহার করো।
 নতুন cloud session-এ Blender আবার install লাগবে (README-র setup অংশ দেখো)।
 
 ## Cloud-এ MCP for Blender (Claude নিজেই Blender চালায়)

@@ -27,7 +27,10 @@ os.makedirs(out, exist_ok=True)
 bpy.ops.file.find_missing_files(directory=blend_dir)  # relink textures next to the .blend
 sc.render.resolution_percentage = a.res
 if a.engine.upper().startswith("EEVEE"):
-    sc.render.engine = "BLENDER_EEVEE_NEXT"
+    try:
+        sc.render.engine = "BLENDER_EEVEE"  # Blender 5.x
+    except TypeError:
+        sc.render.engine = "BLENDER_EEVEE_NEXT"  # Blender 4.2-4.4
 else:
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
