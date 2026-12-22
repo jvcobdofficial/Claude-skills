@@ -39,7 +39,7 @@ def drop(rig, dz, x=0):
 def idle(rig, p=0):
     reset(rig)
     b = math.sin(2 * math.pi * p)
-    drop(rig, -.006 + .003 * b)
+    drop(rig, -.0006 + .0005 * b)          # legs are nearly straight: a few mm bends the knees a lot
     turn(rig, "chest", x=1 * b)
     turn(rig, "head", x=-1 * b, z=5 * math.sin(2 * math.pi * p + .6))
     for s, sd in ((1, "L"), (-1, "R")):
@@ -58,7 +58,7 @@ def thinking(rig, p=0):
 
 def point(rig, p=0):
     idle(rig, p)
-    put(rig, "IK_hand.L", (.300, -.200, .800))
+    put(rig, "IK_hand.L", (.405, -.110, .790))
     put(rig, "pole_elbow.L", (.35, .20, .35))
     turn(rig, "fingers.L", y=100)
     turn(rig, "head", z=14)

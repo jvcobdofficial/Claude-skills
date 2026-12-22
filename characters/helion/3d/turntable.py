@@ -15,9 +15,9 @@ rig = bpy.data.objects["HELION_RIG"]
 rig.animation_data_clear()
 src = open(os.path.join(HERE, "turnaround.py")).read()
 exec(src[src.index("def light"):src.index("sc.render.resolution_x")])
-cam.type, cam.lens = "PERSP", 60
-co.location, co.rotation_euler = (0, -4.6, .85), (math.radians(87.6), 0, 0)
-sc.cycles.samples = 10
+cam.type, cam.lens = "PERSP", 88
+co.location, co.rotation_euler = (0, -4.6, .95), (math.radians(86.3), 0, 0)
+sc.cycles.samples = 8
 sc.render.use_persistent_data = True
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 720, 1280, 100
 for f in range(int(a), int(b)):

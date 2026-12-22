@@ -8,6 +8,7 @@ a = sys.argv[sys.argv.index("--") + 1:]
 sc = bpy.context.scene
 src = bpy.data.collections["HELION"]
 rig = bpy.data.objects["HELION_RIG"]
+rig.data.pose_position = "REST"
 for i, ang in enumerate((0, -40, -90, 180)):
     e = bpy.data.objects.new(f"View{i}", None)
     e.instance_type, e.instance_collection = "COLLECTION", src

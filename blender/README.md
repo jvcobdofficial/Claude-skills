@@ -30,3 +30,16 @@ Cloud-এ Blender 5.3.1, GPU নেই (CPU Cycles/EEVEE)। PC-তেও 5.3 (�
 - চালু: `blender/run_blender_mcp.sh` (Xvfb ভার্চুয়াল স্ক্রিনে Blender, port 9876-এ server)।
 - Claude config: `claude mcp add -s user blender -- uvx mcp-for-blender` (নতুন session-এ blender tool হিসেবে আসে)।
 - নতুন cloud session-এ আবার লাগবে: Blender install → addon install → `run_blender_mcp.sh` → mcp add।
+
+## Helion 3D model
+
+`characters/helion/3d/helion_3d.blend` is the rigged model, built by `build_helion.py` from `helion_turnaround_v11.png`.
+
+| File | Use |
+|---|---|
+| `build_helion.py` | rebuilds the model from scratch (`blender -b --factory-startup -P build_helion.py`), then run `helion_poses.py` to add the actions |
+| `helion_poses.py` | actions `HELION_idle`, `HELION_thinking`, `HELION_point`, `HELION_walk` |
+| `turnaround.py`, `pose_sheet.py`, `turntable.py` | check renders |
+| `place_in_study.py` | puts the model in the study room (`blender/projects/helion_study/scene_3d_helion.blend`) |
+
+Posing: move `IK_hand.L/R` and `IK_foot.L/R`; rotate `head`, `chest`, `hips`, `fingers.L/R`. Mouth shape keys on `H_Mouth`: `smile`, `sad`.

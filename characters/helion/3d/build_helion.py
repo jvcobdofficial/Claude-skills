@@ -420,7 +420,7 @@ def patch(name, poly, mat, off, bone=coat_w, solid=.005):
 
 for s in (-1, 1):
     px = [(262, 531), (244, 532), (238, 556), (254, 572), (232, 587), (259, 659), (262, 600)]
-    patch(f"Lapel{s}", [(-s * X(x), Z(y)) for x, y in px], COATL, .008)
+    patch(f"Lapel{s}", [(-s * X(x), Z(y)) for x, y in px], COATL, .012)
     b = (s * .093, coat_y(.093, Z(719)) - .005, Z(719))
     ellipsoid(f"Button{s}", b, (.0085, .004, .0085), BELT, coat_w, ink=.0015, seg=20, rings=10)
 # collar round the back of the neck
@@ -464,12 +464,12 @@ for s, sd in ((1, "L"), (-1, "R")):
 
     pts, rs = [], []
     for i in range(17):
-        t = i / 16
+        t = .92 * i / 16               # stop inside the cuff so the sleeve end never pokes out
         p = a.lerp(b, t * 2) if t < .5 else b.lerp(c, t * 2 - 1)
         pts.append(p + Vector((0, 0, .018)) * (1 - min(1, t * 6)))
         rs.append([.022, .034, .040, .041][i] if i < 4 else .041 - .004 * math.sin((t - .2) * 4))
     tube(f"Sleeve{sd}", pts, rs, COAT, arm_w, seg=24)
-    cu = [c + (b - c).normalized() * k for k in (.088, .086, .040, -.004, -.003)]
+    cu = [c + (b - c).normalized() * k for k in (.088, .086, .040, -.004, -.0052)]
     tube(f"Cuff{sd}", cu, [.038, .044, .046, .048, .036], COATL, f"forearm.{sd}", seg=28)
     # hand
     hd = c + Vector((0, 0, -.030))
