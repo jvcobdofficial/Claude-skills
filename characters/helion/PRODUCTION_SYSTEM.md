@@ -5,9 +5,14 @@ The approved references are the only authority on what HELION looks like:
 - `kit/expressions/*.png`
 - `kit/poses/*.png`
 - `helion_lib.js`: the vector rig the kit was rendered from (`poseFigure`, `EX`, `POSES`)
+- `3d/helion_3d.blend`: the rigged 3D model, approved by the owner on 2026-12-22 (check sheet: `3d/renders/turnaround_3d.png`)
 
-Rule: **every frame of HELION is rendered from `helion_lib.js`.** No hand-redrawn or AI-generated versions.
-Because every frame comes from the same code, identity drift cannot happen: his head, hair, goggles, clothes and proportions are fixed by the code. Only these parameters change per shot:
+Rule: **every frame of HELION is rendered from one of the two masters.** No hand-redrawn or AI-generated versions.
+- 2D shots: `helion_lib.js`
+- 3D (Blender) shots: `3d/helion_3d.blend`, posed with its rig. Never edit its mesh, materials or proportions per shot.
+- Use one master for a whole video. Do not mix 2D and 3D HELION in the same video.
+
+Because every frame comes from a fixed master, identity drift cannot happen: his head, hair, goggles, clothes and proportions are fixed. Only these parameters change per shot:
 - pose
 - expression (`EX`)
 - facing (front, ¾ or profile, from the turnaround views)
